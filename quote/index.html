@@ -450,7 +450,7 @@ function calc() {
   const vatOf = x => S.noVat ? 0 : C > 0 ? Math.floor(Math.max(0, x - C) * 0.1) : Math.round(x * 0.1);
   const guess = g => S.noVat ? g : C > 0 ? C + Math.floor((g - C) / 1.1) : Math.floor(g / 1.1);
   // 협의 할인: 부가세 포함 목표 합계에 맞춰 공급가액을 거꾸로 계산 (부가세 = 공급가액×10% 반올림)
-  let supply = supply0, adjDisc = 0, target = 0, targetGap = 0;
+  let supply = supply0, adjDisc = 0, target = 0, targetGap = 0, vatFix = null;
   if (S.target !== '' && S.target != null && +S.target > 0) {
     target = Math.round(+S.target);
     const tot = x => x + vatOf(x);
@@ -459,21 +459,23 @@ function calc() {
       let best = guess(target);
       for (const x of [best + 2, best + 1, best, best - 1, best - 2]) if (tot(x) <= target) { best = x; break; }
       supply = best; adjDisc = best - supply0; targetGap = target - tot(best);
+      // 반올림 때문에 목표에 딱 안 맞으면(예: 380,000) 부가세 포함 금액 기준으로 역산: 공급가액 = 목표÷1.1 반올림, 부가세 = 목표 - 공급가액 (카드 전표와 같은 방식)
+      if (targetGap && !S.noVat && !(C > 0)) { supply = Math.round(target / 1.1); adjDisc = supply - supply0; vatFix = target - supply; targetGap = 0; }
     }
   }
   // 최종 금액 절삭: 합계(부가세 포함, 부가세 빼고 발행이면 공급가액)를 고른 단위로 버림 → 공급가액에서 '단수 절사'로 뺌
   let cutDisc = 0, cutGap = 0;
   const unit = +S.cut || 0;
-  if (unit > 0) {
+  if (unit > 0 && vatFix == null) {   // 목표 금액을 부가세 포함 기준으로 딱 맞춘 경우엔 절삭 안 함
     const tot = x => x + vatOf(x);
     const goal = Math.floor(tot(supply) / unit) * unit;
     if (goal < tot(supply) && goal > 0) {
       let best = guess(goal);
       for (const x of [best + 2, best + 1, best, best - 1, best - 2]) if (tot(x) <= goal) { best = x; break; }
-      cutDisc = best - supply; cutGap = goal - tot(best); supply = best;
+      cutDisc = best - supply; cutGap = goal - tot(best); supply = best; vatFix = null;
     }
   }
-  const vat = vatOf(supply);   // 부가세 빼고 발행: 부가세 0, 합계 = 공급가액
+  const vat = vatFix != null ? vatFix : vatOf(supply);   // 부가세 빼고 발행: 부가세 0, 합계 = 공급가액
   const cash = C > 0 ? C : 0;
   if (cash && cash >= supply) problems.push('현금 결제분이 공급가액보다 크거나 같습니다. 현금 금액을 확인해 주세요.');
   const used = [...new Set(trees.filter(t => t.tier !== '단일 구성').map(t => t.tier))];
