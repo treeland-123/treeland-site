@@ -368,6 +368,16 @@ function render(){
   }
   else if(!H && it.doneIn && !it.doneOut) cta = `<button type="button" class="btn" data-act="doneOut">회수 완료</button>`;
   const pIn = parts(it.install), pOut = parts(it.retrieve);
+  // 사진 활용 동의 (계약서 제12조, 고객이 서명할 때 고름 · 12/3)
+  function photoUseHtml(it){
+    const u = it.photoUse, n = it.photoName || "", ig = String(it.insta || "").replace(/^@/, "");
+    if(u === "동의함"){
+      const how = /상호 없이/.test(n) ? "상호 없이 사진만 게시" : /태그/.test(n) && ig ? `상호 표기 · 인스타 태그 @${ig}` : "상호 표기, 인스타 태그 없음";
+      return `<span class="chip ok">게시 가능</span> <span class="sub small">${esc(how)}</span>`;
+    }
+    if(u === "설치 후 결정") return `<span class="chip wait">설치 후 결정</span> <span class="sub small">설치 사진을 보여드리고 동의를 받은 뒤 게시</span>`;
+    return `<span class="chip bad">게시 안 함</span> <span class="sub small">${esc(u)}</span>`;
+  }
   const tel = it.tel ? `<a class="btn sub" href="tel:${esc(telHref(it.tel))}">전화 ${esc(telShow(it.tel))}</a>` : "";
   const map = it.place ? `<a class="btn sub" href="https://map.naver.com/p/search/${encodeURIComponent(it.place)}" target="_blank" rel="noopener">지도 열기</a>` : "";
   const info = [
@@ -378,6 +388,7 @@ function render(){
     ["트리", esc(it.size || "—")],
     ["장식 색상", esc(it.color || "—")],
     it.note ? ["비고", esc(it.note)] : null,
+    it.photoUse ? ["사진 활용", photoUseHtml(it)] : null,
     it.pay ? ["결제 방법", esc(it.pay)] : null,
     OWNER && it.price != null ? ["임대료", `<span class="num">${won(it.price)}원</span> <span class="sub small">부가세 별도${it.ship ? ` · 운임 ${won(it.ship)}원 포함` : ""}</span>`] : null,
     OWNER && it.email ? ["이메일", esc(it.email)] : null,
