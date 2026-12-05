@@ -47,6 +47,9 @@ if(n)gtag('event',n,p);},true);
 <meta name="color-scheme" content="only light">
 <meta name="tl-e1-end" content="2026-11-08">
 <meta name="tl-e2-end" content="2026-11-22">
+<meta name="tl-season-end" content="2026-12-20">
+<!-- 사진 사용 거절 확정된 사례: 카드 키(첫 사진 파일 이름)를 쉼표로 적으면 사이트에서 숨김. 예: content="ddp,mammoth" -->
+<meta name="tl-hide-cases" content="">
 <meta name="description" content="카페·매장, 병원, 학교·학원, 기관·공공시설, 사무실·가정에 설치한 트리랜드 크리스마스트리 사례입니다. 설치 전과 후를 비교해 보실 수 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -603,7 +606,8 @@ dialog.lb::backdrop{background:rgba(8,12,10,.85)}
 .hero-fig .hs.is-out{transform:translateX(-100%)}
 .hero-fig .hs:not(.is-on):not(.is-out){transition:none}
 .hero-fig .hs img{position:absolute;bottom:0;left:var(--xm,42%);translate:calc(-1*var(--xm,42%)) 0;width:auto;max-width:none;height:calc(var(--zm,1)*100%);aspect-ratio:auto;object-fit:fill}
-.hero-fig .hs[data-z]::before{content:"";position:absolute;inset:-40px;background:var(--bgi) 50% 0/cover no-repeat;filter:blur(20px) brightness(.72)}
+.hero-fig .hs[data-z]::before{content:"";position:absolute;inset:-40px;background:#1b2620;filter:blur(20px) brightness(.72)}
+.hero-fig .hs[data-z].is-on::before,.hero-fig .hs[data-z].is-out::before{background:var(--bgi) 50% 0/cover no-repeat}
 .hero-fig .hs[data-z] img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%);mask-image:linear-gradient(180deg,transparent 0,#000 4%)}
 @media (min-width:901px){.hero-fig .hs img{left:100%;translate:-100% 0;height:calc(var(--zd,1)*100%)}.hero-fig .hs[data-z] img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%),linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 4%),linear-gradient(90deg,transparent 0,#000 30%);-webkit-mask-composite:source-in;mask-composite:intersect}}
 .hero-tw.off{opacity:0!important;transition:opacity .35s ease}
@@ -1124,6 +1128,9 @@ dialog.qd::backdrop{background:rgba(8,12,10,.55)}
 @media (max-width:900px){.hero-quote .hq-i{display:block}}
 @media (max-width:900px){.hero-quote{min-height:38px;padding:7px 24px;font-size:14.5px}}
 .hero .season{display:inline-flex;align-items:center;gap:8px}
+.ns-link{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.hero .season .ns-link{color:#EBC97E}
+
 .hero .season::before{content:"";width:6px;height:6px;border-radius:50%;background:#EBC97E;box-shadow:0 0 0 0 rgba(235,201,126,.6);flex:none}
 @media (prefers-reduced-motion:no-preference){
   .hero .season::before{animation:hvPing 2.4s ease-out 2.4s infinite}
@@ -1413,6 +1420,59 @@ button.sl-d:active{transform:scale(.94)}
 .hero-case.only-more .hc-more{margin-top:0;padding-top:0;border-top:0}
 .hero-case .hc-more{margin-top:0;padding-top:0;border-top:0}   /* 뷰티 브랜드 본사 강조 칸 없앰 (11/26) */
 @media (max-width:640px){.hc-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px;margin-top:14px;padding-top:14px}.hc-more .hc-item figcaption b{font-size:14px}.hc-more .hc-item figcaption span{font-size:12px}.hc-prop{font-size:12px}.hc-note{font-size:11.5px}}
+/* 설치 사례 통합 (12/5): 대표 사례 + 업종별 줄, 시즌 합친 카드 */
+.tc-reps{margin-bottom:28px}
+.tc-reps .hc-head{margin-bottom:14px}
+.tc-grid,.tc-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+.tc{position:relative;align-content:start}
+.tc.wide{grid-column:span 2}
+.tc.wide .hc-ph{aspect-ratio:3/2}
+.tc figcaption{align-content:start}
+.tc figcaption b{font-size:15px}
+.tc .oc{margin-top:3px}
+.tc-f{position:relative}
+.tc-s[hidden]{display:none}
+.tc-pair img.before{display:none}
+.tc-n{position:absolute;right:8px;top:8px;padding:3px 8px;border-radius:999px;background:#C9B489;color:#2a2416;font-size:11.5px;font-weight:700;pointer-events:none;letter-spacing:-.01em}
+.tc-ba{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(244,241,234,.92);color:var(--ink);font-size:12px;font-weight:700;pointer-events:none}
+.tc-ba svg{width:12px;height:8px;fill:none;stroke:currentColor;stroke-width:1.8}
+.tc-ba em{font-style:normal}
+.tc-yr{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tc-yr button{min-height:30px;padding:3px 10px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.tc-yr button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tc-s.duo .tc-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.tc-s.duo .tc-pair img.before{display:block;order:-1}
+.tc-s.duo .tc-pair::before,.tc-s.duo .tc-pair::after{position:absolute;top:8px;z-index:1;padding:2px 8px;border-radius:2px;background:rgba(21,33,27,.7);color:#fff;font-size:11.5px;font-weight:700}
+.tc-s.duo .tc-pair::before{content:"설치 전";left:8px}
+.tc-s.duo .tc-pair::after{content:"설치 후";left:calc(50% + 9px)}
+.tc-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.tc-row{min-width:0}
+.tc-row[hidden]{display:none}
+.tc-rh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.tc-rh h3{font-size:20px}
+.tc-rh h3 small{margin-left:4px;font-family:var(--body,inherit);font-size:13px;font-weight:600;color:var(--muted)}
+.tc-all{padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+.tc-row:not(.full) .tc.tc-x{display:none}
+.tc-rows.one .tc-rh .tc-all{display:none}
+.tc-cta{margin-top:30px;grid-column:auto}
+@media (max-width:900px){.tc-grid,.tc-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+ .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+ .tc.wide .hc-ph{aspect-ratio:4/3}
+ .tc figcaption b{font-size:14px}.tc figcaption span{font-size:12px}
+ .tc-n{right:6px;top:6px;font-size:10.5px;padding:2px 7px}
+ .tc-ba{left:6px;bottom:6px;font-size:11px;padding:4px 8px}
+ .tc-yr button{min-height:28px;padding:2px 8px;font-size:12px}
+ .tc-rows{gap:28px}
+ .tc-rh h3{font-size:18px}
+ .tc-row:not(.full) .tc-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .tc-row:not(.full) .tc-track::-webkit-scrollbar{display:none}
+ .tc-row:not(.full) .tc{flex:0 0 42vw;scroll-snap-align:start}
+ .tc-row:not(.full) .tc.wide{flex-basis:84vw}
+ .tc-row:not(.full) .tc.tc-x{display:grid}
+ .tc-row.full .tc-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+ .tc-cta{padding:24px 20px}
+}
 /* 이전 시즌 사례 접기 */
 .past-open{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:860px;margin:6px 0 0;padding:16px 18px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;text-align:left}
 .past-open .po-t{display:grid;gap:2px}.past-open b{font-size:16px;font-weight:700}.past-open small{font-size:13px;color:var(--muted)}
@@ -1447,6 +1507,15 @@ button.sl-d:active{transform:scale(.94)}
 .vd-dlg.sq{max-width:min(92vw,480px)}
 .vd-dlg.tall{max-width:min(92vw,calc(86vh * 3 / 4))}
 .vd-dlg.tall video{aspect-ratio:3/4;object-fit:cover;background:transparent}
+.vd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:10px 12px;border-radius:4px;background:var(--paper)}
+.vd-info{display:grid;gap:1px;min-width:0;line-height:1.35}
+.vd-info b{font-size:15px;color:var(--ink)}
+.vd-info span{font-size:12.5px;color:var(--muted)}
+.vd-acts{display:flex;gap:6px;flex:none}
+.vd-acts .btn{min-height:38px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.vd-dlg.has-foot video{max-height:calc(86vh - 76px)}
+.vd-dlg.tall.has-foot{max-width:min(92vw,calc((86vh - 76px) * 3 / 4))}
+@media (max-width:420px){.vd-foot{flex-wrap:wrap}.vd-acts{width:100%}.vd-acts .btn{flex:1}}
 .vd-dlg.sq{max-width:min(92vw,480px)}
 .vd-dlg.sq video{aspect-ratio:1/1;object-fit:cover;background:transparent}
 </style>
@@ -1506,137 +1575,218 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
         <button type="button" data-f="public" aria-pressed="false">기관·공공</button>
         <button type="button" data-f="office" aria-pressed="false">사무실·가정</button>
       </div>
-      <article class="hero-case" aria-labelledby="hcT">
-        <div class="hc-head">
-          <h3 id="hcT">2026 주요 설치 사례</h3>
-        </div>
-        <div class="hc-more">
-          <figure class="hc-item hc-wide" data-cat="school">
-            <button type="button" class="hc-ph" data-vid="vid/yonsei-dorm26.mp4" data-poster="vid/yonsei-dorm26-poster.webp" aria-label="연세대학교 기숙사 로비 설치 영상 보기"><img src="img/yonsei-dorm26.webp" srcset="img/yonsei-dorm26-600.webp 800w, img/yonsei-dorm26.webp 1400w" sizes="(max-width:640px) 100vw, 570px" width="1400" height="1050" loading="lazy" alt="연세대학교 기숙사 로비 창가에 설치한 2.9m 트리 2그루와 LED 사슴 가족, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>연세대학교 기숙사 로비</b><span>2.9m · 프리미엄 · 2그루</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em><button type="button" class="hc-prop" data-props-open>소품 · LED 사슴 가족</button></figcaption>
+      <div class="tc-reps hero-case" id="tcReps">
+        <div class="hc-head"><h3>대표 사례</h3></div>
+        <div class="tc-grid" id="tcRepGrid"></div>
+      </div>
+      <div class="tc-rows" id="tcRows">
+        <div class="tc-row" data-row="public" role="group" aria-label="기관·공공 설치 사례">
+          <div class="tc-rh"><h3>기관·공공 <small>12곳</small></h3><button type="button" class="tc-all" data-go="public">모두 보기</button></div>
+          <div class="tc-track">
+          <figure data-key="arko26" class="hc-item tc" data-cat="public" data-rep="2">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/arko26.mp4" data-poster="vid/arko26-poster.webp" aria-label="대학로 아르코예술극장 설치 영상 보기"><img src="img/arko26.webp" srcset="img/arko26-600.webp 600w, img/arko26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 아르코예술극장 로비 유리문 옆에 설치한 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div><div class="tc-s" data-y="2025" data-spec="2.9m" data-col="rg" hidden><button type="button" class="hc-ph tc-pair" aria-label="대학로 아르코예술극장 사진 크게 보기"><img class="after" src="img/arko.webp" srcset="img/arko-600.webp 600w, img/arko.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="아르코 예술극장 로비 · 트리 설치 후"><img class="before" src="img/arko-before.webp" srcset="img/arko-before-600.webp 600w, img/arko-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="아르코 예술극장 로비 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><span class="tc-n">2시즌째</span></div>
+            <figcaption><b>대학로 아르코예술극장</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption><div class="tc-yr" role="group" aria-label="시즌별 보기"><button type="button" data-i="0" aria-pressed="true">2026</button><button type="button" data-i="1" aria-pressed="false">2025</button></div>
           </figure>
-          <figure class="hc-item" data-cat="public">
-            <button type="button" class="hc-ph" data-vid="vid/arko26.mp4" data-poster="vid/arko26-poster.webp" aria-label="대학로 아르코예술극장 설치 영상 보기"><img src="img/arko26.webp" srcset="img/arko26-600.webp 600w, img/arko26.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="대학로 아르코예술극장 로비 유리문 옆에 설치한 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>대학로 아르코예술극장</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="ktl" class="hc-item tc" data-cat="public" data-rep="4">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/ktl.mp4" data-poster="vid/ktl-poster.webp" aria-label="한국산업기술시험원 로비 설치 영상 보기"><img src="img/ktl.webp" srcset="img/ktl-600.webp 600w, img/ktl.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="한국산업기술시험원 1층 로비에 설치한 2.9m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>한국산업기술시험원 로비</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="public">
-            <button type="button" class="hc-ph" data-vid="vid/ydp26.mp4" data-poster="vid/ydp26-poster.webp" aria-label="영등포구청 설치 영상 보기"><img src="img/ydp26.webp" srcset="img/ydp26-600.webp 600w, img/ydp26.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="영등포구청 1층 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
+          <figure data-key="futurelab" class="hc-item tc" data-cat="public" data-rep="5">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/futurelab.mp4" data-poster="vid/futurelab-poster.webp" aria-label="서울퓨처랩 설치 영상 보기"><img src="img/futurelab.webp" srcset="img/futurelab-600.webp 600w, img/futurelab.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="서울퓨처랩 전시 공간에 설치한 2.9m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>서울퓨처랩</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="sbchurch" class="hc-item tc" data-cat="public" data-rep="6">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/sbchurch.mp4" data-poster="vid/sbchurch-poster.webp" aria-label="성북동성당 설치 영상 보기"><img src="img/sbchurch.webp" srcset="img/sbchurch-600.webp 600w, img/sbchurch.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="성북동성당 제대 옆에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>성북동성당</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="youth-gc" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/youth-gc.mp4" data-poster="vid/youth-gc-poster.webp" aria-label="서울청년센터 금천 설치 영상 보기"><img src="img/youth-gc.webp" srcset="img/youth-gc-600.webp 600w, img/youth-gc.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="서울청년센터 금천 청춘삘딩 1층에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>서울청년센터 금천</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="namdong" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/namdong.mp4" data-poster="vid/namdong-poster.webp" aria-label="남동구청 설치 영상 보기"><img src="img/namdong.webp" srcset="img/namdong-600.webp 600w, img/namdong.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="남동구청 1층에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>남동구청</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="ydp26" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/ydp26.mp4" data-poster="vid/ydp26-poster.webp" aria-label="영등포구청 설치 영상 보기"><img src="img/ydp26.webp" srcset="img/ydp26-600.webp 600w, img/ydp26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="영등포구청 1층 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
             <figcaption><b>영등포구청</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/leel.mp4" data-poster="vid/leel-poster.webp" aria-label="청담 르엘 설치 영상 보기"><img src="img/leel.webp" srcset="img/leel-600.webp 600w, img/leel.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="한강이 보이는 청담 르엘 거실에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>청담 르엘</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="ddp" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 스탠다드" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/ddp.mp4" data-poster="vid/ddp-poster.webp" aria-label="DDP 전시장 설치 영상 보기"><img src="img/ddp.webp" srcset="img/ddp-600.webp 600w, img/ddp.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="DDP 어린이 전시장 입구에 설치한 2.9m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>DDP 전시장</b><span>2.9m · 스탠다드</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/heimish-snow.mp4" data-poster="vid/heimish-snow-poster.webp" aria-label="뷰티 브랜드 본사 로비 설치 영상 보기"><img src="img/heimish-snow.webp" srcset="img/heimish-snow-600.webp 600w, img/heimish-snow.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="뷰티 브랜드 본사 로비에 설치한 2.3m 스노우 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>뷰티 브랜드 본사 로비</b><span>2.3m 스노우 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
-          </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/heimish-green.mp4" data-poster="vid/heimish-green-poster.webp" aria-label="뷰티 브랜드 본사 사무 공간 설치 영상 보기"><img src="img/heimish-green.webp" srcset="img/heimish-green-600.webp 600w, img/heimish-green.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="뷰티 브랜드 본사 사무 공간에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>뷰티 브랜드 본사 사무 공간</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
-          </figure>
-          <figure class="hc-item" data-cat="shop">
-            <button type="button" class="hc-ph" data-vid="vid/cafe26.mp4" data-poster="vid/cafe26-poster.webp" aria-label="카페 설치 영상 보기"><img src="img/cafe26.webp" srcset="img/cafe26-600.webp 600w, img/cafe26.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="나무 천장 카페에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>카페</b><span>2.3m · 프리미엄 + 1.35m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
-          </figure>
-          <figure class="hc-item" data-cat="clinic">
-            <button type="button" class="hc-ph" data-zoom="img/onsoop.webp" aria-label="온숲동물병원 사진 크게 보기"><img src="img/onsoop.webp" srcset="img/onsoop-600.webp 600w, img/onsoop.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="온숲동물병원 로비에 설치한 2.3m 트리와 강아지 모형, 레드 & 골드"></button>
-            <figcaption><b>온숲동물병원</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
-          </figure>
-          <figure class="hc-item" data-cat="public">
-            <button type="button" class="hc-ph" data-vid="vid/kkumbat.mp4" data-poster="vid/kkumbat-poster.webp" aria-label="대학로 꿈밭극장 설치 영상 보기"><img src="img/kkumbat.webp" srcset="img/kkumbat-600.webp 600w, img/kkumbat.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="대학로 꿈밭극장 분홍 벽 앞에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
+          <figure data-key="kkumbat" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/kkumbat.mp4" data-poster="vid/kkumbat-poster.webp" aria-label="대학로 꿈밭극장 설치 영상 보기"><img src="img/kkumbat.webp" srcset="img/kkumbat-600.webp 600w, img/kkumbat.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 꿈밭극장 분홍 벽 앞에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
             <figcaption><b>대학로 꿈밭극장</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/corp-lobby.mp4" data-poster="vid/corp-lobby-poster.webp" aria-label="기업 로비 설치 영상 보기"><img src="img/corp-lobby.webp" srcset="img/corp-lobby-600.webp 600w, img/corp-lobby.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="원목 루버 벽 기업 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>기업 로비</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="daehakro" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="sage"><button type="button" class="hc-ph tc-pair" aria-label="대학로 예술극장 로비 사진 크게 보기"><img class="after" src="img/daehakro.webp" srcset="img/daehakro-600.webp 600w, img/daehakro.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 예술극장 로비 · 트리 설치 후"><img class="before" src="img/daehakro-before.webp" srcset="img/daehakro-before-600.webp 600w, img/daehakro-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 예술극장 로비 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>대학로 예술극장 로비</b><span>2.3m</span><em class="oc"><i style="background:#93a68a"></i><i style="background:#c7b182"></i>세이지 그린 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="clinic">
-            <button type="button" class="hc-ph" data-vid="vid/clinic-m.mp4" data-poster="vid/clinic-m-poster.webp" aria-label="병원 설치 영상 보기"><img src="img/clinic-m.webp" srcset="img/clinic-m-600.webp 600w, img/clinic-m.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="병원 로고 벽 앞에 설치한 1.95m 슬림 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>병원</b><span>1.95m 슬림 · 스탠다드</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="youth" class="hc-item tc" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="관악 서울청년센터 사진 크게 보기"><img class="after" src="img/youth.webp" srcset="img/youth-600.webp 600w, img/youth.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="관악 서울청년센터 · 트리 설치 후"><img class="before" src="img/youth-before.webp" srcset="img/youth-before-600.webp 600w, img/youth-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="관악 서울청년센터 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>관악 서울청년센터</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/law.mp4" data-poster="vid/law-poster.webp" aria-label="법률사무소 설치 영상 보기"><img src="img/law.webp" srcset="img/law-600.webp 600w, img/law.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="법률사무소 입구에 설치한 1.95m 슬림 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>법률사무소</b><span>1.95m 슬림 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="wolsong" class="hc-item tc wide" data-cat="public">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="월성 원자력본부 홍보관 사진 크게 보기"><img class="after" src="img/wolsong.webp" srcset="img/wolsong-600.webp 600w, img/wolsong.webp 1180w" sizes="(max-width:640px) 92vw, 620px" width="1180" height="772" loading="lazy" alt="월성 원자력본부 홍보관 · 트리 설치 후"><img class="before" src="img/wolsong-before.webp" srcset="img/wolsong-before-600.webp 600w, img/wolsong-before.webp 1180w" sizes="(max-width:640px) 44vw, 300px" width="1180" height="772" loading="lazy" alt="월성 원자력본부 홍보관 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>월성 원자력본부 홍보관</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="shop">
-            <button type="button" class="hc-ph" data-vid="vid/lotteria.mp4" data-poster="vid/lotteria-poster.webp" aria-label="롯데리아 설치 영상 보기"><img src="img/lotteria.webp" srcset="img/lotteria-600.webp 600w, img/lotteria.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="롯데리아 매장 창가에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>롯데리아</b><span>2.3m · 스탠다드</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
+          </div>
+        </div>
+        <div class="tc-row" data-row="school" role="group" aria-label="학교·학원 설치 사례">
+          <div class="tc-rh"><h3>학교·학원 <small>7곳</small></h3><button type="button" class="tc-all" data-go="school">모두 보기</button></div>
+          <div class="tc-track">
+          <figure data-key="yonsei-dorm26" class="hc-item tc wide" data-cat="school" data-rep="1">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄 · 2그루" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/yonsei-dorm26.mp4" data-poster="vid/yonsei-dorm26-poster.webp" aria-label="연세대학교 기숙사 로비 설치 영상 보기"><img src="img/yonsei-dorm26.webp" srcset="img/yonsei-dorm26-600.webp 800w, img/yonsei-dorm26.webp 1400w" sizes="(max-width:640px) 92vw, 620px" width="1400" height="1050" loading="lazy" alt="연세대학교 기숙사 로비 창가에 설치한 2.9m 트리 2그루와 LED 사슴 가족, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div><div class="tc-s duo" data-y="2025" data-spec="2.9m" data-col="rg" hidden><button type="button" class="hc-ph tc-pair" aria-label="연세대학교 기숙사 로비 사진 크게 보기"><img class="after" src="img/yonsei-dorm.webp" srcset="img/yonsei-dorm-600.webp 600w, img/yonsei-dorm.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1232" loading="lazy" alt="연세대학교 기숙사 로비 · 트리 설치 후"><img class="before" src="img/yonsei-dorm-before.webp" srcset="img/yonsei-dorm-before-600.webp 600w, img/yonsei-dorm-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1232" loading="lazy" alt="연세대학교 기숙사 로비 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><span class="tc-n">2시즌째</span></div>
+            <figcaption><b>연세대학교 기숙사 로비</b><span>2.9m · 프리미엄 · 2그루</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em><button type="button" class="hc-prop" data-props-open>소품 · LED 사슴 가족</button></figcaption><div class="tc-yr" role="group" aria-label="시즌별 보기"><button type="button" data-i="0" aria-pressed="true">2026</button><button type="button" data-i="1" aria-pressed="false">2025</button></div>
           </figure>
-          <figure class="hc-item" data-cat="clinic">
-            <button type="button" class="hc-ph" data-vid="vid/rehab.mp4" data-poster="vid/rehab-poster.webp" aria-label="재활의학과 설치 영상 보기"><img src="img/rehab.webp" srcset="img/rehab-600.webp 600w, img/rehab.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="재활의학과 입구에 설치한 2.3m 스노우 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
-            <figcaption><b>재활의학과</b><span>2.3m 스노우 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          <figure data-key="osan" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/osan.mp4" data-poster="vid/osan-poster.webp" aria-label="오산초등학교 설치 영상 보기"><img src="img/osan.webp" srcset="img/osan-600.webp 600w, img/osan.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="오산초등학교에 설치한 2.9m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>오산초등학교</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="school">
-            <button type="button" class="hc-ph" data-vid="vid/school-ms.mp4" data-poster="vid/school-ms-poster.webp" aria-label="중학교 로비 설치 영상 보기"><img src="img/school-ms.webp" srcset="img/school-ms-600.webp 600w, img/school-ms.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="중학교 로비에 화려하게 꾸민 2.3m 트리, 레드 & 골드, 산타 옷을 입은 모형 강아지"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
+          <figure data-key="sunjung" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="wc"><button type="button" class="hc-ph" data-vid="vid/sunjung.mp4" data-poster="vid/sunjung-poster.webp" aria-label="선정고등학교 설치 영상 보기"><img src="img/sunjung.webp" srcset="img/sunjung-600.webp 600w, img/sunjung.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="선정고등학교 로비에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>선정고등학교</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
+          </figure>
+          <figure data-key="school-ms" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/school-ms.mp4" data-poster="vid/school-ms-poster.webp" aria-label="중학교 로비 설치 영상 보기"><img src="img/school-ms.webp" srcset="img/school-ms-600.webp 600w, img/school-ms.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="중학교 로비에 화려하게 꾸민 2.3m 트리, 레드 & 골드, 산타 옷을 입은 모형 강아지"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
             <figcaption><b>중학교 로비</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em><small class="hc-note">요청에 맞춰 화려하게</small><button type="button" class="hc-prop" data-props-open>소품 · 모형 강아지</button></figcaption>
           </figure>
-          <figure class="hc-item" data-cat="office">
-            <button type="button" class="hc-ph" data-vid="vid/office-navy.mp4" data-poster="vid/office-navy-poster.webp" aria-label="기업 사무실 설치 영상 보기"><img src="img/office-navy.webp" srcset="img/office-navy-600.webp 600w, img/office-navy.webp 1000w" sizes="(max-width:640px) 50vw, 280px" width="1000" height="1333" loading="lazy" alt="기업 사무실 창가에 설치한 2.3m 트리, 네이비 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button>
+          <figure data-key="bandi" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="wc"><button type="button" class="hc-ph" data-vid="vid/bandi.mp4" data-poster="vid/bandi-poster.webp" aria-label="유치원 설치 영상 보기"><img src="img/bandi.webp" srcset="img/bandi-600.webp 600w, img/bandi.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="유치원 엘리베이터 앞에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>유치원</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
+          </figure>
+          <figure data-key="kukeo26" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 스탠다드" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/kukeo26.mp4" data-poster="vid/kukeo26-poster.webp" aria-label="노원 국어의얼 학원 설치 영상 보기"><img src="img/kukeo26.webp" srcset="img/kukeo26-600.webp 600w, img/kukeo26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="노원 국어의얼 학원에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg" hidden><button type="button" class="hc-ph tc-pair" aria-label="노원 국어의얼 학원 사진 크게 보기"><img class="after" src="img/nowon.webp" srcset="img/nowon-600.webp 600w, img/nowon.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="노원 국어의얼 학원 · 트리 설치 후"><img class="before" src="img/nowon-before.webp" srcset="img/nowon-before-600.webp 600w, img/nowon-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="노원 국어의얼 학원 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><span class="tc-n">2시즌째</span></div>
+            <figcaption><b>노원 국어의얼 학원</b><span>2.3m · 스탠다드</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption><div class="tc-yr" role="group" aria-label="시즌별 보기"><button type="button" data-i="0" aria-pressed="true">2026</button><button type="button" data-i="1" aria-pressed="false">2025</button></div>
+          </figure>
+          <figure data-key="yonsei-biz" class="hc-item tc" data-cat="school">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.9m" data-col="navy"><button type="button" class="hc-ph tc-pair" aria-label="연세대학교 경영관 로비 사진 크게 보기"><img class="after" src="img/yonsei-biz.webp" srcset="img/yonsei-biz-600.webp 600w, img/yonsei-biz.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="연세대학교 경영관 로비 · 트리 설치 후"><img class="before" src="img/yonsei-biz-before.webp" srcset="img/yonsei-biz-before-600.webp 600w, img/yonsei-biz-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="연세대학교 경영관 로비 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>연세대학교 경영관 로비</b><span>2.9m</span><em class="oc"><i style="background:#1d2d45"></i><i style="background:#c7a463"></i>네이비 &amp; 골드</em></figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="tc-row" data-row="clinic" role="group" aria-label="병원 설치 사례">
+          <div class="tc-rh"><h3>병원 <small>8곳</small></h3><button type="button" class="tc-all" data-go="clinic">모두 보기</button></div>
+          <div class="tc-track">
+          <figure data-key="petit" class="hc-item tc" data-cat="clinic" data-rep="7">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="닥터쁘띠의원 강남점 사진 크게 보기"><img class="after" src="img/petit.webp" srcset="img/petit-600.webp 600w, img/petit.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="닥터쁘띠의원 강남점 · 트리 설치 후"><img class="before" src="img/petit-before.webp" srcset="img/petit-before-600.webp 600w, img/petit-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="닥터쁘띠의원 강남점 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>닥터쁘띠의원 강남점</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="ss-hosp" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/ss-hosp.mp4" data-poster="vid/ss-hosp-poster.webp" aria-label="동대문 병원 로비 설치 영상 보기"><img src="img/ss-hosp.webp" srcset="img/ss-hosp-600.webp 600w, img/ss-hosp.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="병원 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>동대문 병원 로비</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="clinic-sw" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/clinic-sw.mp4" data-poster="vid/clinic-sw-poster.webp" aria-label="강북 병원 설치 영상 보기"><img src="img/clinic-sw.webp" srcset="img/clinic-sw-600.webp 600w, img/clinic-sw.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="병원 대기 공간에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>강북 병원</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="artique" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/artique.mp4" data-poster="vid/artique-poster.webp" aria-label="강남역 병원 설치 영상 보기"><img src="img/artique.webp" srcset="img/artique-600.webp 600w, img/artique.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="한강이 보이는 병원 대기 공간에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>강남역 병원</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="clinic-m" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="1.95m 슬림 · 스탠다드" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/clinic-m.mp4" data-poster="vid/clinic-m-poster.webp" aria-label="서초 병원 설치 영상 보기"><img src="img/clinic-m.webp" srcset="img/clinic-m-600.webp 600w, img/clinic-m.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="병원 로고 벽 앞에 설치한 1.95m 슬림 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>서초 병원</b><span>1.95m 슬림 · 스탠다드</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="rehab" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m 스노우 · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/rehab.mp4" data-poster="vid/rehab-poster.webp" aria-label="강북 재활의학과 설치 영상 보기"><img src="img/rehab.webp" srcset="img/rehab-600.webp 600w, img/rehab.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="재활의학과 입구에 설치한 2.3m 스노우 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>강북 재활의학과</b><span>2.3m 스노우 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="onsoop" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-zoom="img/onsoop.webp" aria-label="온숲동물병원 사진 크게 보기"><img src="img/onsoop.webp" srcset="img/onsoop-600.webp 600w, img/onsoop.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="온숲동물병원 로비에 설치한 2.3m 트리와 강아지 모형, 레드 & 골드"></button></div></div>
+            <figcaption><b>온숲동물병원</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="guro26" class="hc-item tc" data-cat="clinic">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="1.95m 슬림 · 프리미엄" data-col="wc"><button type="button" class="hc-ph" data-vid="vid/guro26.mp4" data-poster="vid/guro26-poster.webp" aria-label="구로 유디치과 설치 영상 보기"><img src="img/guro26.webp" srcset="img/guro26-600.webp 600w, img/guro26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="치과 접수대 옆에 설치한 1.95m 슬림 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div><div class="tc-s" data-y="2025" data-spec="1.95m" data-col="navy" hidden><button type="button" class="hc-ph tc-pair" aria-label="구로 유디치과 사진 크게 보기"><img class="after" src="img/guro.webp" srcset="img/guro-600.webp 600w, img/guro.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="구로 유디치과 · 트리 설치 후"><img class="before" src="img/guro-before.webp" srcset="img/guro-before-600.webp 600w, img/guro-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="구로 유디치과 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><span class="tc-n">2시즌째</span></div>
+            <figcaption><b>구로 유디치과</b><span>1.95m 슬림 · 프리미엄</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption><div class="tc-yr" role="group" aria-label="시즌별 보기"><button type="button" data-i="0" aria-pressed="true">2026</button><button type="button" data-i="1" aria-pressed="false">2025</button></div>
+          </figure>
+          </div>
+        </div>
+        <div class="tc-row" data-row="shop" role="group" aria-label="카페·매장 설치 사례">
+          <div class="tc-rh"><h3>카페·매장 <small>7곳</small></h3><button type="button" class="tc-all" data-go="shop">모두 보기</button></div>
+          <div class="tc-track">
+          <figure data-key="solgrim26" class="hc-item tc" data-cat="shop" data-rep="3">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/solgrim26.mp4" data-poster="vid/solgrim26-poster.webp" aria-label="솔그림 베이커리카페 설치 영상 보기"><img src="img/solgrim26.webp" srcset="img/solgrim26-600.webp 600w, img/solgrim26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="아산 솔그림 베이커리카페 매장에 설치한 2.9m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div><div class="tc-s" data-y="2025" data-spec="2.9m" data-col="sage" hidden><button type="button" class="hc-ph tc-pair" aria-label="솔그림 베이커리카페 사진 크게 보기"><img class="after" src="img/asan-gold.webp" srcset="img/asan-gold-600.webp 600w, img/asan-gold.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 세이지 그린 앤 골드 구성 · 트리 설치 후"><img class="before" src="img/asan-gold-before.webp" srcset="img/asan-gold-before-600.webp 600w, img/asan-gold-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><div class="tc-s" data-y="2024" data-spec="2.9m" data-col="rg" hidden><button type="button" class="hc-ph tc-pair" aria-label="솔그림 베이커리카페 사진 크게 보기"><img class="after" src="img/asan.webp" srcset="img/asan-600.webp 600w, img/asan.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 후"><img class="before" src="img/asan-before.webp" srcset="img/asan-before-600.webp 600w, img/asan-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div><span class="tc-n">3시즌째</span></div>
+            <figcaption><b>솔그림 베이커리카페</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption><div class="tc-yr" role="group" aria-label="시즌별 보기"><button type="button" data-i="0" aria-pressed="true">2026</button><button type="button" data-i="1" aria-pressed="false">2025</button><button type="button" data-i="2" aria-pressed="false">2024</button></div>
+          </figure>
+          <figure data-key="cafe26" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄 + 1.35m" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/cafe26.mp4" data-poster="vid/cafe26-poster.webp" aria-label="남산 카페 설치 영상 보기"><img src="img/cafe26.webp" srcset="img/cafe26-600.webp 600w, img/cafe26.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="나무 천장 카페에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>남산 카페</b><span>2.3m · 프리미엄 + 1.35m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="mammoth" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/mammoth.mp4" data-poster="vid/mammoth-poster.webp" aria-label="송파 카페 설치 영상 보기"><img src="img/mammoth.webp" srcset="img/mammoth-600.webp 600w, img/mammoth.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="카페 입구에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>송파 카페</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="lotteria" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 스탠다드" data-col="wc"><button type="button" class="hc-ph" data-vid="vid/lotteria.mp4" data-poster="vid/lotteria-poster.webp" aria-label="롯데리아 설치 영상 보기"><img src="img/lotteria.webp" srcset="img/lotteria-600.webp 600w, img/lotteria.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="롯데리아 매장 창가에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>롯데리아</b><span>2.3m · 스탠다드</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
+          </figure>
+          <figure data-key="bath" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m 스노우" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="바스버거 판교점 사진 크게 보기"><img class="after" src="img/bath.webp" srcset="img/bath-600.webp 600w, img/bath.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="바스버거 판교점 · 트리 설치 후"><img class="before" src="img/bath-before.webp" srcset="img/bath-before-600.webp 600w, img/bath-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="바스버거 판교점 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>바스버거 판교점</b><span>2.3m 스노우</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="salon" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="합정 애채 미용실 사진 크게 보기"><img class="after" src="img/salon.webp" srcset="img/salon-600.webp 600w, img/salon.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="합정 애채 미용실 · 트리 설치 후"><img class="before" src="img/salon-before.webp" srcset="img/salon-before-600.webp 600w, img/salon-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="합정 애채 미용실 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>합정 애채 미용실</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="study" class="hc-item tc" data-cat="shop">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="1.35m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="인천 하늘스터디카페 사진 크게 보기"><img class="after" src="img/study.webp" srcset="img/study-600.webp 600w, img/study.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="인천 하늘스터디카페 · 트리 설치 후"><img class="before" src="img/study-before.webp" srcset="img/study-before-600.webp 600w, img/study-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="인천 하늘스터디카페 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>인천 하늘스터디카페</b><span>1.35m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="tc-row" data-row="office" role="group" aria-label="사무실·가정 설치 사례">
+          <div class="tc-rh"><h3>사무실·가정 <small>11곳</small></h3><button type="button" class="tc-all" data-go="office">모두 보기</button></div>
+          <div class="tc-track">
+          <figure data-key="leel" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/leel.mp4" data-poster="vid/leel-poster.webp" aria-label="청담 르엘 설치 영상 보기"><img src="img/leel.webp" srcset="img/leel-600.webp 600w, img/leel.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="한강이 보이는 청담 르엘 거실에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>청담 르엘</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="posco" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/posco.mp4" data-poster="vid/posco-poster.webp" aria-label="포스코모빌리티솔루션 설치 영상 보기"><img src="img/posco.webp" srcset="img/posco-600.webp 600w, img/posco.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="포스코모빌리티솔루션 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>포스코모빌리티솔루션</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="heimish-snow" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m 스노우 · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/heimish-snow.mp4" data-poster="vid/heimish-snow-poster.webp" aria-label="뷰티 브랜드 본사 로비 설치 영상 보기"><img src="img/heimish-snow.webp" srcset="img/heimish-snow-600.webp 600w, img/heimish-snow.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="뷰티 브랜드 본사 로비에 설치한 2.3m 스노우 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>뷰티 브랜드 본사 로비</b><span>2.3m 스노우 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="heimish-green" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="wc"><button type="button" class="hc-ph" data-vid="vid/heimish-green.mp4" data-poster="vid/heimish-green-poster.webp" aria-label="뷰티 브랜드 본사 사무 공간 설치 영상 보기"><img src="img/heimish-green.webp" srcset="img/heimish-green-600.webp 600w, img/heimish-green.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="뷰티 브랜드 본사 사무 공간에 설치한 2.3m 트리, 화이트 & 샴페인"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>뷰티 브랜드 본사 사무 공간</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#f1eee7"></i><i style="background:#d6c7a1"></i>화이트 &amp; 샴페인</em></figcaption>
+          </figure>
+          <figure data-key="corp-lobby" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/corp-lobby.mp4" data-poster="vid/corp-lobby-poster.webp" aria-label="기업 로비 설치 영상 보기"><img src="img/corp-lobby.webp" srcset="img/corp-lobby-600.webp 600w, img/corp-lobby.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="원목 루버 벽 기업 로비에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>기업 로비</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="office-navy" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 스탠다드" data-col="navy"><button type="button" class="hc-ph" data-vid="vid/office-navy.mp4" data-poster="vid/office-navy-poster.webp" aria-label="기업 사무실 설치 영상 보기"><img src="img/office-navy.webp" srcset="img/office-navy-600.webp 600w, img/office-navy.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="기업 사무실 창가에 설치한 2.3m 트리, 네이비 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
             <figcaption><b>기업 사무실</b><span>2.3m · 스탠다드</span><em class="oc"><i style="background:#1d2d45"></i><i style="background:#c7a463"></i>네이비 &amp; 골드</em></figcaption>
           </figure>
+          <figure data-key="law" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="1.95m 슬림 · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/law.mp4" data-poster="vid/law-poster.webp" aria-label="법률사무소 설치 영상 보기"><img src="img/law.webp" srcset="img/law-600.webp 600w, img/law.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="법률사무소 입구에 설치한 1.95m 슬림 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>법률사무소</b><span>1.95m 슬림 · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="icraft" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.3m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-vid="vid/icraft.mp4" data-poster="vid/icraft-poster.webp" aria-label="사무실 엘리베이터 홀 설치 영상 보기"><img src="img/icraft.webp" srcset="img/icraft-600.webp 600w, img/icraft.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="사무실 엘리베이터 홀에 설치한 2.3m 트리, 레드 & 골드"><span class="hc-play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="rgba(12,22,17,.55)"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg><em>영상</em></span></button></div></div>
+            <figcaption><b>사무실 엘리베이터 홀</b><span>2.3m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="mapo-nm" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2026" data-spec="2.9m · 프리미엄" data-col="rg"><button type="button" class="hc-ph" data-zoom="img/mapo-nm.webp" aria-label="마포 뉴매드 사진 크게 보기"><img src="img/mapo-nm.webp" srcset="img/mapo-nm-600.webp 600w, img/mapo-nm.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="마포 뉴매드 거실 창가에 설치한 2.9m 트리, 레드 & 골드"></button></div></div>
+            <figcaption><b>마포 뉴매드</b><span>2.9m · 프리미엄</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="brighton" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="여의도 브라이튼 아파트 사진 크게 보기"><img class="after" src="img/brighton.webp" srcset="img/brighton-600.webp 600w, img/brighton.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="여의도 브라이튼 아파트 · 트리 설치 후"><img class="before" src="img/brighton-before.webp" srcset="img/brighton-before-600.webp 600w, img/brighton-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="여의도 브라이튼 아파트 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>여의도 브라이튼 아파트</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          <figure data-key="factory" class="hc-item tc" data-cat="office">
+            <div class="tc-f"><div class="tc-s" data-y="2025" data-spec="2.3m" data-col="rg"><button type="button" class="hc-ph tc-pair" aria-label="제조기업 사무실 사진 크게 보기"><img class="after" src="img/factory.webp" srcset="img/factory-600.webp 600w, img/factory.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="제조기업 사무실 · 트리 설치 후"><img class="before" src="img/factory-before.webp" srcset="img/factory-before-600.webp 600w, img/factory-before.webp 1000w" sizes="(max-width:640px) 44vw, 300px" width="1000" height="1333" loading="lazy" alt="제조기업 사무실 · 트리 설치 전"><span class="tc-ba"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg><em>설치 전후</em></span></button></div></div>
+            <figcaption><b>제조기업 사무실</b><span>2.3m</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption>
+          </figure>
+          </div>
         </div>
-        <button type="button" class="hc-moreb" id="hcMoreBtn" hidden></button>
-      </article>
-      <button type="button" class="past-open" id="pastOpen" aria-expanded="false" aria-controls="pastCases"><span class="po-t"><b>이전 시즌 사례 보기</b><small id="pastN"></small></span><span class="po-ic" aria-hidden="true"></span></button>
-      <div class="past-cases" id="pastCases">
-      <p class="past-hint">사진 가운데 <strong>손잡이를 좌우로 밀면</strong> <strong>설치 전과 후</strong>를 비교할 수 있습니다.</p>
-      <div class="ft-tabs" id="ftTabs" role="tablist" aria-label="대표 사례"></div>
-      <div class="featured">
-        <figure class="ba" data-cat="school">
-          <div class="ba-frame">
-            <img class="after" src="img/yonsei-dorm.webp" width="1000" height="1232" loading="lazy" alt="연세대학교 기숙사 로비 · 트리 설치 후">
-            <img class="before" src="img/yonsei-dorm-before.webp" width="1000" height="1232" loading="lazy" alt="연세대학교 기숙사 로비 · 트리 설치 전">
-            <div class="ba-line" aria-hidden="true"></div><div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="연세대학교 기숙사 로비 설치 전후 비교, 좌우로 밀어 보기"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></div><span class="ba-lab l" aria-hidden="true">설치 전</span><span class="ba-lab r" aria-hidden="true">설치 후</span>
-            <button type="button" class="ba-open" aria-label="연세대학교 기숙사 로비 사진 크게 보기"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button>
-          </div>
-          <figcaption class="ba-row"><p>연세대학교 기숙사 로비<br><span>2.9m · 대학</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></p></figcaption>
-        </figure>
-        <figure class="ba" data-cat="shop">
-          <div class="ba-frame">
-            <img class="after" src="img/asan-gold.webp" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 세이지 그린 앤 골드 구성 · 트리 설치 후">
-            <img class="before" src="img/asan-gold-before.webp" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 전">
-            <div class="ba-line" aria-hidden="true"></div><div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="솔그림 베이커리카페 설치 전후 비교, 좌우로 밀어 보기"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></div><span class="ba-lab l" aria-hidden="true">설치 전</span><span class="ba-lab r" aria-hidden="true">설치 후</span>
-            <button type="button" class="ba-open" aria-label="솔그림 베이커리카페 사진 크게 보기"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button>
-          </div>
-          <figcaption class="ba-row"><p>솔그림 베이커리카페<br><span>2.9m · 매장</span><em class="oc"><i style="background:#93a68a"></i><i style="background:#c7b182"></i>세이지 그린 &amp; 골드</em></p></figcaption>
-        </figure>
-        <figure class="ba" data-cat="public">
-          <div class="ba-frame">
-            <img class="after" src="img/arko.webp" width="1000" height="1333" loading="lazy" alt="아르코 예술극장 로비 · 트리 설치 후">
-            <img class="before" src="img/arko-before.webp" width="1000" height="1333" loading="lazy" alt="아르코 예술극장 로비 · 트리 설치 전">
-            <div class="ba-line" aria-hidden="true"></div><div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="아르코 예술극장 로비 설치 전후 비교, 좌우로 밀어 보기"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></div><span class="ba-lab l" aria-hidden="true">설치 전</span><span class="ba-lab r" aria-hidden="true">설치 후</span>
-            <button type="button" class="ba-open" aria-label="아르코 예술극장 로비 사진 크게 보기"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button>
-          </div>
-          <figcaption class="ba-row"><p>아르코 예술극장 로비<br><span>2.9m · 문화시설</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></p></figcaption>
-        </figure>
-        <figure class="ba" data-cat="school">
-          <div class="ba-frame">
-            <img class="after" src="img/yonsei-biz.webp" width="1000" height="1333" loading="lazy" alt="연세대학교 경영관 로비 · 트리 설치 후">
-            <img class="before" src="img/yonsei-biz-before.webp" width="1000" height="1333" loading="lazy" alt="연세대학교 경영관 로비 · 트리 설치 전">
-            <div class="ba-line" aria-hidden="true"></div><div class="ba-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="연세대학교 경영관 로비 설치 전후 비교, 좌우로 밀어 보기"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></div><span class="ba-lab l" aria-hidden="true">설치 전</span><span class="ba-lab r" aria-hidden="true">설치 후</span>
-            <button type="button" class="ba-open" aria-label="연세대학교 경영관 로비 사진 크게 보기"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button>
-          </div>
-          <figcaption class="ba-row"><p>연세대학교 경영관 로비<br><span>2.9m · 대학</span><em class="oc"><i style="background:#1d2d45"></i><i style="background:#c7a463"></i>네이비 &amp; 골드</em></p></figcaption>
-        </figure>
       </div>
-      <div class="grid">
-        <figure data-cat="shop" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="솔그림 베이커리카페 사진 크게 보기"><img class="after" src="img/asan.webp" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 후"><img class="before" src="img/asan-before.webp" srcset="img/asan-before-600.webp 600w, img/asan-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="솔그림 베이커리카페 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="솔그림 베이커리카페 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>솔그림 베이커리카페<span>2.9m · 매장</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="clinic" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="닥터쁘띠의원 강남점 사진 크게 보기"><img class="after" src="img/petit.webp" srcset="img/petit-600.webp 600w, img/petit.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="닥터쁘띠의원 강남점 · 트리 설치 후"><img class="before" src="img/petit-before.webp" srcset="img/petit-before-600.webp 600w, img/petit-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="닥터쁘띠의원 강남점 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="닥터쁘띠의원 강남점 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>닥터쁘띠의원 강남점<span>2.3m · 병원</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="shop" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="바스버거 판교점 사진 크게 보기"><img class="after" src="img/bath.webp" srcset="img/bath-600.webp 600w, img/bath.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="바스버거 판교점 · 트리 설치 후"><img class="before" src="img/bath-before.webp" srcset="img/bath-before-600.webp 600w, img/bath-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="바스버거 판교점 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="바스버거 판교점 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>바스버거 판교점<span>2.3m 스노우 · 매장</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="clinic" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="구로 유디치과 사진 크게 보기"><img class="after" src="img/guro.webp" srcset="img/guro-600.webp 600w, img/guro.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="구로 유디치과 · 트리 설치 후"><img class="before" src="img/guro-before.webp" srcset="img/guro-before-600.webp 600w, img/guro-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="구로 유디치과 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="구로 유디치과 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>구로 유디치과<span>1.95m · 병원</span><em class="oc"><i style="background:#1d2d45"></i><i style="background:#c7a463"></i>네이비 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="public" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="관악 서울청년센터 사진 크게 보기"><img class="after" src="img/youth.webp" srcset="img/youth-600.webp 600w, img/youth.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="관악 서울청년센터 · 트리 설치 후"><img class="before" src="img/youth-before.webp" srcset="img/youth-before-600.webp 600w, img/youth-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="관악 서울청년센터 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="관악 서울청년센터 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>관악 서울청년센터<span>2.3m · 공공시설</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="public" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="대학로 예술극장 로비 사진 크게 보기"><img class="after" src="img/daehakro.webp" srcset="img/daehakro-600.webp 600w, img/daehakro.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 예술극장 로비 · 트리 설치 후"><img class="before" src="img/daehakro-before.webp" srcset="img/daehakro-before-600.webp 600w, img/daehakro-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="대학로 예술극장 로비 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="대학로 예술극장 로비 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>대학로 예술극장 로비<span>2.3m · 문화시설</span><em class="oc"><i style="background:#93a68a"></i><i style="background:#c7b182"></i>세이지 그린 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="shop" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="합정 애채 미용실 사진 크게 보기"><img class="after" src="img/salon.webp" srcset="img/salon-600.webp 600w, img/salon.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="합정 애채 미용실 · 트리 설치 후"><img class="before" src="img/salon-before.webp" srcset="img/salon-before-600.webp 600w, img/salon-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="합정 애채 미용실 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="합정 애채 미용실 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>합정 애채 미용실<span>2.3m · 매장</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="school" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="노원 국어의얼 학원 사진 크게 보기"><img class="after" src="img/nowon.webp" srcset="img/nowon-600.webp 600w, img/nowon.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="노원 국어의얼 학원 · 트리 설치 후"><img class="before" src="img/nowon-before.webp" srcset="img/nowon-before-600.webp 600w, img/nowon-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="노원 국어의얼 학원 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="노원 국어의얼 학원 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>노원 국어의얼 학원<span>2.3m · 학원</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="public" class="case wide"><div class="case-frame"><button class="case-open" type="button" aria-label="월성 원자력본부 홍보관 사진 크게 보기"><img class="after" src="img/wolsong.webp" width="1180" height="772" loading="lazy" alt="월성 원자력본부 홍보관 · 트리 설치 후"><img class="before" src="img/wolsong-before.webp" width="1180" height="772" loading="lazy" alt="월성 원자력본부 홍보관 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="월성 원자력본부 홍보관 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>월성 원자력본부 홍보관<span>2.3m · 공공시설</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="shop" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="인천 하늘스터디카페 사진 크게 보기"><img class="after" src="img/study.webp" srcset="img/study-600.webp 600w, img/study.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="인천 하늘스터디카페 · 트리 설치 후"><img class="before" src="img/study-before.webp" srcset="img/study-before-600.webp 600w, img/study-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="인천 하늘스터디카페 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="인천 하늘스터디카페 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>인천 하늘스터디카페<span>1.35m · 매장</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="office" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="여의도 브라이튼 아파트 사진 크게 보기"><img class="after" src="img/brighton.webp" srcset="img/brighton-600.webp 600w, img/brighton.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="여의도 브라이튼 아파트 · 트리 설치 후"><img class="before" src="img/brighton-before.webp" srcset="img/brighton-before-600.webp 600w, img/brighton-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="여의도 브라이튼 아파트 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="여의도 브라이튼 아파트 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>여의도 브라이튼 아파트<span>2.3m · 가정</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <figure data-cat="office" class="case"><div class="case-frame"><button class="case-open" type="button" aria-label="제조기업 사무실 사진 크게 보기"><img class="after" src="img/factory.webp" srcset="img/factory-600.webp 600w, img/factory.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="제조기업 사무실 · 트리 설치 후"><img class="before" src="img/factory-before.webp" srcset="img/factory-before-600.webp 600w, img/factory-before.webp 1000w" sizes="(max-width:640px) 50vw, 300px" width="1000" height="1333" loading="lazy" alt="제조기업 사무실 · 트리 설치 전"><span class="zoom-ic" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14M7 5v4M5 7h4"/></svg></span></button><button class="case-ba" type="button" aria-pressed="false" aria-label="제조기업 사무실 설치 전후 바꿔 보기"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x=".5" y=".5" width="11" height="11" fill="none" stroke="currentColor"/><rect x="1" y="1" width="5" height="10" fill="currentColor"/></svg><span>설치 전 보기</span></button></div><figcaption>제조기업 사무실<span>2.3m · 사무실</span><em class="oc"><i style="background:#9e2330"></i><i style="background:#c7a463"></i>레드 &amp; 골드</em></figcaption></figure>
-        <div class="case-cta"><b>우리 공간에도 어울릴지 궁금하다면</b><p>설치할 공간 사진을 보내주시면 맞는 크기와 위치를 제안해 드립니다.</p><button type="button" data-sheet class="btn btn-kakao btn-sm">공간 사진 보내기</button></div>
-      </div>
-      <button type="button" class="case-more" id="caseMore" hidden>사례 더 보기</button>
-      </div>
+      <div class="case-cta tc-cta"><b>우리 공간에도 어울릴지 궁금하다면</b><p>설치할 공간 사진을 보내주시면 맞는 크기와 위치를 제안해 드립니다.</p><button type="button" data-sheet class="btn btn-kakao btn-sm">공간 사진 보내기</button></div>
     </div>
   </section>
 <section class="sub-next"><div class="wrap"><p class="label">다른 안내 보기</p><ul><li><a href="/trees/">트리 소개</a></li><li><a href="/faq/">자주 묻는 질문</a></li><li><a href="/contact/">상담 안내</a></li><li><a href="/">처음 화면</a></li></ul></div></section>
@@ -1963,6 +2113,7 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
       tg.querySelector('span').textContent = on ? '설치 후 보기' : '설치 전 보기';
     });
   });
+  document.querySelectorAll('.tc-pair').forEach(btn => btn.addEventListener('click', () => openPair(btn, btn)));
   $('#lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   lb.addEventListener('close', () => { if (back) back.focus(); });
@@ -2096,8 +2247,8 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
     const foot = document.getElementById('lbFoot'), meta = document.getElementById('lbMeta'), lbx = document.getElementById('lb');
     let lbSize = null;
     document.addEventListener('click', e => {
-      const fig = e.target.closest('.case-open, .ba-open, [data-zoom]'); if (!fig) return;
-      const card = fig.closest('.case, .ba');
+      const fig = e.target.closest('.case-open, .ba-open, [data-zoom], .tc-pair'); if (!fig) return;
+      const card = fig.closest('.case, .ba, .tc');
       if (!card) { foot.hidden = true; return; }
       const sp = card.querySelector('figcaption span'), txt = sp ? sp.textContent.trim() : '';
       meta.textContent = txt; lbSize = txt.split('·')[0].trim();
@@ -2151,10 +2302,11 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
     const msg = document.getElementById('askMsg'), out = document.getElementById('askOut');
     const tmpl = ['안녕하세요, 트리랜드 홈페이지 보고 트리 대여 문의드립니다.', '설치 지역: ', '희망 설치일: ', '천장 높이(대략): ', '', '(설치할 공간 사진 첨부)'].join('\n');
     let back = null;
+    let ctx = '';
     document.querySelectorAll('[data-sheet]').forEach(a => a.addEventListener('click', e => {
       if (a.id === 'barBtn' && a.hasAttribute('href')) return;
       if (!dlg.showModal) return;
-      e.preventDefault(); back = a;
+      e.preventDefault(); back = a; ctx = a.dataset.ctx || '';
       msg.textContent = '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true;
       dlg.showModal();
     }));
@@ -2162,14 +2314,17 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
     document.getElementById('askClose').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { if (back && back.isConnected) back.focus({ preventScroll: true }); });
+    window.__openAsk = (c, from) => { if (!dlg.showModal) { location.href = document.getElementById('askGo').href; return; } back = from || null; ctx = c || ''; msg.textContent = '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true; dlg.showModal(); };
     document.getElementById('askEst').addEventListener('click', () => {
       back = null; dlg.close();
       if (window.openQuote) window.openQuote({}, 'ask_popup');
     });
     document.getElementById('askGo').addEventListener('click', () => {
       const done = () => { msg.textContent = '문의 문구를 복사했습니다. 카카오톡 상담창에 붙여넣어 주세요.'; };
-      try { navigator.clipboard.writeText(tmpl).then(done, () => { out.value = tmpl; out.hidden = false; msg.textContent = '아래 문구를 길게 눌러 복사해 주세요.'; }); }
-      catch (err) { out.value = tmpl; out.hidden = false; }
+      const t = ctx ? tmpl.replace('트리 대여 문의드립니다.', '트리 대여 문의드립니다. (' + ctx + ' 보고 연락드려요)') : tmpl;
+      try { if (window.gtag) gtag('event', 'ask_ctx', { ctx: ctx || 'none' }); } catch (x) {}
+      try { navigator.clipboard.writeText(t).then(done, () => { out.value = t; out.hidden = false; msg.textContent = '아래 문구를 길게 눌러 복사해 주세요.'; }); }
+      catch (err) { out.value = t; out.hidden = false; }
     });
   })();
 
@@ -2237,60 +2392,68 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
   }
   window.__bump = el => { if (calm || !el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
 
-  // case filter + mobile collapse
-  const grid = document.querySelector('#cases .grid'), feat = document.querySelector('#cases .featured'), more = $('#caseMore');
-  if (grid) { // (sub-pages without the cases section skip this)
-  const smallCases = [...grid.querySelectorAll('.case')];
-  const phone = matchMedia('(max-width:640px)');
-  let curF = 'all', expanded = false;
-  function applyCases() {
-    const all = curF === 'all';
-    document.querySelectorAll('#cases [data-cat]').forEach(el => { el.hidden = !all && el.dataset.cat !== curF; });
-    feat.classList.toggle('is-empty', ![...feat.children].some(el => !el.hidden));
-    const hcase = document.querySelector('#cases .hero-case');   // 2026 칸: 현장별 분류, 보일 카드가 없으면 칸째 숨김
-    if (hcase) { const pair = hcase.querySelector('.hc-pair'); hcase.hidden = !hcase.querySelector('[data-cat]:not([hidden])'); hcase.classList.toggle('only-more', !!pair && pair.hidden);
-      // 2026 새 현장: 휴대폰에서는 6칸(넓은 카드는 2칸)만 먼저 보여 주고 나머지는 '2026 사례 더 보기'
-      const hm = hcase.querySelector('.hc-more'), hb = document.getElementById('hcMoreBtn');
-      if (hm && hb) {
-        let used = 0, extra = 0;
-        hm.querySelectorAll('.hc-item').forEach(it => { const w = it.classList.contains('hc-wide') ? 2 : 1; const x = all && (used + w > 6); it.classList.toggle('hc-x', x); if (x) extra++; used += w; });
-        const fold = all && phone.matches && !hcase.dataset.open && extra > 0;
-        hm.classList.toggle('folded', fold); hb.hidden = !fold; hb.textContent = '2026 사례 더 보기 (' + extra + '곳)';
-        if (!hb.dataset.on) { hb.dataset.on = 1; hb.addEventListener('click', () => { hcase.dataset.open = 1; applyCases(); }); }
-      } }
-    grid.classList.toggle('is-filtered', !all);
-    smallCases.forEach((el, i) => el.classList.toggle('is-extra', i >= 6));
-    if (applyCases.ran) document.querySelectorAll('#cases [data-cat]:not([hidden]), #cases .case-cta').forEach(el => { el.classList.add('in'); el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in'); });
-    applyCases.ran = true;
-    const collapse = all && phone.matches && !expanded;
-    grid.classList.toggle('is-collapsed', collapse);
-    more.hidden = !collapse;
-    more.textContent = '사례 더 보기 (' + (smallCases.length - 6) + '곳)';
-  }
-  document.querySelectorAll('.case-filter button').forEach(b => b.addEventListener('click', () => {
-    curF = b.dataset.f;
-    document.querySelectorAll('.case-filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    applyCases();
-  }));
-  more.addEventListener('click', () => { expanded = true; applyCases(); });
-  // 이전 시즌 사례: 기본은 접어 두고, 설치 사례 전용 페이지(/cases/)나 업종 필터를 누르면 펼침
-  const past = $('#pastCases'), pastBtn = $('#pastOpen');
-  if (past && pastBtn) {
-    const pn = feat.querySelectorAll(':scope > .ba').length + smallCases.length;
-    $('#pastN').textContent = pn + '곳 · 설치 전후 비교 사진 포함';
-    const setPast = (on, from) => {
-      past.classList.toggle('open', on); pastBtn.setAttribute('aria-expanded', String(on));
-      pastBtn.querySelector('b').textContent = on ? '이전 시즌 사례 접기' : '이전 시즌 사례 보기';
-      if (on) { expanded = true; applyCases(); dispatchEvent(new Event('resize')); past.querySelectorAll('[class*="rv"]').forEach(e => e.classList.add('in')); }
-      if (from === 'btn') { try { if (window.gtag) gtag('event', on ? 'past_cases_open' : 'past_cases_close'); } catch (e) {} }
-      if (!on && from === 'btn') pastBtn.scrollIntoView({ block: 'nearest' });
+  // 설치 사례 (12/5 통합): 대표 사례 + 업종별 줄. 업종 버튼·'모두 보기'는 그 업종만 전부 펼침
+  const tcRows = $('#tcRows');
+  if (tcRows) {
+    const hide = ((document.querySelector('meta[name="tl-hide-cases"]') || {}).content || '').split(',').map(x => x.trim()).filter(Boolean);
+    hide.forEach(k => tcRows.querySelectorAll('.tc[data-key="' + k + '"]').forEach(c => c.remove()));
+    tcRows.querySelectorAll('.tc-row').forEach(r => { const n = r.querySelectorAll('.tc').length, sm = r.querySelector('.tc-rh small'); if (sm) sm.textContent = n + '곳'; if (!n) r.remove(); });
+    const repBox = $('#tcReps'), repGrid = $('#tcRepGrid');
+    const reps = [...tcRows.querySelectorAll('.tc[data-rep]')].sort((x, y) => x.dataset.rep - y.dataset.rep);
+    reps.forEach(c => { c._home = c.parentNode; c._next = c.nextElementSibling; });
+    const rows = [...tcRows.querySelectorAll('.tc-row')];
+    const phone = matchMedia('(max-width:640px)'), wide4 = matchMedia('(min-width:901px)');
+    const onCases = /^\/cases\//.test(location.pathname);
+    let curF = 'all';
+    function putReps(home) {
+      reps.forEach(c => { if (home) { if (c._next && c._next.parentNode === c._home) c._home.insertBefore(c, c._next); else c._home.appendChild(c); } else repGrid.appendChild(c); });
+    }
+    function applyCases() {
+      const all = curF === 'all';
+      putReps(!all);
+      repBox.hidden = !all;
+      tcRows.classList.toggle('one', !all);
+      const cols = wide4.matches ? 4 : 3;
+      rows.forEach(r => {
+        r.hidden = !all && r.dataset.row !== curF;
+        const full = !all || onCases; r.classList.toggle('full', full);
+        let used = 0;
+        r.querySelectorAll('.tc-track > .tc').forEach(c => { const w = c.classList.contains('wide') ? 2 : 1; c.classList.toggle('tc-x', !full && used + w > cols); used += w; });
+        const n = r.querySelectorAll('.tc-track > .tc').length, b = r.querySelector('.tc-all');
+        b.textContent = '모두 보기';
+      });
+      if (applyCases.ran) document.querySelectorAll('#cases .tc:not([hidden])').forEach(el => { el.classList.add('in'); el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in'); });
+      applyCases.ran = true;
+    }
+    const LBL = { public: '기관·공공 사례', school: '학교·학원 사례', clinic: '병원 사례', shop: '카페·매장 사례', office: '사무실·가정 사례' };
+    const setF = f => {
+      curF = f;
+      const cb = document.querySelector('.tc-cta [data-sheet]'); if (cb) cb.dataset.ctx = LBL[f] || '';
+      document.querySelectorAll('.case-filter button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+      applyCases();
     };
-    pastBtn.addEventListener('click', () => setPast(!past.classList.contains('open'), 'btn'));
-    document.querySelectorAll('.case-filter button').forEach(b => b.addEventListener('click', () => { if (b.dataset.f !== 'all') setPast(true); }));
-    if (/^\/cases\//.test(location.pathname)) setPast(true);
-  }
-  (phone.addEventListener ? phone.addEventListener('change', applyCases) : phone.addListener(applyCases));
-  applyCases();
+    document.querySelectorAll('.case-filter button').forEach(b => b.addEventListener('click', () => setF(b.dataset.f)));
+    tcRows.addEventListener('click', e => {
+      const go = e.target.closest('.tc-all'); if (!go) return;
+      setF(go.dataset.go);
+      $('.case-filter').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      try { if (window.gtag) gtag('event', 'cases_row_all', { cat: go.dataset.go }); } catch (x) {}
+    });
+    // 시즌 버튼: 같은 장소의 해마다 사진·영상 바꿔 보기
+    document.getElementById('cases').addEventListener('click', e => {
+      const yb = e.target.closest('.tc-yr button'); if (!yb) return;
+      const card = yb.closest('.tc'), i = +yb.dataset.i, ss = card.querySelectorAll('.tc-s');
+      ss.forEach((p, k) => { p.hidden = k !== i; });
+      card.querySelectorAll('.tc-yr button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      const p = ss[i], cap = card.querySelector('figcaption');
+      cap.querySelector('span').textContent = p.dataset.spec;
+      const C = { rg: ['#9e2330', '#c7a463', '레드 & 골드'], wc: ['#f1eee7', '#d6c7a1', '화이트 & 샴페인'], navy: ['#1d2d45', '#c7a463', '네이비 & 골드'], sage: ['#93a68a', '#c7b182', '세이지 그린 & 골드'] }[p.dataset.col];
+      const oc = cap.querySelector('.oc'); if (C && oc) { oc.innerHTML = '<i style="background:' + C[0] + '"></i><i style="background:' + C[1] + '"></i>'; oc.appendChild(document.createTextNode(C[2])); }
+      const ex = cap.querySelectorAll('.hc-prop, .hc-note'); ex.forEach(x => { x.hidden = i !== 0; });
+    });
+    (phone.addEventListener ? phone.addEventListener('change', applyCases) : phone.addListener(applyCases));
+    (wide4.addEventListener ? wide4.addEventListener('change', applyCases) : wide4.addListener(applyCases));
+    applyCases();
   }
 
   // institution documents dialog
@@ -2345,10 +2508,12 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
   if(sl.length<2||!bar) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ bar.style.display='none'; return; }
   var cur=0, vis=true, loaded=false;
-  function loadAll(){ if(loaded) return; loaded=true; sl.forEach(function(s){var im=s.querySelector('img'); if(im.dataset.src){im.src=im.dataset.src; im.removeAttribute('data-src');}}); }
+  /* 휴대폰 데이터 아끼기: 처음엔 다음 사진 한 장만 받고, 넘어갈 때마다 그다음 한 장씩 */
+  function ld(i){ var im=sl[i].querySelector('img'); if(im.dataset.src){im.src=im.dataset.src; im.removeAttribute('data-src');} }
+  function loadAll(){ if(loaded) return; loaded=true; ld(1); }
   function fill(){ bar.classList.remove('run'); bar.offsetWidth; bar.classList.add('run'); }
   function go(n){
-    var a=sl[cur], b=sl[n], im=b.querySelector('img');
+    var a=sl[cur], b=sl[n]; ld(n); var im=b.querySelector('img');
     if(!im.complete||!im.naturalWidth){ im.addEventListener('load',function(){go(n)},{once:true}); return; }
     b.classList.remove('is-out'); b.offsetWidth;
     a.classList.remove('is-on'); a.classList.add('is-out'); b.classList.add('is-on');
@@ -2357,6 +2522,7 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
     if(cap) cap.textContent=im.dataset.cap||'';
     if(bg) bg.style.backgroundImage='url('+im.getAttribute('src')+')';
     if(window.__heroTw) window.__heroTw(im);
+    ld((n+1)%sl.length);
     fill();
   }
   bar.addEventListener('animationend',function(){ go((cur+1)%sl.length); });
@@ -2374,7 +2540,7 @@ h1.sec-h1{font-size:clamp(26px,4.2vw,40px)}
   var hero=document.querySelector('.hero'), img=hero&&hero.querySelector('.hero-fig .hs.is-on img');
   var tw=hero&&hero.querySelector('.hero-tw'), sn=hero&&hero.querySelector('.hero-snow');
   if(!hero||!img||!tw||!sn||!tw.getContext) return;
-  var LEDS={corp:[[0.6961,0.7182],[0.6897,0.8087],[0.5948,0.4261],[0.5129,0.7341],[0.4761,0.8294],[0.6354,0.3985],[0.605,0.3543],[0.5497,0.5829],[0.5175,0.6146],[0.4144,0.7258],[0.4061,0.6043],[0.3287,0.7907],[0.6694,0.6133],[0.6575,0.7521],[0.6556,0.4758],[0.6289,0.7804],[0.6031,0.8432],[0.5948,0.3874],[0.5792,0.721],[0.5543,0.8142],[0.5534,0.2162],[0.5157,0.4869],[0.4963,0.5539],[0.4936,0.6796],[0.4917,0.6581],[0.3831,0.6934],[0.7652,0.8488],[0.6556,0.8605],[0.5608,0.6588],[0.4696,0.4033],[0.4466,0.5898],[0.4374,0.4482],[0.4319,0.7804],[0.7541,0.7831],[0.5654,0.6022],[0.5258,0.4365],[0.5249,0.5035],[0.5193,0.4151],[0.4116,0.6671],[0.7228,0.6727],[0.7099,0.7997],[0.6105,0.4731],[0.5838,0.6775],[0.5663,0.5456],[0.5276,0.7528],[0.5239,0.5649],[0.5009,0.5331],[0.4972,0.433],[0.4595,0.4489],[0.4171,0.5546],[0.3959,0.6312],[0.5543,0.7314],[0.5543,0.4006],[0.5424,0.3135],[0.5138,0.6471],[0.4742,0.3432],[0.4622,0.643],[0.698,0.7417],[0.6473,0.6278],[0.6381,0.5573],[0.5801,0.6948],[0.5129,0.77],[0.4282,0.518],[0.3886,0.837],[0.3499,0.7659],[0.7422,0.8294],[0.6842,0.846],[0.5902,0.6506],[0.6298,0.5394],[0.5414,0.549],[0.4705,0.7058],[0.5893,0.4565],[0.5829,0.5062],[0.4273,0.6837],[0.5737,0.8004],[0.8122,0.8232],[0.5902,0.5587],[0.5285,0.3349],[0.4871,0.7507],[0.7891,0.8177],[0.7882,0.7804],[0.779,0.8018],[0.5368,0.2465],[0.5074,0.4517],[0.4917,0.6381],[0.454,0.7749],[0.6777,0.7804],[0.4871,0.2997],[0.3959,0.7811],[0.7182,0.75],[0.5617,0.3757],[0.5258,0.8557],[0.7587,0.7583],[0.6685,0.5622],[0.6519,0.7956],[0.5599,0.5297],[0.4586,0.3605],[0.395,0.8052],[0.7145,0.6008],[0.5313,0.8073],[0.4982,0.8536],[0.361,0.8515],[0.3232,0.7465],[0.4936,0.5898],[0.4669,0.3771],[0.4466,0.433],[0.6059,0.6651],[0.4613,0.7479],[0.7615,0.741],[0.6206,0.5746],[0.4475,0.4959],[0.5046,0.8142],[0.4438,0.6575],[0.5414,0.7852],[0.5239,0.8273],[0.57,0.4157],[0.6575,0.4468],[0.6022,0.8101],[0.3066,0.8267],[0.6455,0.7023]],heimish:[[0.71,0.8492],[0.702,0.6872],[0.686,0.7599],[0.609,0.6594],[0.602,0.7674],[0.571,0.4569],[0.553,0.3983],[0.475,0.2446],[0.442,0.3736],[0.383,0.4794],[0.356,0.6759],[0.222,0.919],[0.669,0.886],[0.616,0.6339],[0.553,0.6902],[0.424,0.5094],[0.383,0.6557],[0.264,0.6144],[0.245,0.853],[0.584,0.2978],[0.501,0.6399],[0.494,0.8387],[0.485,0.5424],[0.481,0.6482],[0.45,0.5874],[0.414,0.3998],[0.751,0.7719],[0.668,0.7127],[0.612,0.4651],[0.61,0.871],[0.588,0.3331],[0.535,0.2378],[0.511,0.3068],[0.504,0.6714],[0.448,0.5274],[0.434,0.6152],[0.396,0.6399],[0.244,0.895],[0.7,0.6699],[0.647,0.4404],[0.643,0.7419],[0.638,0.8492],[0.603,0.7907],[0.592,0.3593],[0.571,0.6459],[0.559,0.7749],[0.54,0.1245],[0.512,0.6939],[0.496,0.3496],[0.476,0.3406],[0.46,0.4149],[0.443,0.4426],[0.394,0.3706],[0.375,0.4501],[0.34,0.4786],[0.743,0.8057],[0.69,0.5626],[0.648,0.4861],[0.634,0.7982],[0.613,0.8177],[0.607,0.6062],[0.599,0.4126],[0.562,0.8192],[0.517,0.1935],[0.515,0.4509],[0.465,0.3136],[0.457,0.1425],[0.439,0.3181],[0.398,0.3338],[0.397,0.2918],[0.343,0.7614],[0.303,0.6617],[0.236,0.7922],[0.728,0.7097],[0.677,0.5934],[0.667,0.9122],[0.662,0.7847],[0.629,0.6797],[0.552,0.8755],[0.535,0.3016],[0.481,0.1268],[0.444,0.3428],[0.379,0.4014],[0.335,0.4606],[0.151,0.8402],[0.718,0.5881],[0.652,0.5686],[0.592,0.5814],[0.567,0.5604],[0.559,0.6737],[0.533,0.6489],[0.504,0.802],[0.481,0.2048],[0.342,0.5626],[0.335,0.6182],[0.652,0.6197],[0.632,0.3721],[0.573,0.2423],[0.483,0.7082],[0.483,0.2851],[0.421,0.2558],[0.358,0.3526],[0.342,0.5034],[0.298,0.8417],[0.685,0.5349],[0.684,0.6474],[0.655,0.4584],[0.611,0.6947],[0.588,0.6849],[0.572,0.2243],[0.57,0.4246],[0.545,0.4794]],cafe:[[0.5902,0.7244],[0.535,0.7997],[0.5396,0.5166],[0.4807,0.625],[0.4761,0.7907],[0.4171,0.5801],[0.3573,0.7044],[0.6501,0.8515],[0.6418,0.7459],[0.4991,0.5359],[0.4669,0.7265],[0.3877,0.4689],[0.384,0.7341],[0.3232,0.596],[0.2118,0.8184],[0.6096,0.7652],[0.5304,0.5463],[0.5193,0.5912],[0.4567,0.8384],[0.4015,0.4427],[0.3849,0.6754],[0.5525,0.576],[0.5221,0.6671],[0.5138,0.5615],[0.4576,0.8142],[0.4134,0.7355],[0.3352,0.5511],[0.4153,0.7182],[0.3738,0.5635],[0.6298,0.8363],[0.582,0.817],[0.2772,0.6126],[0.6004,0.7037],[0.5488,0.6526],[0.4751,0.5946],[0.4687,0.4275],[0.407,0.3287],[0.3177,0.7866],[0.2993,0.6575],[0.291,0.7445],[0.2422,0.7472],[0.5921,0.5622],[0.5285,0.8156],[0.5138,0.4634],[0.477,0.3605],[0.4457,0.6367],[0.6694,0.712],[0.6059,0.826],[0.5783,0.7756],[0.5414,0.4365],[0.5083,0.4406],[0.4991,0.7852],[0.4751,0.8577],[0.4494,0.5891],[0.3996,0.7866],[0.3444,0.6098],[0.2486,0.7921],[0.5654,0.6941],[0.5046,0.6153],[0.4659,0.4448],[0.3223,0.6768],[0.2937,0.7749],[0.2707,0.8384],[0.6611,0.768],[0.5589,0.5407],[0.4134,0.6298],[0.384,0.3778],[0.372,0.4848],[0.6096,0.7956],[0.4834,0.3191],[0.4337,0.6754],[0.3683,0.5283],[0.3517,0.8101],[0.3416,0.7459],[0.454,0.4026],[0.4328,0.5511],[0.4263,0.4081],[0.3085,0.5635],[0.5433,0.5974],[0.5009,0.337],[0.4484,0.7776],[0.6934,0.7714],[0.4779,0.297],[0.4751,0.5642],[0.4659,0.4814],[0.4337,0.6568],[0.3683,0.4579],[0.3149,0.75],[0.2965,0.5311],[0.2136,0.7942],[0.5285,0.8425],[0.4751,0.5456],[0.4346,0.2942],[0.5773,0.7541],[0.4383,0.7238],[0.3858,0.5898],[0.3407,0.5041],[0.3306,0.7017],[0.4319,0.8052],[0.3711,0.4268],[0.3361,0.4551],[0.5773,0.5021],[0.3223,0.7693],[0.3112,0.5069],[0.6169,0.6602],[0.5939,0.6153],[0.4227,0.5173],[0.2993,0.6982],[0.2983,0.6291],[0.5902,0.5939],[0.453,0.3163],[0.3923,0.5159],[0.4346,0.7445],[0.4125,0.3826],[0.3591,0.7762],[0.3333,0.6271],[0.4963,0.578],[0.2698,0.6796],[0.57,0.6209],[0.5239,0.3619]],leel:[[0.4088,0.5345],[0.3923,0.6664],[0.3794,0.6913],[0.5939,0.7286],[0.4862,0.5097],[0.4816,0.6354],[0.4254,0.6464],[0.3287,0.7017],[0.6446,0.8198],[0.5599,0.6326],[0.5009,0.5601],[0.4632,0.6892],[0.4337,0.7155],[0.5387,0.761],[0.6188,0.8004],[0.5672,0.6022],[0.5267,0.5539],[0.4669,0.4876],[0.4503,0.3785],[0.4171,0.8529],[0.3969,0.8218],[0.3794,0.7624],[0.3646,0.6271],[0.5599,0.7355],[0.5387,0.8343],[0.4963,0.7383],[0.454,0.4572],[0.4429,0.5704],[0.4346,0.6029],[0.5331,0.5988],[0.4622,0.7735],[0.4586,0.8018],[0.4319,0.7396],[0.3582,0.8191],[0.5617,0.7541],[0.5645,0.808],[0.5285,0.8115],[0.4853,0.5946],[0.4282,0.4786],[0.3959,0.6001],[0.3517,0.759],[0.4991,0.7977],[0.4853,0.4116],[0.4015,0.6865],[0.4843,0.6685],[0.4816,0.4696],[0.6225,0.7804],[0.5276,0.518],[0.5092,0.7562],[0.4788,0.5711],[0.4604,0.6305],[0.4567,0.7258],[0.3794,0.587],[0.3564,0.6899],[0.3241,0.7686],[0.5912,0.7831],[0.5746,0.6954],[0.5378,0.645],[0.5046,0.7769],[0.4963,0.6209],[0.4862,0.8253],[0.4236,0.828],[0.3738,0.7141],[0.5497,0.7949],[0.547,0.7086],[0.4742,0.3854],[0.4346,0.6747],[0.4346,0.5463],[0.2873,0.7928],[0.5313,0.6278],[0.5285,0.6851],[0.4825,0.5366],[0.4484,0.8315],[0.418,0.7617],[0.384,0.6395],[0.5571,0.7776],[0.4871,0.7217],[0.4346,0.7873],[0.4309,0.5007],[0.3204,0.7521],[0.5239,0.5767],[0.2928,0.77],[0.4595,0.4337],[0.3978,0.7486],[0.57,0.6678],[0.3812,0.5407],[0.4604,0.5815],[0.4466,0.4157],[0.3996,0.4751],[0.5433,0.6644],[0.418,0.5587],[0.3297,0.7314],[0.546,0.5808],[0.5175,0.4896],[0.442,0.6954],[0.3407,0.6374],[0.3941,0.5594],[0.3665,0.6499],[0.2919,0.8322],[0.489,0.4896],[0.3554,0.7417],[0.4015,0.5152],[0.5884,0.7493],[0.5497,0.616],[0.4595,0.3591],[0.3545,0.6022],[0.5147,0.6602],[0.4328,0.4468],[0.4042,0.7169],[0.3582,0.5573],[0.5368,0.739],[0.512,0.4724],[0.2716,0.8184],[0.4705,0.5546],[0.4024,0.5773],[0.5037,0.4468]],ydp:[[0.546,0.404],[0.5074,0.5932],[0.4079,0.7417],[0.6924,0.817],[0.6759,0.7666],[0.558,0.6305],[0.4936,0.6547],[0.395,0.5145],[0.3867,0.6354],[0.2523,0.828],[0.6372,0.7258],[0.582,0.7949],[0.5764,0.5097],[0.4871,0.7134],[0.453,0.6188],[0.418,0.596],[0.418,0.471],[0.3149,0.6754],[0.7182,0.73],[0.6602,0.654],[0.6547,0.7852],[0.5976,0.8494],[0.5921,0.4682],[0.5893,0.6271],[0.581,0.6878],[0.5654,0.7576],[0.5608,0.8467],[0.5488,0.739],[0.5405,0.4309],[0.5341,0.3122],[0.5083,0.4282],[0.5028,0.3895],[0.4982,0.4938],[0.4171,0.3999],[0.4134,0.8115],[0.3738,0.7742],[0.314,0.7514],[0.7109,0.8384],[0.5534,0.5097],[0.5414,0.5504],[0.5138,0.5159],[0.4678,0.6001],[0.4383,0.7825],[0.3527,0.741],[0.651,0.6133],[0.651,0.5953],[0.6234,0.7003],[0.5737,0.5276],[0.5258,0.4613],[0.4641,0.5007],[0.4144,0.7175],[0.3002,0.77],[0.7219,0.7825],[0.6639,0.8135],[0.5718,0.3985],[0.5203,0.6243],[0.4807,0.5615],[0.4512,0.8633],[0.6031,0.5836],[0.558,0.5994],[0.5562,0.6948],[0.5203,0.7072],[0.5064,0.8163],[0.4521,0.6471],[0.384,0.5919],[0.675,0.6816],[0.4761,0.5442],[0.4751,0.4427],[0.4503,0.7334],[0.4319,0.4254],[0.3886,0.5601],[0.3232,0.7279],[0.4797,0.4634],[0.3711,0.8425],[0.5295,0.5663],[0.4733,0.3101],[0.4328,0.5394],[0.6814,0.6022],[0.512,0.6823],[0.3867,0.6561],[0.3527,0.768],[0.3527,0.7065],[0.7081,0.5912],[0.6657,0.7314],[0.5552,0.384],[0.4696,0.3481],[0.6888,0.8363],[0.6667,0.6982],[0.4742,0.3819],[0.3904,0.4413],[0.6427,0.5787],[0.6087,0.6651],[0.5064,0.4075],[0.5028,0.471],[0.4825,0.2873],[0.3361,0.8032],[0.5967,0.7424],[0.5681,0.5477],[0.5,0.5483],[0.4926,0.5235],[0.3481,0.6492],[0.4797,0.4807],[0.4383,0.6982],[0.3324,0.6264],[0.3011,0.7072],[0.616,0.5988],[0.5976,0.7093],[0.5737,0.4517],[0.546,0.3688],[0.3969,0.6878],[0.3508,0.8336],[0.6096,0.5014],[0.5276,0.2845],[0.4761,0.6913],[0.4503,0.3895],[0.3766,0.4938],[0.582,0.4144],[0.4374,0.6713],[0.361,0.6174],[0.2873,0.8073]],arko26:[[0.6519,0.5649],[0.5009,0.3508],[0.4742,0.6982],[0.3674,0.6001],[0.3545,0.8128],[0.6805,0.7693],[0.6188,0.7804],[0.5681,0.4102],[0.5331,0.6526],[0.4586,0.4392],[0.4162,0.6285],[0.4107,0.4006],[0.3665,0.7825],[0.3656,0.7265],[0.6492,0.6989],[0.6096,0.7244],[0.605,0.4468],[0.5645,0.8253],[0.4807,0.6526],[0.418,0.5891],[0.4171,0.4696],[0.3867,0.7983],[0.7477,0.7873],[0.6501,0.7224],[0.5562,0.7286],[0.5276,0.2334],[0.4862,0.5615],[0.3886,0.5304],[0.5479,0.576],[0.5387,0.3142],[0.5322,0.8122],[0.5064,0.2079],[0.5046,0.8135],[0.4263,0.308],[0.3895,0.5628],[0.3766,0.6802],[0.7017,0.7535],[0.6022,0.6057],[0.5387,0.6775],[0.5387,0.636],[0.5092,0.1768],[0.4429,0.6381],[0.4088,0.8854],[0.4015,0.7845],[0.3886,0.6402],[0.3785,0.7548],[0.6077,0.7997],[0.5994,0.4703],[0.7127,0.8722],[0.6096,0.8494],[0.4963,0.5035],[0.5847,0.4876],[0.5249,0.5242],[0.6676,0.8253],[0.6667,0.8543],[0.4687,0.2286],[0.7173,0.7838],[0.5249,0.2852],[0.6289,0.3287],[0.6022,0.5421],[0.5783,0.5642],[0.5663,0.2472],[0.5543,0.3709],[0.6989,0.6146],[0.6381,0.6519],[0.5635,0.2776],[0.4494,0.7555],[0.4319,0.6119],[0.4199,0.6568],[0.4079,0.7624],[0.6639,0.6865],[0.605,0.6416],[0.3904,0.5138],[0.4208,0.8128],[0.4337,0.6865],[0.4797,0.8052],[0.4144,0.4378],[0.3471,0.75],[0.4788,0.2023],[0.4963,0.5898],[0.6832,0.7348],[0.5479,0.5297],[0.453,0.2735],[0.7256,0.8218],[0.5285,0.1885],[0.5064,0.7459],[0.4724,0.4109],[0.6455,0.7673],[0.6934,0.654],[0.7072,0.8059],[0.4807,0.739],[0.4724,0.761],[0.418,0.9081],[0.5331,0.732],[0.512,0.7942],[0.64,0.6278],[0.3692,0.8743],[0.5654,0.4392],[0.639,0.7997],[0.732,0.7286],[0.4254,0.7231],[0.5663,0.212],[0.4797,0.826],[0.5921,0.357],[0.3527,0.8384],[0.6906,0.8232],[0.6667,0.7106],[0.489,0.2845]]};
+  var LEDS={mapo:[[0.2928,0.7598],[0.3646,0.8033],[0.3591,0.6936],[0.4254,0.8406],[0.7099,0.6377],[0.605,0.7723],[0.5276,0.1429],[0.663,0.6894],[0.4917,0.2215],[0.5525,0.0476],[0.5718,0.4886],[0.5884,0.5031],[0.6575,0.7019],[0.5166,0.7329],[0.5912,0.7164],[0.7845,0.7847],[0.4724,0.8137],[0.5994,0.2381],[0.7652,0.6977],[0.3453,0.6025],[0.5414,0.1118],[0.5083,0.7516],[0.6215,0.294],[0.4945,0.6977],[0.6243,0.6563],[0.5028,0.8282],[0.5829,0.6791],[0.5746,0.7412],[0.6713,0.7598],[0.5193,0.3085],[0.3232,0.6273],[0.3232,0.6584],[0.5414,0.7578],[0.3066,0.7681],[0.4779,0.1242],[0.5884,0.205],[0.3232,0.7288],[0.6492,0.7971],[0.6878,0.6501],[0.3232,0.6832],[0.5055,0.205],[0.558,0.1801],[0.4365,0.824],[0.7431,0.7888],[0.5387,0.619],[0.605,0.2712],[0.4448,0.2795],[0.5608,0.7516],[0.2956,0.6377],[0.5525,0.207],[0.3564,0.5466],[0.4475,0.7847],[0.558,0.6646],[0.337,0.7785],[0.721,0.7681],[0.4282,0.5217],[0.384,0.4182],[0.5442,0.6812],[0.4475,0.354],[0.5801,0.7909],[0.395,0.5652],[0.3536,0.8157],[0.4033,0.6625],[0.5663,0.1491],[0.6436,0.6936],[0.489,0.8116],[0.7541,0.7433],[0.5773,0.7081],[0.4282,0.5031],[0.5304,0.1636],[0.6381,0.7101],[0.453,0.6563],[0.6105,0.6646],[0.4171,0.2484],[0.5414,0.3375],[0.4088,0.8095],[0.5525,0.735],[0.2762,0.764],[0.3729,0.5673],[0.5221,0.8178],[0.6243,0.5135],[0.489,0.1677],[0.6575,0.6605],[0.5276,0.234],[0.5912,0.2174],[0.3757,0.4783],[0.7597,0.7164],[0.5497,0.5528],[0.5912,0.3251],[0.5387,0.4244],[0.4751,0.4824],[0.5138,0.1553],[0.5304,0.1946],[0.7762,0.7557],[0.3039,0.617],[0.3122,0.5673],[0.5912,0.381],[0.7486,0.7267],[0.3785,0.5859],[0.3343,0.5818],[0.6188,0.4161],[0.7072,0.735],[0.4337,0.3996],[0.6215,0.6874],[0.5193,0.5528],[0.3425,0.6149],[0.4475,0.6894],[0.6271,0.5445],[0.489,0.795],[0.3729,0.6149],[0.5912,0.294],[0.721,0.6812],[0.4116,0.795],[0.4641,0.1677],[0.511,0.7122]],icraft:[[0.2928,0.7019],[0.5414,0.4472],[0.3674,0.5652],[0.4144,0.6046],[0.3619,0.412],[0.3729,0.4327],[0.3591,0.4803],[0.5055,0.4762],[0.4558,0.7081],[0.3619,0.7474],[0.3149,0.6998],[0.4613,0.4369],[0.4503,0.2671],[0.3702,0.4617],[0.4144,0.6335],[0.5138,0.528],[0.4033,0.6915],[0.5912,0.7536],[0.3481,0.5321],[0.4558,0.6232],[0.5249,0.6025],[0.4972,0.3851],[0.453,0.3375],[0.4613,0.4017],[0.5635,0.7619],[0.5221,0.6729],[0.2652,0.7122],[0.4696,0.3499],[0.3287,0.7598],[0.5083,0.5963],[0.4282,0.3147],[0.5166,0.6563],[0.5746,0.5342],[0.5359,0.5093],[0.6105,0.7474],[0.4586,0.7267],[0.3978,0.4555],[0.3619,0.4431],[0.5083,0.6894],[0.5083,0.7039],[0.4392,0.5031],[0.4061,0.7578],[0.3204,0.6232],[0.4337,0.1967],[0.4972,0.5776],[0.3895,0.7826],[0.5166,0.352],[0.558,0.4058],[0.6271,0.6418],[0.4448,0.207],[0.4144,0.3002],[0.4751,0.3665],[0.5663,0.677],[0.442,0.6646],[0.5,0.2816],[0.5387,0.7371],[0.511,0.4141],[0.6105,0.6273],[0.5829,0.5839],[0.3287,0.5031],[0.5691,0.5487],[0.547,0.6273],[0.5083,0.619],[0.2901,0.648],[0.4171,0.4576],[0.5967,0.6046],[0.4061,0.3892],[0.511,0.7474],[0.3204,0.6687],[0.5138,0.3665],[0.4033,0.3147],[0.4641,0.3106],[0.605,0.588],[0.3425,0.4431],[0.558,0.646],[0.4392,0.2547],[0.4613,0.2112],[0.4972,0.4431],[0.4669,0.7557],[0.3619,0.7184],[0.3867,0.3251],[0.4779,0.2857],[0.4088,0.648],[0.2983,0.5549],[0.5635,0.8054],[0.4448,0.3747],[0.4669,0.5487],[0.3757,0.6356],[0.3481,0.6273],[0.4807,0.205],[0.3895,0.383],[0.5138,0.4948],[0.4144,0.47],[0.3011,0.7246],[0.2376,0.7723],[0.3923,0.499],[0.4696,0.4845],[0.4337,0.5487],[0.5221,0.4638],[0.547,0.6729],[0.5331,0.3458],[0.5414,0.7122],[0.453,0.2298],[0.4724,0.2464],[0.6022,0.5135],[0.4199,0.3582],[0.2652,0.764],[0.5746,0.5072],[0.3066,0.6418],[0.5359,0.5342],[0.6519,0.6791],[0.2845,0.6894],[0.4779,0.2298],[0.3398,0.4182],[0.5055,0.2567]],corp:[[0.6961,0.7182],[0.6897,0.8087],[0.5948,0.4261],[0.5129,0.7341],[0.4761,0.8294],[0.6354,0.3985],[0.605,0.3543],[0.5497,0.5829],[0.5175,0.6146],[0.4144,0.7258],[0.4061,0.6043],[0.3287,0.7907],[0.6694,0.6133],[0.6575,0.7521],[0.6556,0.4758],[0.6289,0.7804],[0.6031,0.8432],[0.5948,0.3874],[0.5792,0.721],[0.5543,0.8142],[0.5534,0.2162],[0.5157,0.4869],[0.4963,0.5539],[0.4936,0.6796],[0.4917,0.6581],[0.3831,0.6934],[0.7652,0.8488],[0.6556,0.8605],[0.5608,0.6588],[0.4696,0.4033],[0.4466,0.5898],[0.4374,0.4482],[0.4319,0.7804],[0.7541,0.7831],[0.5654,0.6022],[0.5258,0.4365],[0.5249,0.5035],[0.5193,0.4151],[0.4116,0.6671],[0.7228,0.6727],[0.7099,0.7997],[0.6105,0.4731],[0.5838,0.6775],[0.5663,0.5456],[0.5276,0.7528],[0.5239,0.5649],[0.5009,0.5331],[0.4972,0.433],[0.4595,0.4489],[0.4171,0.5546],[0.3959,0.6312],[0.5543,0.7314],[0.5543,0.4006],[0.5424,0.3135],[0.5138,0.6471],[0.4742,0.3432],[0.4622,0.643],[0.698,0.7417],[0.6473,0.6278],[0.6381,0.5573],[0.5801,0.6948],[0.5129,0.77],[0.4282,0.518],[0.3886,0.837],[0.3499,0.7659],[0.7422,0.8294],[0.6842,0.846],[0.5902,0.6506],[0.6298,0.5394],[0.5414,0.549],[0.4705,0.7058],[0.5893,0.4565],[0.5829,0.5062],[0.4273,0.6837],[0.5737,0.8004],[0.8122,0.8232],[0.5902,0.5587],[0.5285,0.3349],[0.4871,0.7507],[0.7891,0.8177],[0.7882,0.7804],[0.779,0.8018],[0.5368,0.2465],[0.5074,0.4517],[0.4917,0.6381],[0.454,0.7749],[0.6777,0.7804],[0.4871,0.2997],[0.3959,0.7811],[0.7182,0.75],[0.5617,0.3757],[0.5258,0.8557],[0.7587,0.7583],[0.6685,0.5622],[0.6519,0.7956],[0.5599,0.5297],[0.4586,0.3605],[0.395,0.8052],[0.7145,0.6008],[0.5313,0.8073],[0.4982,0.8536],[0.361,0.8515],[0.3232,0.7465],[0.4936,0.5898],[0.4669,0.3771],[0.4466,0.433],[0.6059,0.6651],[0.4613,0.7479],[0.7615,0.741],[0.6206,0.5746],[0.4475,0.4959],[0.5046,0.8142],[0.4438,0.6575],[0.5414,0.7852],[0.5239,0.8273],[0.57,0.4157],[0.6575,0.4468],[0.6022,0.8101],[0.3066,0.8267],[0.6455,0.7023]],heimish:[[0.71,0.8492],[0.702,0.6872],[0.686,0.7599],[0.609,0.6594],[0.602,0.7674],[0.571,0.4569],[0.553,0.3983],[0.475,0.2446],[0.442,0.3736],[0.383,0.4794],[0.356,0.6759],[0.222,0.919],[0.669,0.886],[0.616,0.6339],[0.553,0.6902],[0.424,0.5094],[0.383,0.6557],[0.264,0.6144],[0.245,0.853],[0.584,0.2978],[0.501,0.6399],[0.494,0.8387],[0.485,0.5424],[0.481,0.6482],[0.45,0.5874],[0.414,0.3998],[0.751,0.7719],[0.668,0.7127],[0.612,0.4651],[0.61,0.871],[0.588,0.3331],[0.535,0.2378],[0.511,0.3068],[0.504,0.6714],[0.448,0.5274],[0.434,0.6152],[0.396,0.6399],[0.244,0.895],[0.7,0.6699],[0.647,0.4404],[0.643,0.7419],[0.638,0.8492],[0.603,0.7907],[0.592,0.3593],[0.571,0.6459],[0.559,0.7749],[0.54,0.1245],[0.512,0.6939],[0.496,0.3496],[0.476,0.3406],[0.46,0.4149],[0.443,0.4426],[0.394,0.3706],[0.375,0.4501],[0.34,0.4786],[0.743,0.8057],[0.69,0.5626],[0.648,0.4861],[0.634,0.7982],[0.613,0.8177],[0.607,0.6062],[0.599,0.4126],[0.562,0.8192],[0.517,0.1935],[0.515,0.4509],[0.465,0.3136],[0.457,0.1425],[0.439,0.3181],[0.398,0.3338],[0.397,0.2918],[0.343,0.7614],[0.303,0.6617],[0.236,0.7922],[0.728,0.7097],[0.677,0.5934],[0.667,0.9122],[0.662,0.7847],[0.629,0.6797],[0.552,0.8755],[0.535,0.3016],[0.481,0.1268],[0.444,0.3428],[0.379,0.4014],[0.335,0.4606],[0.151,0.8402],[0.718,0.5881],[0.652,0.5686],[0.592,0.5814],[0.567,0.5604],[0.559,0.6737],[0.533,0.6489],[0.504,0.802],[0.481,0.2048],[0.342,0.5626],[0.335,0.6182],[0.652,0.6197],[0.632,0.3721],[0.573,0.2423],[0.483,0.7082],[0.483,0.2851],[0.421,0.2558],[0.358,0.3526],[0.342,0.5034],[0.298,0.8417],[0.685,0.5349],[0.684,0.6474],[0.655,0.4584],[0.611,0.6947],[0.588,0.6849],[0.572,0.2243],[0.57,0.4246],[0.545,0.4794]],cafe:[[0.5902,0.7244],[0.535,0.7997],[0.5396,0.5166],[0.4807,0.625],[0.4761,0.7907],[0.4171,0.5801],[0.3573,0.7044],[0.6501,0.8515],[0.6418,0.7459],[0.4991,0.5359],[0.4669,0.7265],[0.3877,0.4689],[0.384,0.7341],[0.3232,0.596],[0.2118,0.8184],[0.6096,0.7652],[0.5304,0.5463],[0.5193,0.5912],[0.4567,0.8384],[0.4015,0.4427],[0.3849,0.6754],[0.5525,0.576],[0.5221,0.6671],[0.5138,0.5615],[0.4576,0.8142],[0.4134,0.7355],[0.3352,0.5511],[0.4153,0.7182],[0.3738,0.5635],[0.6298,0.8363],[0.582,0.817],[0.2772,0.6126],[0.6004,0.7037],[0.5488,0.6526],[0.4751,0.5946],[0.4687,0.4275],[0.407,0.3287],[0.3177,0.7866],[0.2993,0.6575],[0.291,0.7445],[0.2422,0.7472],[0.5921,0.5622],[0.5285,0.8156],[0.5138,0.4634],[0.477,0.3605],[0.4457,0.6367],[0.6694,0.712],[0.6059,0.826],[0.5783,0.7756],[0.5414,0.4365],[0.5083,0.4406],[0.4991,0.7852],[0.4751,0.8577],[0.4494,0.5891],[0.3996,0.7866],[0.3444,0.6098],[0.2486,0.7921],[0.5654,0.6941],[0.5046,0.6153],[0.4659,0.4448],[0.3223,0.6768],[0.2937,0.7749],[0.2707,0.8384],[0.6611,0.768],[0.5589,0.5407],[0.4134,0.6298],[0.384,0.3778],[0.372,0.4848],[0.6096,0.7956],[0.4834,0.3191],[0.4337,0.6754],[0.3683,0.5283],[0.3517,0.8101],[0.3416,0.7459],[0.454,0.4026],[0.4328,0.5511],[0.4263,0.4081],[0.3085,0.5635],[0.5433,0.5974],[0.5009,0.337],[0.4484,0.7776],[0.6934,0.7714],[0.4779,0.297],[0.4751,0.5642],[0.4659,0.4814],[0.4337,0.6568],[0.3683,0.4579],[0.3149,0.75],[0.2965,0.5311],[0.2136,0.7942],[0.5285,0.8425],[0.4751,0.5456],[0.4346,0.2942],[0.5773,0.7541],[0.4383,0.7238],[0.3858,0.5898],[0.3407,0.5041],[0.3306,0.7017],[0.4319,0.8052],[0.3711,0.4268],[0.3361,0.4551],[0.5773,0.5021],[0.3223,0.7693],[0.3112,0.5069],[0.6169,0.6602],[0.5939,0.6153],[0.4227,0.5173],[0.2993,0.6982],[0.2983,0.6291],[0.5902,0.5939],[0.453,0.3163],[0.3923,0.5159],[0.4346,0.7445],[0.4125,0.3826],[0.3591,0.7762],[0.3333,0.6271],[0.4963,0.578],[0.2698,0.6796],[0.57,0.6209],[0.5239,0.3619]],leel:[[0.4088,0.5345],[0.3923,0.6664],[0.3794,0.6913],[0.5939,0.7286],[0.4862,0.5097],[0.4816,0.6354],[0.4254,0.6464],[0.3287,0.7017],[0.6446,0.8198],[0.5599,0.6326],[0.5009,0.5601],[0.4632,0.6892],[0.4337,0.7155],[0.5387,0.761],[0.6188,0.8004],[0.5672,0.6022],[0.5267,0.5539],[0.4669,0.4876],[0.4503,0.3785],[0.4171,0.8529],[0.3969,0.8218],[0.3794,0.7624],[0.3646,0.6271],[0.5599,0.7355],[0.5387,0.8343],[0.4963,0.7383],[0.454,0.4572],[0.4429,0.5704],[0.4346,0.6029],[0.5331,0.5988],[0.4622,0.7735],[0.4586,0.8018],[0.4319,0.7396],[0.3582,0.8191],[0.5617,0.7541],[0.5645,0.808],[0.5285,0.8115],[0.4853,0.5946],[0.4282,0.4786],[0.3959,0.6001],[0.3517,0.759],[0.4991,0.7977],[0.4853,0.4116],[0.4015,0.6865],[0.4843,0.6685],[0.4816,0.4696],[0.6225,0.7804],[0.5276,0.518],[0.5092,0.7562],[0.4788,0.5711],[0.4604,0.6305],[0.4567,0.7258],[0.3794,0.587],[0.3564,0.6899],[0.3241,0.7686],[0.5912,0.7831],[0.5746,0.6954],[0.5378,0.645],[0.5046,0.7769],[0.4963,0.6209],[0.4862,0.8253],[0.4236,0.828],[0.3738,0.7141],[0.5497,0.7949],[0.547,0.7086],[0.4742,0.3854],[0.4346,0.6747],[0.4346,0.5463],[0.2873,0.7928],[0.5313,0.6278],[0.5285,0.6851],[0.4825,0.5366],[0.4484,0.8315],[0.418,0.7617],[0.384,0.6395],[0.5571,0.7776],[0.4871,0.7217],[0.4346,0.7873],[0.4309,0.5007],[0.3204,0.7521],[0.5239,0.5767],[0.2928,0.77],[0.4595,0.4337],[0.3978,0.7486],[0.57,0.6678],[0.3812,0.5407],[0.4604,0.5815],[0.4466,0.4157],[0.3996,0.4751],[0.5433,0.6644],[0.418,0.5587],[0.3297,0.7314],[0.546,0.5808],[0.5175,0.4896],[0.442,0.6954],[0.3407,0.6374],[0.3941,0.5594],[0.3665,0.6499],[0.2919,0.8322],[0.489,0.4896],[0.3554,0.7417],[0.4015,0.5152],[0.5884,0.7493],[0.5497,0.616],[0.4595,0.3591],[0.3545,0.6022],[0.5147,0.6602],[0.4328,0.4468],[0.4042,0.7169],[0.3582,0.5573],[0.5368,0.739],[0.512,0.4724],[0.2716,0.8184],[0.4705,0.5546],[0.4024,0.5773],[0.5037,0.4468]],ydp:[[0.546,0.404],[0.5074,0.5932],[0.4079,0.7417],[0.6924,0.817],[0.6759,0.7666],[0.558,0.6305],[0.4936,0.6547],[0.395,0.5145],[0.3867,0.6354],[0.2523,0.828],[0.6372,0.7258],[0.582,0.7949],[0.5764,0.5097],[0.4871,0.7134],[0.453,0.6188],[0.418,0.596],[0.418,0.471],[0.3149,0.6754],[0.7182,0.73],[0.6602,0.654],[0.6547,0.7852],[0.5976,0.8494],[0.5921,0.4682],[0.5893,0.6271],[0.581,0.6878],[0.5654,0.7576],[0.5608,0.8467],[0.5488,0.739],[0.5405,0.4309],[0.5341,0.3122],[0.5083,0.4282],[0.5028,0.3895],[0.4982,0.4938],[0.4171,0.3999],[0.4134,0.8115],[0.3738,0.7742],[0.314,0.7514],[0.7109,0.8384],[0.5534,0.5097],[0.5414,0.5504],[0.5138,0.5159],[0.4678,0.6001],[0.4383,0.7825],[0.3527,0.741],[0.651,0.6133],[0.651,0.5953],[0.6234,0.7003],[0.5737,0.5276],[0.5258,0.4613],[0.4641,0.5007],[0.4144,0.7175],[0.3002,0.77],[0.7219,0.7825],[0.6639,0.8135],[0.5718,0.3985],[0.5203,0.6243],[0.4807,0.5615],[0.4512,0.8633],[0.6031,0.5836],[0.558,0.5994],[0.5562,0.6948],[0.5203,0.7072],[0.5064,0.8163],[0.4521,0.6471],[0.384,0.5919],[0.675,0.6816],[0.4761,0.5442],[0.4751,0.4427],[0.4503,0.7334],[0.4319,0.4254],[0.3886,0.5601],[0.3232,0.7279],[0.4797,0.4634],[0.3711,0.8425],[0.5295,0.5663],[0.4733,0.3101],[0.4328,0.5394],[0.6814,0.6022],[0.512,0.6823],[0.3867,0.6561],[0.3527,0.768],[0.3527,0.7065],[0.7081,0.5912],[0.6657,0.7314],[0.5552,0.384],[0.4696,0.3481],[0.6888,0.8363],[0.6667,0.6982],[0.4742,0.3819],[0.3904,0.4413],[0.6427,0.5787],[0.6087,0.6651],[0.5064,0.4075],[0.5028,0.471],[0.4825,0.2873],[0.3361,0.8032],[0.5967,0.7424],[0.5681,0.5477],[0.5,0.5483],[0.4926,0.5235],[0.3481,0.6492],[0.4797,0.4807],[0.4383,0.6982],[0.3324,0.6264],[0.3011,0.7072],[0.616,0.5988],[0.5976,0.7093],[0.5737,0.4517],[0.546,0.3688],[0.3969,0.6878],[0.3508,0.8336],[0.6096,0.5014],[0.5276,0.2845],[0.4761,0.6913],[0.4503,0.3895],[0.3766,0.4938],[0.582,0.4144],[0.4374,0.6713],[0.361,0.6174],[0.2873,0.8073]],arko26:[[0.6519,0.5649],[0.5009,0.3508],[0.4742,0.6982],[0.3674,0.6001],[0.3545,0.8128],[0.6805,0.7693],[0.6188,0.7804],[0.5681,0.4102],[0.5331,0.6526],[0.4586,0.4392],[0.4162,0.6285],[0.4107,0.4006],[0.3665,0.7825],[0.3656,0.7265],[0.6492,0.6989],[0.6096,0.7244],[0.605,0.4468],[0.5645,0.8253],[0.4807,0.6526],[0.418,0.5891],[0.4171,0.4696],[0.3867,0.7983],[0.7477,0.7873],[0.6501,0.7224],[0.5562,0.7286],[0.5276,0.2334],[0.4862,0.5615],[0.3886,0.5304],[0.5479,0.576],[0.5387,0.3142],[0.5322,0.8122],[0.5064,0.2079],[0.5046,0.8135],[0.4263,0.308],[0.3895,0.5628],[0.3766,0.6802],[0.7017,0.7535],[0.6022,0.6057],[0.5387,0.6775],[0.5387,0.636],[0.5092,0.1768],[0.4429,0.6381],[0.4088,0.8854],[0.4015,0.7845],[0.3886,0.6402],[0.3785,0.7548],[0.6077,0.7997],[0.5994,0.4703],[0.7127,0.8722],[0.6096,0.8494],[0.4963,0.5035],[0.5847,0.4876],[0.5249,0.5242],[0.6676,0.8253],[0.6667,0.8543],[0.4687,0.2286],[0.7173,0.7838],[0.5249,0.2852],[0.6289,0.3287],[0.6022,0.5421],[0.5783,0.5642],[0.5663,0.2472],[0.5543,0.3709],[0.6989,0.6146],[0.6381,0.6519],[0.5635,0.2776],[0.4494,0.7555],[0.4319,0.6119],[0.4199,0.6568],[0.4079,0.7624],[0.6639,0.6865],[0.605,0.6416],[0.3904,0.5138],[0.4208,0.8128],[0.4337,0.6865],[0.4797,0.8052],[0.4144,0.4378],[0.3471,0.75],[0.4788,0.2023],[0.4963,0.5898],[0.6832,0.7348],[0.5479,0.5297],[0.453,0.2735],[0.7256,0.8218],[0.5285,0.1885],[0.5064,0.7459],[0.4724,0.4109],[0.6455,0.7673],[0.6934,0.654],[0.7072,0.8059],[0.4807,0.739],[0.4724,0.761],[0.418,0.9081],[0.5331,0.732],[0.512,0.7942],[0.64,0.6278],[0.3692,0.8743],[0.5654,0.4392],[0.639,0.7997],[0.732,0.7286],[0.4254,0.7231],[0.5663,0.212],[0.4797,0.826],[0.5921,0.357],[0.3527,0.8384],[0.6906,0.8232],[0.6667,0.7106],[0.489,0.2845]]};
   var IW=1086, IH=1448, dpr=Math.min(window.devicePixelRatio||1,2);
   function setPts(im){img=im; IW=+im.getAttribute('width'); IH=+im.getAttribute('height'); pts=[]; (LEDS[im.dataset.led]||[]).forEach(function(p){pts.push({u:p[0],v:p[1],ph:rnd(0,6.28),w:rnd(.9,2.2),pk:rnd(.75,1),x:0,y:0})});}
   var tc=tw.getContext('2d'), sc=sn.getContext('2d'), pts=[], flakes=[], W=0, H=0, FW=0, FH=0;
@@ -2538,6 +2704,24 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
   document.querySelectorAll('.sheet2 .tp').forEach(function(c){ var b = c.querySelector('b'), x = c.querySelector('s'); if (b && x) { b.textContent = x.textContent; x.remove(); } });
   var tl = document.querySelectorAll('.tl li'); if (tl.length > 2) { tl[1].classList.remove('on'); tl[2].classList.add('on'); }
   /* 얼리버드 일정표·Q&A는 지우지 않고 숨김 (내년 다시 사용, class="eb") */
+})();
+</script>
+<script>
+/* 시즌 마감 뒤 (<meta name="tl-season-end"> 다음 날부터): 예약 문구 → 내년 얼리버드 알림 받기. 내년엔 날짜 한 줄만 바꾸면 됨 */
+(function(){
+  var m = document.querySelector('meta[name="tl-season-end"]'); if (!m) return;
+  var v = m.content.split('-'), end = Date.UTC(+v[0], v[1] - 1, +v[2]);
+  if (Date.now() + 9 * 3600000 < end + 86400000) return;
+  var y = +v[0], ny = y + 1, ch = 'https://pf.kakao.com/_XqWFX';
+  document.documentElement.classList.add('off-season');
+  var se = document.querySelector('.hero .season');
+  if (se) se.innerHTML = y + ' 시즌 예약 마감 · <a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="hero">' + ny + ' 얼리버드 알림 받기</a>';
+  var dd = document.getElementById('dday');
+  if (dd) dd.innerHTML = y + ' 시즌 예약은 마감되었습니다 · <a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="contact">' + ny + ' 얼리버드 알림 받기</a>';
+  var bt = document.querySelector('.bar-promo');
+  if (bt) bt.innerHTML = '<b>' + y + ' 시즌 예약 마감</b><a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="bar">' + ny + ' 얼리버드 알림 받기</a>';
+  var hs = document.getElementById('heroSlot'); if (hs) hs.hidden = true;
+  document.addEventListener('click', function(e){ var a = e.target.closest('.ns-link'); if (a && window.gtag) try { gtag('event', 'next_season_alert', { at: a.dataset.ns }); } catch (x) {} });
 })();
 </script>
 <dialog class="qd" id="quoteDlg" aria-labelledby="qdT">
@@ -3090,7 +3274,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[data-dt]
 (function(){var t=0;function chk(){t=0;var h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<h*.96&&r.bottom>0)e.classList.add('in');});}
 addEventListener('scroll',function(){if(!t)t=setTimeout(chk,180);},{passive:true});addEventListener('load',function(){setTimeout(chk,2600)});})();
 </script>
-<dialog class="vd-dlg" id="vdDlg" aria-label="영상 보기"><button type="button" class="vd-x" aria-label="닫기">×</button><video controls muted loop playsinline preload="none"></video></dialog>
+<dialog class="vd-dlg" id="vdDlg" aria-label="영상 보기"><button type="button" class="vd-x" aria-label="닫기">×</button><video controls muted loop playsinline preload="none"></video><div class="vd-foot" id="vdFoot" hidden><p class="vd-info"><b id="vdName"></b><span id="vdMeta"></span></p><div class="vd-acts"><button type="button" class="btn btn-sm vd-est" id="vdEst">이 크기로 견적</button><button type="button" class="btn btn-sm btn-kakao" id="vdAsk">카톡 상담</button></div></div></dialog>
 <script>
 /* 제작 공정 영상: 화면에 보일 때만 받아서 반복 재생, 누르면 크게 */
 (function(){
@@ -3150,9 +3334,11 @@ addEventListener('scroll',function(){if(!t)t=setTimeout(chk,180);},{passive:true
   function hero(){
     var el = document.getElementById('heroSlot'); if (!el) return;
     var any = false;
-    for (var d = 1; d <= 30; d++) { var st = state(key(11, d)); if (st === 'full' || st === 'part') { any = true; break; } }
+    var kn = new Date(Date.now() + 9 * 3600000), mo = kn.getUTCMonth() + 1; if (mo < 11 || mo > 12) mo = 11;
+    if (document.documentElement.classList.contains('off-season')) { el.hidden = true; return; }
+    for (var d = mo === 12 ? kn.getUTCDate() : 1; d <= 31; d++) { var st = state(key(mo, d)); if (st === 'full' || st === 'part') { any = true; break; } }
     if (!any) { el.hidden = true; return; }
-    el.querySelector('span').innerHTML = '<b>11월 일부 일정 마감</b> · 남은 일정 보기';
+    el.querySelector('span').innerHTML = '<b>' + mo + '월 일부 일정 마감</b> · 남은 일정 보기';
     el.hidden = false;
   }
   function apply(c, t, isLive){ closed = c || {}; live = !!isLive; if (t) { var x = new Date(t); at = (x.getMonth() + 1) + '/' + x.getDate() + ' ' + pad(x.getHours()) + ':' + pad(x.getMinutes()); } draw(); hero(); subs.forEach(function(f){ try { f(); } catch (e) {} }); }
@@ -3216,9 +3402,23 @@ fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fo
     var so=document.createElement('source'); so.src=b.dataset.vid; so.type='video/mp4'; big.appendChild(so);
     if(b.dataset.poster) big.poster=b.dataset.poster; else big.removeAttribute('poster');
     d.classList.toggle('sq',!!b.dataset.sq); d.classList.toggle('tall',!b.dataset.sq);
+    var card=b.closest('.tc, .hc-item'), foot=document.getElementById('vdFoot');
+    if(card&&foot){
+      var nm=card.querySelector('figcaption b'), sp=card.querySelector('figcaption span'), oc=card.querySelector('figcaption .oc');
+      document.getElementById('vdName').textContent=nm?nm.textContent:'';
+      document.getElementById('vdMeta').textContent=[sp?sp.textContent:'',oc?oc.textContent:''].filter(Boolean).join(' · ');
+      d._size=sp?sp.textContent.split('·')[0].trim():''; d._name=nm?nm.textContent:'';
+      document.getElementById('vdAsk').dataset.ctx=d._name; foot.hidden=false; d.classList.add('has-foot');
+    } else if(foot){ foot.hidden=true; d.classList.remove('has-foot'); }
     big.load(); if(d.showModal) d.showModal(); var p=big.play(); if(p&&p.catch)p.catch(function(){});
     if(window.gtag) try{ gtag('event','video_play',{src:b.dataset.vid}); }catch(x){}
   });
+  var est=document.getElementById('vdEst');
+  if(est) est.addEventListener('click',function(){
+    var map={'1.35m':'s135','1.95m':'s195','2.3m':'s230','2.9m':'s290'}; big.pause(); d.close();
+    if(window.openQuote) window.openQuote(map[d._size]?{size:map[d._size]}:{},'video');
+  });
+  var ask=document.getElementById('vdAsk'); if(ask) ask.addEventListener('click',function(){ big.pause(); d.close(); if(window.__openAsk) window.__openAsk(d._name?"'"+d._name+"' 사례":'', null); });
 })();
 </script>
 <script>
