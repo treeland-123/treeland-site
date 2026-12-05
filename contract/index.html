@@ -303,6 +303,14 @@ const contentRows = c => [
 
 function para(t){ if(t.startsWith("§")) return `<p class="s">${esc(t.slice(1))}</p>`; return `<p class="${/^[①-⑳]/.test(t)?"i":""}">${esc(t)}</p>`; }
 
+// 계약별 임대료 지급기한 예외 (일회성, 대표님 지시). 기본은 설치 완료일로부터 3일
+// 2026-12-05 전북테크노파크 14일. 서명본 PDF·확인값(hash)도 바뀐 조항으로 만들어짐 — admin/ui.js PAY_DAYS와 같이 고칠 것
+const PAY_DAYS = { fca0df87cc: 14 };
+function applyPayDays(){
+  const d = C && PAY_DAYS[C.id]; if(!d) return;
+  TERMS.forEach(t => { t[1] = t[1].map(x => x.replace("설치 완료일로부터 3일 이내에 임대료 전액", `설치 완료일로부터 ${d}일 이내에 임대료 전액`)); });
+  document.querySelectorAll(".key span").forEach(e => { e.textContent = e.textContent.replace("설치 완료일로부터 3일 이내에 지급", `설치 완료일로부터 ${d}일 이내에 지급`); });
+}
 function renderTerms(){
   $("#terms").innerHTML = `<p>${esc(PREAMBLE)}</p>` + TERMS.map(([h, ps]) => `<h3>${esc(h)}</h3>` + ps.map(t =>
     t === "@TABLE" ? `<p>제2조의 표는 위 '계약 내용'과 같습니다.</p>` :
@@ -548,6 +556,7 @@ async function init(){
     if(!j.ok) return failView("계약서를 찾을 수 없습니다", "링크 주소가 정확한지 확인해 주세요. 문의 070-4571-7467");
     if(j.signed){ showApp(); $("#app").hidden = true; $("#doneView").hidden = false; $("#doneView h1").textContent = "이미 서명된 계약입니다"; $("#doneMsg").textContent = "서명한 계약서는 서명 당시 입력하신 이메일로 발송되었습니다. 다시 받으셔야 하면 070-4571-7467로 연락해 주세요."; return; }
     C = j.contract; if(j.stamp) C.stamp = j.stamp;
+    applyPayDays();
   } else { C = SAMPLE; $("#demoNote").hidden = false; }
   if(C.place && !$("#f-addr").value) $("#f-addr").value = C.place;
   showApp();

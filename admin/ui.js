@@ -46,7 +46,10 @@
     if(it.doneIn) return ["설치 완료", "ok"];
     return ["설치 예정", "acc"];
   }
-  const dueKey = key => { const d = new Date(key + "T00:00:00"); d.setDate(d.getDate() + 3); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  // 임대료 지급기한: 설치일+3일. 계약별 예외(일회성)는 PAY_DAYS — contract/index.html PAY_DAYS와 같게 (12/5 전북테크노파크 14일)
+  const PAY_DAYS = { fca0df87cc: 14 };
+  const payDays = it => (it && PAY_DAYS[it.id]) || 3;
+  const dueKey = (key, days = 3) => { const d = new Date(key + "T00:00:00"); d.setDate(d.getDate() + days); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   function payWaiting(list, extras){
     const t = seoulKey();
     return list.filter(it => SIGNED(it) && !it.halt && !it.archived && !TL.isPaid(it, extras) && (it.doneIn || (((parts(it.install) || {}).key) || "9") < t));
@@ -115,7 +118,7 @@
     G.week = G.install.filter(x => { const p = parts(x.install); if(!p) return false; const dd = dayDiff(p.key); return dd <= 6 && dd >= -14; });
     G.late = G.week.filter(x => dayDiff(parts(x.install).key) < 0);
     G.pay = owner ? payWaiting(live, d.extras).sort(byIn) : [];
-    G.over = G.pay.filter(x => { const p = parts(x.install); return p && dueKey(p.key) < t; });
+    G.over = G.pay.filter(x => { const p = parts(x.install); return p && dueKey(p.key, payDays(x)) < t; });
     // 입금 완료: 장부 기준, 최근 입금 순
     G.paid = owner ? live.filter(x => SIGNED(x) && TL.isPaid(x, d.extras)).sort((a, b) => String(TL.paidDate(b, d.extras)).localeCompare(String(TL.paidDate(a, d.extras)))) : [];
     G.ret = live.filter(x => SIGNED(x) && !x.doneOut && parts(x.retrieve)).sort(byOut);
@@ -165,7 +168,7 @@
   /* 미결제 재안내: 입금 기한(설치일+3일)이 지난 날 수와 1차/2차(기한 후 7일 이상) */
   function overdue(it){
     const p = parts(it.install); if(!p) return null;
-    const due = dueKey(p.key), over = -dayDiff(due);
+    const due = dueKey(p.key, payDays(it)), over = -dayDiff(due);
     return over >= 1 ? { due, over, level: over >= 7 ? 2 : 1 } : null;
   }
   // 카드 결제 안내 줄 (대표님 양식 11/21): 스토어 링크는 건마다 새로 만들어 넣으므로 「(링크)」 자리만, 예약결제 옵션 = 그 현장 견적번호
@@ -181,7 +184,7 @@
       ? ["안녕하세요, 트리랜드입니다.", `${nm}트리 설치 건 대금이 기한(${dueTxt})에서 7일이 지나도록 확인되지 않아 다시 안내드립니다.`]
       : ["안녕하세요, 트리랜드입니다.", `${nm}트리 설치 건 결제 관련해 다시 연락드립니다.`, `${dueTxt}까지로 안내드린 금액이 아직 확인되지 않아 한 번 더 안내드립니다.`];
     const tail = od.level === 2
-      ? ["계약서 제6조에 따라 설치 완료일로부터 3일 이내 결제 조건이며, 처리 일정이 따로 있으시면 회신 부탁드립니다."]
+      ? [`계약서 제6조에 따라 설치 완료일로부터 ${payDays(it)}일 이내 결제 조건이며, 처리 일정이 따로 있으시면 회신 부탁드립니다.`]
       : [`이미 ${card ? "결제" : "입금"}하셨다면 ${card ? "결제일" : "입금일과 입금자명"}을 알려 주세요. 바로 확인하겠습니다.`];
     return [...head, "", ...pay, "", ...tail, ...tax].join("\n");
   }
@@ -202,7 +205,7 @@
     if(mode === "out") when = whenCell(it.retrieve, "");
     else when = whenCell(it.install, mode === "pay" ? "설치" : "");
     if(mode === "pay"){
-      const p = parts(it.install), od = p && dueKey(p.key) < seoulKey();
+      const p = parts(it.install), od = p && dueKey(p.key, payDays(it)) < seoulKey();
       chip = [od ? "기한 지남" + (it.remind && it.remind.n ? ` · 재안내 ${it.remind.n}회` : "") : "입금 대기", od ? "bad" : "wait"];
     }
     if(mode === "out" && !it.doneOut) chip = ["회수 예정", "ret"];
@@ -322,5 +325,5 @@
     return { rows, check, addons: [...addons.values()] };
   }
 
-  window.UI = { quoteSheet, WD, esc, won, man, parts, dayDiff, seoulKey, timeKo, rel, whenCell, short, telHref, telShow, normName, stage, SIGNED, dueKey, payWaiting, cache, countUp, rise, skRows, loadAll, quoteList, events, groups, jobUrl, rowHtml, quoteRow, taxState, taxInfoText, taxReqText, copyText, overdue, cardLines, remindText, BOX, parseTrees, materials, matTotals };
+  window.UI = { quoteSheet, payDays, WD, esc, won, man, parts, dayDiff, seoulKey, timeKo, rel, whenCell, short, telHref, telShow, normName, stage, SIGNED, dueKey, payWaiting, cache, countUp, rise, skRows, loadAll, quoteList, events, groups, jobUrl, rowHtml, quoteRow, taxState, taxInfoText, taxReqText, copyText, overdue, cardLines, remindText, BOX, parseTrees, materials, matTotals };
 })();

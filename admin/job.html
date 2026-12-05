@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/admin/auth.js?v=13" data-page="job"></script>
-<script src="/admin/ui.js?v=19"></script>
+<script src="/admin/ui.js?v=20"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>건 상세 · 트리랜드 관리</title>
@@ -350,7 +350,7 @@ function payState(it){
   if(it.status !== "서명완료" || it.halt) return null;
   const p = parts(it.install), t = UI.seoulKey();
   if(!it.doneIn && (!p || p.key >= t)) return null;
-  const due = p ? UI.dueKey(p.key) : "";
+  const due = p ? UI.dueKey(p.key, UI.payDays(it)) : "";
   const rm = it.remind && it.remind.n ? ` · 재안내 ${it.remind.n}회 (${short(String(it.remind.at).slice(0, 10))})` : "";
   return due && due < t ? [`입금 기한 지남 · ${short(due)}${rm}`, "bad"] : [`입금 대기${due ? " · 기한 " + short(due) : ""}`, "wait"];
 }
