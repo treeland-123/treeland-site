@@ -305,9 +305,16 @@ function para(t){ if(t.startsWith("§")) return `<p class="s">${esc(t.slice(1))}
 
 // 계약별 임대료 지급기한 예외 (일회성, 대표님 지시). 기본은 설치 완료일로부터 3일
 // 2026-12-05 전북테크노파크 14일. 서명본 PDF·확인값(hash)도 바뀐 조항으로 만들어짐 — admin/ui.js PAY_DAYS와 같이 고칠 것
-const PAY_DAYS = { fca0df87cc: 14 };
+// 0 = 지급기한 문구 삭제 (2026-12-07 지미존스 어린이대공원역점, 선결제)
+const PAY_DAYS = { fca0df87cc: 14, "91265f51f9": 0 };
 function applyPayDays(){
-  const d = C && PAY_DAYS[C.id]; if(!d) return;
+  const d = C && PAY_DAYS[C.id];
+  if(d === 0){
+    TERMS.forEach(t => { t[1] = t[1].map(x => x.startsWith("② 갑은 설치 완료일로부터 3일 이내에") ? "② 갑은 임대료 전액을 을에게 지급하여야 한다." : x); });
+    document.querySelectorAll(".key span").forEach(e => { if(e.textContent.includes("설치 완료일로부터 3일 이내에 지급")) e.remove(); });
+    return;
+  }
+  if(!d) return;
   TERMS.forEach(t => { t[1] = t[1].map(x => x.replace("설치 완료일로부터 3일 이내에 임대료 전액", `설치 완료일로부터 ${d}일 이내에 임대료 전액`)); });
   document.querySelectorAll(".key span").forEach(e => { e.textContent = e.textContent.replace("설치 완료일로부터 3일 이내에 지급", `설치 완료일로부터 ${d}일 이내에 지급`); });
 }
