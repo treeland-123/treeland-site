@@ -3521,7 +3521,8 @@ addEventListener('scroll',function(){if(!t)t=setTimeout(chk,180);},{passive:true
   var dim = function(m){ return new Date(YEAR, m, 0).getDate(); };
   // 11월 월·화·수·금(18일 제외)은 항상 '일부 마감'으로 표시 (대표님 지시 10/29). 실제 예약으로 하루가 다 차면 '마감'
   function fixedPart(k){ var t = k.split('-'); if (+t[1] !== 11 || k === '2026-11-18') return false; var w = new Date(+t[0], +t[1] - 1, +t[2]).getDay(); return w === 1 || w === 2 || w === 3 || w === 5; }
-  function state(k){ if (k <= today) return 'past'; var c = closed[k] || {}; if (c.am && c.pm) return 'full'; return c.am || c.pm || fixedPart(k) ? 'part' : 'open'; }
+  var CLOSE_TO = '2026-12-20';   // 이 날짜까지 전부 마감 (대표님 지시 12/13)
+  function state(k){ if (k <= today) return 'past'; if (k <= CLOSE_TO) return 'full'; var c = closed[k] || {}; if (c.am && c.pm) return 'full'; return c.am || c.pm || fixedPart(k) ? 'part' : 'open'; }
   // 달력 한 달 그리기 (사이트 달력과 1분 견적이 같이 씀). pick이 있으면 고를 수 있는 날짜는 버튼
   function month(m, pick){
     var h = WD.map(function(w, i){ return '<span class="sl-w' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</span>'; }).join('');
