@@ -143,13 +143,29 @@
   }
   const jobUrl = it => `/admin/job.html?id=${encodeURIComponent(it.id)}`;
   /* 세금계산서 상태: 발행 완료(장부 체크) > 발행 대기(정보 있음) > 요청함 n일째 > 미등록 */
+  // 사업자등록번호 검증숫자 확인 (오타로 '정보 있음'이 되지 않게)
+  function bizOk(b){
+    const d = String(b || "").replace(/\D/g, ""); if(d.length !== 10) return false;
+    const w = [1,3,7,1,3,7,1,3,5]; let s = 0;
+    for(let i = 0; i < 9; i++) s += Number(d[i]) * w[i];
+    s += Math.floor(Number(d[8]) * 5 / 10);
+    return (10 - s % 10) % 10 === Number(d[9]);
+  }
   function taxState(it, extras){
     const t = it.tax || {}, ex = extras && extras[it.id];
     if(ex && ex.taxInvoice) return { k:"done", label:"발행 완료", cls:"ok" };
     if(t.kind === "person" && t.phone) return { k:"ready", label:"현금영수증 발행 대기", cls:"ret", person:true };
-    // 발행 대기 = 사업자등록증을 받았거나, 상호·업종·사업자번호를 다 받았고 받을 이메일이 있음
-    const biz = String(t.biz || it.biz || "").replace(/\D/g, ""), email = t.email || it.email;
-    if(email && (t.doc || (biz.length === 10 && (t.name || it.name) && t.item))) return { k:"ready", label:"발행 대기", cls:"ret" };
+    // 발행 대기 = 사업자등록증을 받았거나, 사업자번호·상호·대표자가 있고 받을 이메일이 있음
+    // (계약서 서명 때 적은 값도 인정. 업종은 있으면 쓰고 없어도 막지 않음. 이메일은 계약 담당자 이메일도 인정)
+    const biz = t.biz || it.biz, email = t.email || it.email;
+    const name = t.name || it.name, rep = t.rep || it.rep;
+    if(email && t.doc) return { k:"ready", label:"발행 대기", cls:"ret" };
+    if(email && name && rep && bizOk(biz)){
+      const src = t.biz || t.item || t.at ? "" : "계약서";
+      return { k:"ready", label: src ? "정보 있음(발급 대기)" : "발행 대기", cls:"ret", src };
+    }
+    if(email && name && String(biz || "").replace(/\D/g, "").length === 10)
+      return { k:"none", label:"사업자번호 확인 필요", cls:"bad", bizCheck:true };
     if(t.req){ const n = Math.max(0, -dayDiff(String(t.req).slice(0, 10))); return { k:"req", label: n ? `요청 ${n}일째` : "오늘 요청함", cls: n >= 3 ? "bad" : "wait", days:n }; }
     return { k:"none", label:"미등록", cls:"bad" };
   }
@@ -158,7 +174,7 @@
     const t = it.tax || {}, n = Number(it.price) || 0, v = Math.round(n * 0.1), p = parts(it.install), day = p ? p.key : "";
     if(t.kind === "person") return [`[현금영수증 발행 정보] ${it.name || ""}`, `휴대폰: ${t.phone}`, `거래일: ${day}`, `금액: ${won(n + v)}원 (공급가액 ${won(n)} + 부가세 ${won(v)})`].join("\n");
     return [`[세금계산서 발행 정보] ${it.name || ""}`, t.doc ? `사업자등록증: ${t.doc}` : "",
-      `상호: ${t.name || it.name || ""}`, `사업자등록번호: ${t.biz || it.biz || ""}`, `대표자: ${t.rep || it.rep || ""}`, t.item ? `업종: ${t.item}` : "",
+      `상호: ${t.name || it.name || ""}`, `사업자등록번호: ${t.biz || it.biz || ""}`, `대표자: ${t.rep || it.rep || ""}`, (t.type || t.item) ? `업태·종목: ${[t.type, t.item].filter(Boolean).join(" / ")}` : "업태·종목: (계약서에 없음, 필요하면 확인)",
       `이메일: ${t.email || it.email || ""}`, t.addr ? `주소: ${t.addr}` : "",
       `작성일자: ${day}`, `품목: 크리스마스트리 대여·설치`, `공급가액: ${won(n)}원`, `세액: ${won(v)}원`, `합계: ${won(n + v)}원`].filter(Boolean).join("\n");
   }
