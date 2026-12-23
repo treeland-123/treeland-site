@@ -1517,6 +1517,38 @@ button.sl-d:active{transform:scale(.94)}
 @media (max-width:420px){.vd-foot{flex-wrap:wrap}.vd-acts{width:100%}.vd-acts .btn{flex:1}}
 .vd-dlg.sq{max-width:min(92vw,480px)}
 .vd-dlg.sq video{aspect-ratio:1/1;object-fit:cover;background:transparent}
+/* ---------- 시즌 마감 뒤 화면 (html.off-season) ---------- */
+.os{display:none!important}
+.qcta-b em,.ask-est em{font-style:normal}
+.off-season .no-os{display:none!important}
+.off-season .os.next{display:block!important}
+.off-season .os.bar-os{display:block!important}
+.off-season .os.ch-main{display:grid!important}
+.off-season .os.btn,.off-season .os.hero-al{display:inline-flex!important}
+.off-season .hero .tag.hp,.off-season .hero .hero-note,.off-season .hero .hero-kakao,.off-season .hero .hero-resume{display:none!important}
+.hero-al{align-items:center;justify-content:center;width:fit-content;min-height:50px;margin-top:6px;padding:12px 24px;border-radius:2px;background:var(--kakao);color:var(--kakao-ink);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media (max-width:900px){.hero-al{min-height:46px;padding:10px 18px;font-size:15px;box-shadow:0 2px 14px rgba(0,0,0,.35)}}
+.next{background:var(--surface)}
+.next .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.nx-a{display:grid;gap:24px;justify-items:start}
+.nx-s{list-style:none;margin:0;padding:0;width:100%;counter-reset:n}
+.nx-s li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);row-gap:4px;padding-block:16px;border-top:1px solid var(--line)}
+.nx-s li:last-child{border-bottom:1px solid var(--line)}
+.nx-s li::before{content:counter(n);grid-row:span 2;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.4;color:var(--berry)}
+.nx-s b{font-size:17px}
+.nx-s li>span{font-size:15px;color:var(--muted)}
+.nx-b{display:grid;gap:16px;padding:26px 24px;background:var(--paper);border:1px solid var(--line)}
+.nx-b h3{margin:0}
+.nx-b dl{display:grid;gap:14px;margin:0}
+.nx-b dt{font-size:15px;font-weight:700}
+.nx-b dd{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.nx-k{min-height:46px;padding:10px 16px;border:1px solid var(--pine);border-radius:2px;background:transparent;color:var(--pine);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+@media (max-width:760px){.next .wrap{grid-template-columns:minmax(0,1fr)}.nx-a .btn{width:100%;justify-content:center}}
+.ch-ask,.bar-os button{padding:0;border:0;background:none;font-family:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ch-ask{min-height:32px;color:var(--pine-muted)}
+.bar-os button{color:var(--ink)}
+.bar-al{flex:none;white-space:nowrap;text-decoration:none}
+@media (max-width:359px){.bar-al{padding-inline:10px;font-size:13px}.bar .bar-os b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -1528,7 +1560,7 @@ button.sl-d:active{transform:scale(.94)}
     <a class="logo" href="#top" aria-label="트리랜드 처음으로"><img src="img/logo-head-light.png" width="671" height="180" alt="TREELAND 트리랜드"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <div class="hdr-icons"><button type="button" class="hdr-ico" data-card="call" aria-label="전화 상담" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.5a12.5 12.5 0 0 0 6.3 6.3l1.5-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button><button type="button" class="hdr-ico" data-card="mail" aria-label="메일 문의" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 6.5l8 6.2 8-6.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button><a class="hdr-ico" href="https://www.instagram.com/treeland.official/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @treeland.official"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16.9" cy="7.1" r="1" fill="currentColor"/></svg></a></div>
-      <button type="button" data-sheet class="btn btn-kakao btn-sm">카카오톡 상담</button>
+      <button type="button" data-sheet class="btn btn-kakao btn-sm" data-os="카카오톡 문의">카카오톡 상담</button>
     </nav>
   </div>
 </header>
@@ -1551,9 +1583,9 @@ button.sl-d:active{transform:scale(.94)}
       </figure>
     <div class="wrap">
       <div class="hero-text">
-        <p class="season" data-p0="2026 시즌 · 예약 진행 중">2026 시즌 · 2차 얼리버드 <span class="e2d">11월 22일</span> 마감</p>
+        <p class="season" data-p0="2026 시즌 · 예약 진행 중" data-os="{y} 시즌 예약 마감">2026 시즌 · 2차 얼리버드 <span class="e2d">11월 22일</span> 마감</p>
         <h1>크리스마스트리 대여 · 설치</h1>
-        <p class="lead"><strong>검증된 디자인과 자체 제작 장식, <span class="nw">투명하고 합리적인 가격까지.</span></strong><br>여러 현장을 거치며 완성한 구성에, <span class="nw">디테일을 더했습니다.</span></p>
+        <p class="lead" data-os="<strong>올해 설치 예약은 마감되었습니다.</strong><br>{ny} 얼리버드가 시작되면 카카오톡으로 알려드립니다."><strong>검증된 디자인과 자체 제작 장식, <span class="nw">투명하고 합리적인 가격까지.</span></strong><br>여러 현장을 거치며 완성한 구성에, <span class="nw">디테일을 더했습니다.</span></p>
         <div class="tag hp" role="note">
           <b class="num" data-p0="1.35m 340,000원부터">1.35m 306,000원부터</b>
           <div class="hp-more"><div>
@@ -1561,11 +1593,12 @@ button.sl-d:active{transform:scale(.94)}
           </div></div>
         </div>
         <p class="hero-note" data-p0="부가세 별도">2차 얼리버드 최대 10% 할인 · 부가세 별도</p>
+        <a class="os hero-al" href="https://pf.kakao.com/_XqWFX" target="_blank" rel="noopener" data-ns="hero" data-os="{ny} 얼리버드 알림 받기">2027 얼리버드 알림 받기</a>
         <a class="hero-slot" id="heroSlot" href="#slots" hidden><i aria-hidden="true"></i><span></span></a>
         <button type="button" class="hero-resume" id="heroResume" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button>
         <div class="hero-acts">
           <a class="hero-cue" href="#cases" aria-label="설치 사례로 내려가기"><span><span class="m-only">아래로 내려 </span>설치 사례 보기</span><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 3v16M3 14l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <button type="button" class="hero-quote" data-quote="hero"><svg class="hq-i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.75" width="10" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1분 견적 내기</button>
+          <button type="button" class="hero-quote" data-quote="hero"><svg class="hq-i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.75" width="10" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-os="내년 예상 금액 보기">1분 견적 내기</span></button>
           <button type="button" data-sheet class="hero-kakao">카카오톡 상담</button>
           <a class="hero-cue hc-2" href="#cases" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M8 3v16M3 14l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -1593,7 +1626,7 @@ button.sl-d:active{transform:scale(.94)}
     <div class="wrap">
       <div class="sec-head">
         <img class="sec-mark" src="img/logo-mark.png" alt="" aria-hidden="true"><h2>설치 사례</h2>
-        <p>카페와 매장, 병원, 학교·학원, 공공·문화시설, 가정 등에 설치했습니다.</p>
+        <p data-os="{y} 시즌과 지난 시즌에 설치한 곳입니다. 업종별로 나눠 보실 수 있습니다.">카페와 매장, 병원, 학교·학원, 공공·문화시설, 가정 등에 설치했습니다.</p>
       </div>
       <div class="case-filter" role="group" aria-label="업종별 보기">
         <button type="button" data-f="all" aria-pressed="true">전체</button>
@@ -1814,7 +1847,30 @@ button.sl-d:active{transform:scale(.94)}
           </div>
         </div>
       </div>
-      <div class="case-cta tc-cta"><b>우리 공간에도 어울릴지 궁금하다면</b><p>설치할 공간 사진을 보내주시면 맞는 크기와 위치를 제안해 드립니다.</p><button type="button" data-sheet class="btn btn-kakao btn-sm">공간 사진 보내기</button></div>
+      <div class="case-cta tc-cta no-os"><b>우리 공간에도 어울릴지 궁금하다면</b><p>설치할 공간 사진을 보내주시면 맞는 크기와 위치를 제안해 드립니다.</p><button type="button" data-sheet class="btn btn-kakao btn-sm">공간 사진 보내기</button></div>
+    </div>
+  </section>
+
+  <!-- 시즌 마감 뒤에만 보이는 칸 (html.off-season) -->
+  <section class="os next" id="next">
+    <div class="wrap">
+      <div class="nx-a">
+        <h2><span class="ny">2027</span> 시즌 예약 안내</h2>
+        <ol class="nx-s">
+          <li><b>카카오톡 채널 추가</b><span>채널만 추가해 두시면 됩니다. 따로 적으실 내용은 없습니다.</span></li>
+          <li><b>얼리버드 시작 안내</b><span>예약 시작 날짜와 할인율이 정해지면 채널로 알려드립니다. <span class="yy">2026</span> 시즌에는 1차 최대 15%, 2차 최대 10%를 할인했습니다.</span></li>
+          <li><b>예약과 설치</b><span>얼리버드 기간에 예약하시고, 설치는 11월부터 원하시는 날짜에 맞춰 진행합니다.</span></li>
+        </ol>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_XqWFX" target="_blank" rel="noopener" data-ns="next" data-os="{ny} 얼리버드 알림 받기">2027 얼리버드 알림 받기</a>
+      </div>
+      <aside class="nx-b">
+        <h3>올해 설치하신 고객님께</h3>
+        <dl>
+          <div><dt>회수</dt><dd>1월~2월 초, 협의한 날짜에 방문해 철거·회수합니다. 날짜를 아직 정하지 않으셨다면 카카오톡으로 알려주세요.</dd></div>
+          <div><dt>사용 중 문의</dt><dd>조명이나 장식에 이상이 있으면 사진과 함께 보내주세요.</dd></div>
+        </dl>
+        <button type="button" data-sheet class="nx-k">카카오톡으로 문의하기</button>
+      </aside>
     </div>
   </section>
 
@@ -1872,7 +1928,7 @@ button.sl-d:active{transform:scale(.94)}
     <div class="wrap">
       <div class="sec-head">
         <h2>장식 색상</h2>
-        <p>공간의 벽과 가구 색을 보고 고르시면 됩니다. 정하기 어려우시면 공간 사진을 보내주세요.</p>
+        <p data-os="공간의 벽과 가구 색을 보고 고르시면 됩니다.">공간의 벽과 가구 색을 보고 고르시면 됩니다. 정하기 어려우시면 공간 사진을 보내주세요.</p>
       </div>
       <div class="colors" id="colorList">
         <figure class="color">
@@ -1901,7 +1957,7 @@ button.sl-d:active{transform:scale(.94)}
         </figure>
       </div>
       <div class="col-nav" id="colNav" hidden><p class="colors-hint">옆으로 넘겨 네 가지 색을 비교해 보세요.</p><button type="button" class="col-btn" id="colPrev" aria-label="이전 색상"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="col-btn" id="colNext" aria-label="다음 색상"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <div class="mid-cta"><p><b>어떤 색이 어울릴지 고민된다면</b>설치할 공간 사진을 보내주시면 벽과 가구 색에 맞춰 골라 드립니다.</p><button type="button" data-sheet class="btn btn-kakao">공간 사진 보내기</button></div>
+      <div class="mid-cta no-os"><p><b>어떤 색이 어울릴지 고민된다면</b>설치할 공간 사진을 보내주시면 벽과 가구 색에 맞춰 골라 드립니다.</p><button type="button" data-sheet class="btn btn-kakao">공간 사진 보내기</button></div>
     </div>
   </section>
 
@@ -1925,7 +1981,7 @@ button.sl-d:active{transform:scale(.94)}
     <div class="wrap">
       <div class="sec-head">
         <img class="sec-mark" src="img/logo-mark.png" alt="" aria-hidden="true"><h2>크기와 가격</h2>
-        <p>구성을 먼저 고르고, 아래 표에서 크기별 가격을 확인하세요.</p>
+        <p data-os="{y} 시즌 정가입니다. {ny} 가격은 얼리버드를 시작할 때 안내해 드립니다.">구성을 먼저 고르고, 아래 표에서 크기별 가격을 확인하세요.</p>
       </div>
       <div class="tiers">
         <article class="tier">
@@ -1985,14 +2041,14 @@ button.sl-d:active{transform:scale(.94)}
       </div>
       <p class="sheet-note">부가세 별도 · <strong>계약금 없이 설치 후 결제</strong> · 세금계산서 발행, 카드·현금 결제 가능</p>
       <p class="safe-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 2.5 3.6v4c0 3.3 2.3 5.8 5.5 6.9 3.2-1.1 5.5-3.6 5.5-6.9v-4Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7L10.6 6.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>모든 트리에는 화재 예방을 위해 KC 인증 전기안정기(SMPS)를 설치합니다.</p>
-      <ol class="tl" aria-label="예약과 설치 일정">
+      <ol class="tl no-os" aria-label="예약과 설치 일정">
         <li class="eb"><b class="num">~<span class="e1s">11.8</span></b><span>1차 얼리버드 예약<br>최대 15% 할인</span></li>
         <li class="on eb"><b class="num"><span class="e2b">11.9</span>~<span class="e2s">11.22</span></b><span>2차 얼리버드 예약<br>최대 10% 할인</span></li>
         <li><b class="num">~12월</b><span>설치</span></li>
         <li><b class="num">~2월 초</b><span>철거·회수</span></li>
       </ol>
 
-      <div class="slots roll" id="slots">
+      <div class="slots roll no-os" id="slots">
         <button type="button" class="sl-head" aria-expanded="false" aria-controls="slBody">
           <span class="sl-ht"><b id="slotsT">설치 예약 현황</b><small id="slSum">눌러서 펼쳐 보기</small></span>
           <span class="sl-chev" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2007,11 +2063,11 @@ button.sl-d:active{transform:scale(.94)}
       </div>
       <div class="qcta" id="estimate">
         <div class="qcta-t">
-          <p class="eyebrow">1분 견적</p>
-          <h3>금액부터 확인하세요</h3>
-          <p>장소, 크기, 구성을 고르고 인형·라탄 받침대 같은 추가 장식도 담아 보세요. 할인과 운임이 반영된 금액이 나오고, 나온 견적으로 바로 카톡 상담을 이어갈 수 있어요.</p>
+          <p class="eyebrow no-os">1분 견적</p>
+          <h3 data-os="내년 예상 금액">금액부터 확인하세요</h3>
+          <p data-os="장소와 크기, 구성을 고르시면 {y} 시즌 정가에 운임을 더한 금액이 나옵니다. 내년 예산을 잡으실 때 참고하세요. 가격은 달라질 수 있습니다.">장소, 크기, 구성을 고르고 인형·라탄 받침대 같은 추가 장식도 담아 보세요. 할인과 운임이 반영된 금액이 나오고, 나온 견적으로 바로 카톡 상담을 이어갈 수 있어요.</p>
         </div>
-        <button type="button" class="qcta-b" data-quote="price">1분 견적 내기<span aria-hidden="true">›</span></button>
+        <button type="button" class="qcta-b" data-quote="price"><em data-os="예상 금액 보기">1분 견적 내기</em><span aria-hidden="true">›</span></button>
         <button type="button" id="propsBtn" hidden>추가 소품</button>
       </div>
     </div>
@@ -2034,7 +2090,7 @@ button.sl-d:active{transform:scale(.94)}
     <div class="wrap">
       <div class="sec-head"><h2>자주 묻는 질문</h2></div>
       <div class="faq">
-        <details><summary>언제까지 예약해야 하나요?</summary><p data-p0="얼리버드 할인은 마감되었습니다. 지금은 정가로 예약하실 수 있습니다. 원하시는 설치 날짜가 있으시면 상담하실 때 함께 말씀해 주세요.">1차 얼리버드 할인은 11월 8일에 마감되었습니다. 지금은 2차 얼리버드 기간으로, <span class="e2d">11월 22일</span>까지 예약하시면 스탠다드는 5%, 프리미엄은 10% 할인됩니다. 원하시는 설치 날짜가 있으시면 상담하실 때 함께 말씀해 주세요.</p></details>
+        <details><summary data-os="{ny} 시즌은 언제부터 예약하나요?">언제까지 예약해야 하나요?</summary><p data-os="{y} 시즌 예약은 마감되었습니다. {ny} 얼리버드가 시작되면 카카오톡 채널로 알려드리니, 채널을 추가해 두시면 됩니다." data-p0="얼리버드 할인은 마감되었습니다. 지금은 정가로 예약하실 수 있습니다. 원하시는 설치 날짜가 있으시면 상담하실 때 함께 말씀해 주세요.">1차 얼리버드 할인은 11월 8일에 마감되었습니다. 지금은 2차 얼리버드 기간으로, <span class="e2d">11월 22일</span>까지 예약하시면 스탠다드는 5%, 프리미엄은 10% 할인됩니다. 원하시는 설치 날짜가 있으시면 상담하실 때 함께 말씀해 주세요.</p></details>
         <details><summary>예약 후 취소할 수 있나요?</summary><p>계약일로부터 7일 안에는 비용 없이 취소하실 수 있습니다. 그 뒤에는 설치일에 가까울수록 위약금이 생기며, 자세한 기준은 계약서에 적어 드립니다.</p></details>
         <details><summary>스탠다드와 프리미엄은 무엇이 다른가요?</summary><p>두 구성 모두 같은 트리와 LED 조명이 들어갑니다. 프리미엄은 오너먼트가 1.5배(2.3m 기준 80개에서 120개)이고, 벨벳 리본·솔방울·베리 장식이 더해집니다. 하단 시그니처 상자는 스탠다드가 1.95m 3개·2.3m 5개·2.9m 8개, 프리미엄은 6개·10개·15개로 두 배입니다. 트리 스커트는 스탠다드 122cm, 프리미엄 150cm이고, 상단 별은 프리미엄에만 리모컨으로 켜고 끄고 밝기를 조절하는 LED 별이 들어갑니다. 1.35m는 구성을 나누지 않고 프리미엄 장식에 기본 별을 단 단일 구성으로 운영합니다.</p></details>
         <details class="eb"><summary>얼리버드 기간에 예약하면 바로 설치되나요?</summary><p data-p0="설치는 11월부터 진행됩니다. 예약하실 때 원하시는 설치 날짜를 알려 주시면 일정에 맞춰 설치해 드립니다."><span class="e2d">11월 22일</span>은 2차 얼리버드 예약 마감일이며, 설치는 11월부터 진행됩니다. 예약하실 때 원하시는 설치 날짜를 알려 주시면 일정에 맞춰 설치해 드립니다.</p></details>
@@ -2055,12 +2111,12 @@ button.sl-d:active{transform:scale(.94)}
     <div class="wrap">
       <div class="ct-head">
         <p class="ct-dday" id="dday">2차 얼리버드 할인 · <span class="e2d">11월 22일</span>까지</p>
-        <p class="ct-after" data-p0="설치는 11월부터 진행합니다.">설치는 11월부터 진행합니다. 2차 얼리버드 할인은 <span class="e2d">11월 22일</span>까지입니다.</p>
-        <h2>사진을 보내주시면<br><mark class="on-dark">30분 안에</mark> 답장드립니다</h2>
-        <p>카카오톡으로 설치할 공간 사진을 보내주세요. 크기와 색상, 운임까지 넣은 금액을 알려드립니다.</p>
+        <p class="ct-after no-os" data-p0="설치는 11월부터 진행합니다.">설치는 11월부터 진행합니다. 2차 얼리버드 할인은 <span class="e2d">11월 22일</span>까지입니다.</p>
+        <h2 data-os="{ny} 얼리버드가 시작되면<br><mark class=&quot;on-dark&quot;>카카오톡으로</mark> 알려드립니다">사진을 보내주시면<br><mark class="on-dark">30분 안에</mark> 답장드립니다</h2>
+        <p data-os="채널을 추가해 두시면 예약 시작 날짜와 할인 내용을 보내드립니다.">카카오톡으로 설치할 공간 사진을 보내주세요. 크기와 색상, 운임까지 넣은 금액을 알려드립니다.</p>
       </div>
-      <button type="button" class="ct-more" id="ctMore" aria-expanded="false">보내주실 것 · 받으시는 것 보기<span aria-hidden="true">+</span></button>
-      <div class="ct-grid">
+      <button type="button" class="ct-more no-os" id="ctMore" aria-expanded="false">보내주실 것 · 받으시는 것 보기<span aria-hidden="true">+</span></button>
+      <div class="ct-grid no-os">
         <div class="ct-col">
           <h3>보내주실 것</h3>
           <ol class="ct-list">
@@ -2080,7 +2136,12 @@ button.sl-d:active{transform:scale(.94)}
         </div>
       </div>
       <div class="ct-channels">
-        <div class="ch ch-main">
+        <div class="ch ch-main os">
+          <span class="ch-label"><span class="ny">2027</span> 얼리버드 알림</span>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_XqWFX" target="_blank" rel="noopener" data-ns="contact">카카오톡 채널 추가하기</a>
+          <button type="button" data-sheet class="ch-ask">회수 날짜·이용 문의는 여기로</button>
+        </div>
+        <div class="ch ch-main no-os">
           <span class="ch-label">카카오톡 · 사진 상담</span>
           <a class="btn btn-kakao" href="https://pf.kakao.com/_XqWFX/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 공간 사진 보내기</a>
           <span class="ch-note">보통 30분 안에 답장</span>
@@ -2111,9 +2172,11 @@ button.sl-d:active{transform:scale(.94)}
 </footer>
 
 <div class="bar" id="bar">
-  <p class="bar-promo"><b>2차 얼리버드 최대 10% 할인</b><span class="e2d">11월 22일</span> 마감</p>
+  <p class="os bar-os"><b><span class="yy">2026</span> 시즌 예약 마감</b><button type="button" data-quote="bar">내년 예상 금액 보기</button></p>
+  <a class="os btn btn-sm btn-kakao bar-al" href="https://pf.kakao.com/_XqWFX" target="_blank" rel="noopener" data-ns="bar" data-os="{ny} 얼리버드 알림 받기">2027 얼리버드 알림 받기</a>
+  <p class="bar-promo no-os"><b>2차 얼리버드 최대 10% 할인</b><span class="e2d">11월 22일</span> 마감</p>
   <p class="bar-est" hidden><span>예상 합계 · 부가세 별도</span><b class="num" id="barTotal"></b></p>
-  <button type="button" class="btn btn-sm bar-quote" id="barBtn" data-quote="bar">1분 견적 내기</button>
+  <button type="button" class="btn btn-sm bar-quote no-os" id="barBtn" data-quote="bar">1분 견적 내기</button>
 </div>
 
 <dialog class="cc info" id="sgDlg" aria-label="사이즈 가이드">
@@ -2207,16 +2270,16 @@ button.sl-d:active{transform:scale(.94)}
 
 <dialog class="ask" id="askDlg" aria-labelledby="askT">
   <div class="ask-in">
-    <div class="ask-top"><img class="ask-mark" src="img/logo-mark.png" alt="" aria-hidden="true"><h3 id="askT">사진을 보내주시면 30분 안에 답장드립니다</h3><button type="button" class="ask-x" id="askClose" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    <div class="ask-top"><img class="ask-mark" src="img/logo-mark.png" alt="" aria-hidden="true"><h3 id="askT" data-os="카카오톡 문의">사진을 보내주시면 30분 안에 답장드립니다</h3><button type="button" class="ask-x" id="askClose" aria-label="닫기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
     <div class="ask-opt">
-      <p class="ask-n">먼저 금액이 궁금하다면</p>
-      <p class="ask-d">몇 가지만 고르면 예상 금액이 바로 나옵니다.</p>
-      <button type="button" class="btn ask-est" id="askEst">1분 견적 내기 <span aria-hidden="true">→</span></button>
+      <p class="ask-n" data-os="내년 금액이 궁금하다면">먼저 금액이 궁금하다면</p>
+      <p class="ask-d" data-os="{y} 시즌 정가로 계산한 예상 금액이 나옵니다.">몇 가지만 고르면 예상 금액이 바로 나옵니다.</p>
+      <button type="button" class="btn ask-est" id="askEst"><em data-os="예상 금액 보기">1분 견적 내기</em> <span aria-hidden="true">→</span></button>
     </div>
     <div class="ask-opt">
-      <p class="ask-n">바로 상담받고 싶다면</p>
-      <p class="ask-d">아래 네 가지를 보내주세요.</p>
-      <ul class="ask-list"><li>설치할 공간 사진 1~2장</li><li>설치 주소 (시·구까지)</li><li>희망 설치일</li><li>천장 높이 (대략)</li></ul>
+      <p class="ask-n" data-os="올해 설치하신 고객님이라면">바로 상담받고 싶다면</p>
+      <p class="ask-d" data-os="설치한 곳 이름과 원하시는 회수 날짜, 문의 내용을 보내주세요.">아래 네 가지를 보내주세요.</p>
+      <ul class="ask-list no-os"><li>설치할 공간 사진 1~2장</li><li>설치 주소 (시·구까지)</li><li>희망 설치일</li><li>천장 높이 (대략)</li></ul>
       <a class="btn btn-kakao ask-go" id="askGo" href="https://pf.kakao.com/_XqWFX/chat" target="_blank" rel="noopener noreferrer">카카오톡 열기</a>
       <p class="ask-msg" id="askMsg" role="status">누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.</p>
       <textarea class="copy-out" id="askOut" readonly hidden aria-label="복사할 문의 문구"></textarea>
@@ -2455,8 +2518,8 @@ button.sl-d:active{transform:scale(.94)}
       const card = (o) => {
         const ph = o.imgs.map(x => '<button type="button" class="pc-z" data-zoom-dyn aria-label="' + x[1] + ' 크게 보기"><img src="' + x[0] + '" alt="' + x[1] + '" loading="lazy"' + (x[2] ? ' data-tag="' + x[2] + '"' : '') + '></button>').join('');
         const multi = o.imgs.length > 1;
-        return '<figure class="pc' + (o.wide ? ' pc-wide' : '') + (o.fit ? ' pc-fit' : '') + (o.out ? ' pc-out' : '') + '" style="--r:' + (o.r || '1/1') + '">' +
-          '<span class="pc-ph' + (multi ? ' xo-car' : '') + '">' + (o.out ? '<span class="pc-sold">2026 예약 마감</span>' : '') + '<span class="xc-track">' + ph + '</span>' +
+        return '<figure class="pc' + (o.wide ? ' pc-wide' : '') + (o.fit ? ' pc-fit' : '') + (o.out && !document.documentElement.classList.contains('off-season') ? ' pc-out' : '') + '" style="--r:' + (o.r || '1/1') + '">' +
+          '<span class="pc-ph' + (multi ? ' xo-car' : '') + '">' + (o.out && !document.documentElement.classList.contains('off-season') ? '<span class="pc-sold">2026 예약 마감</span>' : '') + '<span class="xc-track">' + ph + '</span>' +
           (multi ? ARW('prev', 'M7.5 2.5 4 6l3.5 3.5', '이전 사진') + ARW('next', 'M4.5 2.5 8 6 4.5 9.5', '다음 사진') : '') + '</span>' +
           (multi ? '<span class="xc-dots">' + o.imgs.map((x, k) => '<button type="button"' + (k ? '' : ' class="on"') + ' aria-label="' + (x[2] || (k + 1) + '번 사진') + '"></button>').join('') + '</span>' : '') +
           '<figcaption><b>' + o.t + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</figcaption></figure>';
@@ -2487,12 +2550,12 @@ button.sl-d:active{transform:scale(.94)}
       body.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     });
     function openSize(key, from) {
-      const z = SIZES[key], pr = priceOf(z.chip), PH = window.TL_PH || 0;
+      const z = Object.assign({}, SIZES[key], document.documentElement.classList.contains('off-season') ? { out: 0 } : {}), pr = priceOf(z.chip), PH = window.TL_PH || 0;
       show('<p class="cc-k">크기 · 하단 지름 ' + z.d + '</p><p class="ic-title">' + esc(z.t) + (z.pop ? '<small>인기</small>' : '') + (z.ltd ? '<small class="ltd">한정 수량</small>' : '') + (z.out ? '<small class="out">2026 예약 마감</small>' : '') + '</p>' + (z.out ? '<p class="ic-out">올해 2.3m 스노우 트리는 예약이 모두 마감되었습니다. 같은 높이의 2.3m 트리는 예약할 수 있어요.</p>' : '') +
         '<img class="ic-img tall" src="' + z.img + '" alt="' + esc(z.t) + ' 설치 예">' +
         '<p class="ic-meta"><span>' + (z.box ? '하단 상자 ' + z.box + '개' : '기본 별 · 하단 상자 미포함') + '</span>' + (pr && z.chip === 's135' ? '<span>단일 구성 <b style="color:var(--berry)">' + won(pr.pre[PH]) + '</b>' + (PH ? ' <s>' + won(pr.pre[0]) + '</s>' : '') + '</span><span>' + (PH ? '2차 얼리버드가' : '정가') + '</span>' : pr ? (PH ? '<span>스탠다드 <b>' + won(pr.std[PH]) + '</b> <s>' + won(pr.std[0]) + '</s></span><span><b style="color:var(--berry)">프리미엄 ' + won(pr.pre[PH]) + '</b> <s>' + won(pr.pre[0]) + '</s></span><span>2차 얼리버드가</span>' : '<span>스탠다드 <b>' + won(pr.std[0]) + '</b></span><span><b style="color:var(--berry)">프리미엄 ' + won(pr.pre[0]) + '</b></span><span>정가</span>') : '') + '</p>' +
         '<p class="cc-d">' + esc(z.fit) + '</p>' + caseRow(z.cases) +
-        '<div class="cc-b"><button type="button" class="cc-main" data-go>' + (z.out ? '2.3m로 견적 내기' : '이 크기로 견적 내기') + '</button></div>', from);
+        '<div class="cc-b"><button type="button" class="cc-main" data-go>' + (z.out ? '2.3m로 견적 내기' : document.documentElement.classList.contains('off-season') ? '이 크기로 예상 금액 보기' : '이 크기로 견적 내기') + '</button></div>', from);
       body.querySelector('[data-go]').addEventListener('click', () => goEstimate(pre => pick(z.out ? 's230' : z.chip, pre)));
     }
     document.querySelectorAll('[data-size-card]').forEach(r => {
@@ -2560,6 +2623,8 @@ button.sl-d:active{transform:scale(.94)}
   (function () {
     const dlg = document.getElementById('askDlg'); if (!dlg) return;
     const msg = document.getElementById('askMsg'), out = document.getElementById('askOut');
+    const OFF = () => document.documentElement.classList.contains('off-season');
+    const tmplOff = ['안녕하세요, 트리랜드 홈페이지 보고 문의드립니다.', '설치한 곳(상호): ', '원하는 회수 날짜: ', '문의 내용: '].join('\n');
     const tmpl = ['안녕하세요, 트리랜드 홈페이지 보고 트리 대여 문의드립니다.', '설치 지역: ', '희망 설치일: ', '천장 높이(대략): ', '', '(설치할 공간 사진 첨부)'].join('\n');
     let back = null;
     let ctx = '';
@@ -2567,21 +2632,21 @@ button.sl-d:active{transform:scale(.94)}
       if (a.id === 'barBtn' && a.hasAttribute('href')) return;
       if (!dlg.showModal) return;
       e.preventDefault(); back = a; ctx = a.dataset.ctx || '';
-      msg.textContent = '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true;
+      msg.textContent = OFF() ? '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣어 주세요.' : '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true;
       dlg.showModal();
     }));
     const bb = document.getElementById('barBtn'); if (bb) bb.addEventListener('keydown', e => { if (!bb.hasAttribute('href') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bb.click(); } });
     document.getElementById('askClose').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => { if (back && back.isConnected) back.focus({ preventScroll: true }); });
-    window.__openAsk = (c, from) => { if (!dlg.showModal) { location.href = document.getElementById('askGo').href; return; } back = from || null; ctx = c || ''; msg.textContent = '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true; dlg.showModal(); };
+    window.__openAsk = (c, from) => { if (!dlg.showModal) { location.href = document.getElementById('askGo').href; return; } back = from || null; ctx = c || ''; msg.textContent = OFF() ? '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣어 주세요.' : '누르면 문의 문구가 복사됩니다. 상담창에 붙여넣고 사진만 첨부하세요.'; out.hidden = true; dlg.showModal(); };
     document.getElementById('askEst').addEventListener('click', () => {
       back = null; dlg.close();
       if (window.openQuote) window.openQuote({}, 'ask_popup');
     });
     document.getElementById('askGo').addEventListener('click', () => {
       const done = () => { msg.textContent = '문의 문구를 복사했습니다. 카카오톡 상담창에 붙여넣어 주세요.'; };
-      const t = ctx ? tmpl.replace('트리 대여 문의드립니다.', '트리 대여 문의드립니다. (' + ctx + ' 보고 연락드려요)') : tmpl;
+      const t = OFF() ? tmplOff + (ctx ? '\n(' + ctx + ' 보고 연락드려요)' : '') : ctx ? tmpl.replace('트리 대여 문의드립니다.', '트리 대여 문의드립니다. (' + ctx + ' 보고 연락드려요)') : tmpl;
       try { if (window.gtag) gtag('event', 'ask_ctx', { ctx: ctx || 'none' }); } catch (x) {}
       try { navigator.clipboard.writeText(t).then(done, () => { out.value = t; out.hidden = false; msg.textContent = '아래 문구를 길게 눌러 복사해 주세요.'; }); }
       catch (err) { out.value = t; out.hidden = false; }
@@ -2972,23 +3037,25 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
   var m = document.querySelector('meta[name="tl-season-end"]'); if (!m) return;
   var v = m.content.split('-'), end = Date.UTC(+v[0], v[1] - 1, +v[2]);
   if (Date.now() + 9 * 3600000 < end + 86400000) return;
-  var y = +v[0], ny = y + 1, ch = 'https://pf.kakao.com/_XqWFX';
+  var y = +v[0], ny = y + 1;
   document.documentElement.classList.add('off-season');
-  var se = document.querySelector('.hero .season');
-  if (se) se.innerHTML = y + ' 시즌 예약 마감 · <a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="hero">' + ny + ' 얼리버드 알림 받기</a>';
-  var dd = document.getElementById('dday');
-  if (dd) dd.innerHTML = y + ' 시즌 예약은 마감되었습니다 · <a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="contact">' + ny + ' 얼리버드 알림 받기</a>';
-  var bt = document.querySelector('.bar-promo');
-  if (bt) bt.innerHTML = '<b>' + y + ' 시즌 예약 마감</b><a class="ns-link" href="' + ch + '" target="_blank" rel="noopener" data-ns="bar">' + ny + ' 얼리버드 알림 받기</a>';
+  var fill = function(t){ return t.replace(/\{y\}/g, y).replace(/\{ny\}/g, ny); };
+  /* data-os = 마감 뒤 문구, .os = 마감 뒤에만 보임, .no-os = 마감 뒤에 숨김 */
+  document.querySelectorAll('[data-os]').forEach(function(e){ e.innerHTML = fill(e.getAttribute('data-os')); });
+  document.querySelectorAll('.ny').forEach(function(e){ e.textContent = ny; });
+  document.querySelectorAll('.yy').forEach(function(e){ e.textContent = y; });
+  var dd = document.getElementById('dday'); if (dd) dd.textContent = y + ' 시즌 예약 마감';
+  /* 시즌 전체가 마감이라 일부 상품에만 붙은 '예약 마감' 표시는 뺌 */
+  document.querySelectorAll('.color.is-out,.sheet-row.is-out').forEach(function(e){ e.classList.remove('is-out'); if (e.hasAttribute('aria-label')) e.setAttribute('aria-label', e.getAttribute('aria-label').replace(/, \d+ 예약 마감/, '')); e.querySelectorAll('.col-out,.pop-out').forEach(function(x){ x.remove(); }); });
   var hs = document.getElementById('heroSlot'); if (hs) hs.hidden = true;
-  document.addEventListener('click', function(e){ var a = e.target.closest('.ns-link'); if (a && window.gtag) try { gtag('event', 'next_season_alert', { at: a.dataset.ns }); } catch (x) {} });
+  document.addEventListener('click', function(e){ var a = e.target.closest('[data-ns]'); if (a && window.gtag) try { gtag('event', 'next_season_alert', { at: a.dataset.ns }); } catch (x) {} });
 })();
 </script>
 <dialog class="qd" id="quoteDlg" aria-labelledby="qdT">
   <div class="qd-in">
     <div class="qd-head">
       <button type="button" class="qd-ib" id="qdBack" aria-label="이전 질문으로" disabled><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="qd-who"><span class="qd-av"><img src="img/logo-mark-light.png" alt=""></span><span><b id="qdT">트리랜드 1분 견적</b><small>질문에 답하면 예상 금액을 알려드려요</small></span></div>
+      <div class="qd-who"><span class="qd-av"><img src="img/logo-mark-light.png" alt=""></span><span><b id="qdT" data-os="내년 예상 금액">트리랜드 1분 견적</b><small data-os="{y} 시즌 정가로 계산해요">질문에 답하면 예상 금액을 알려드려요</small></span></div>
       <button type="button" class="qd-ib" id="qdClose" aria-label="견적 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="qd-prog" aria-hidden="true"><i id="qdProg"></i></div>
     </div>
@@ -3010,6 +3077,8 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
   };
   window.TL_PRICES = P;
   const EARLY1_END = Date.UTC(2026, 10, 8);          // 1차 얼리버드 11월 8일까지 (KST 기준 그날 끝까지)
+  const OFF_Y = ((document.querySelector('meta[name="tl-season-end"]') || {}).content || '2026').slice(0, 4);
+  const OFF = document.documentElement.classList.contains('off-season');   // 시즌 마감 뒤: 내년 예상 금액 안내로
   const MULTI = { 2: 0.05, 3: 0.10 };                // 얼리버드가에 추가 할인
   const KAKAO = 'https://pf.kakao.com/_XqWFX/chat';
   const PHONE = '070-4571-7467';
@@ -3033,6 +3102,7 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
     { name: '단색 상자 12합 세트', price: 45000, opts: [{ k: '색상', v: [['흰색', 'opt-plain-1'], ['골드', 'opt-plain-2'], ['레드', 'opt-plain-3']] }, { k: '모양', v: [['사각'], ['원형']] }] },
     { name: '하단 소품상자로 대체', price: 0, sub: '무료 · 시그니처 상자 대신', opts: [{ k: '종류', v: [['반짝이', 'opt-gift-shine'], ['눈꽃', 'opt-gift-snow', 'out']] }] },   // 세 번째 값 'out': 2026 예약 마감 (고를 수 없게, 11/22 눈꽃)
   ];
+  if (OFF) { SIZES.concat(COLORS).forEach(x => { delete x.out; }); EXTRAS.forEach(e => (e.opts || []).forEach(o => o.v.forEach(v => { v.length = Math.min(v.length, 2); }))); }   // 시즌 전체 마감 뒤에는 품목별 '예약 마감' 표시를 뺌
   const BOX_EXTRA = 5000;   // 시그니처 상자 추가 개당
   const REGIONS = [
     { name: '서울', min: 0, max: 0 }, { name: '경기·인천', min: 100000, max: 200000 }, { name: '강원', min: 250000, max: 350000 },
@@ -3227,6 +3297,7 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
     }), '고르지 않아도 기본 구성으로 충분히 풍성해요.'),
     region: () => ask('설치 지역은 어디인가요?', chips(REGIONS.map(r => r.name), v => answer('region', v, v)), '서울은 운임이 무료예요.'),
     when: () => {
+      if (OFF) return ask('내년 언제쯤 설치하고 싶으세요?', chips(['11월', '12월 초', '12월 중순', '아직 몰라요'], v => answer('when', v, v)), '설치는 11월부터 진행합니다.');
       // 설치 예약 현황 달력에서 날짜 고르기 (마감된 날은 못 고름)
       const S = window.TL_SLOTS;
       if (!S) return ask('언제쯤 설치하고 싶으세요?', chips(['11월 말', '12월 초', '12월 중순', '아직 몰라요'], v => answer('when', v, v)), '설치는 11월부터 진행합니다.');
@@ -3367,7 +3438,7 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
     const range = c.min === c.max ? won(c.min) : won(c.min) + ' ~ ' + won(c.max);
     const L = ['상호', '담당자', '연락처', '설치 주소'], who = (v || []).map((x, i) => x ? L[i] + ': ' + x : '').filter(Boolean);
     const trees = c.groups.length === 1 ? ['트리: ' + groupLine(c.groups[0]) + (c.n === 1 ? ' 1그루' : '')] : ['트리 ' + c.n + '그루:'].concat(c.groups.map((g, i) => '  ' + NUM[i] + ' ' + groupLine(g)));
-    return ['[트리랜드 예상 견적] ' + qid].concat(who, ['설치 장소: ' + A.place], trees, [
+    return ['[트리랜드 예상 견적] ' + qid].concat(OFF ? ['내년 시즌 설치 문의 (' + OFF_Y + ' 정가 기준)'] : []).concat(who, ['설치 장소: ' + A.place], trees, [
       A.recFrom ? '크기 추천: 천장 ' + A.recFrom + ' 기준' : null,
       '추가 장식: ' + ((A.extra || []).map(x => x.name).join(', ') || '없음'),
       '설치 지역: ' + A.region, (A.whenDate ? '희망 설치일: ' : '희망 시기: ') + A.when,
@@ -3415,7 +3486,7 @@ d.addEventListener('click',function(e){if(e.target===d)c()});})();
         '<div><dt>추가 장식</dt><dd>' + (c.ex ? won(c.ex) : '없음') + '</dd></div>' +
         '<div><dt>운임 (' + A.region + ')</dt><dd>' + (c.reg.max ? won(c.reg.min) + ' ~ ' + won(c.reg.max) : '무료') + '</dd></div>' +
         '<div><dt>' + (A.whenDate ? '희망 설치일' : '희망 시기') + '</dt><dd>' + A.when + '</dd></div></dl>' +
-        '<p class="qincl">설치·철거 포함 · 기간 추가금 없음</p><div class="qtot"><span>예상 합계</span><b>' + range + '</b><small>부가세 별도 · 최종 금액은 상담 후 확정' + (c.ph === 2 ? ' · 2차 얼리버드가는 ' + e2day() + '까지 계약 시 적용' : '') + (c.n >= 4 ? ' · 4그루 이상 추가 할인은 상담 시 따로 견적을 드려요' : '') + '</small></div>' +
+        '<p class="qincl">설치·철거 포함 · 기간 추가금 없음</p><div class="qtot"><span>예상 합계</span><b>' + range + '</b><small>부가세 별도 · ' + (OFF ? OFF_Y + ' 시즌 정가 기준이며 내년 가격은 달라질 수 있어요' : '최종 금액은 상담 후 확정') + (c.ph === 2 ? ' · 2차 얼리버드가는 ' + e2day() + '까지 계약 시 적용' : '') + (c.n >= 4 ? ' · 4그루 이상 추가 할인은 상담 시 따로 견적을 드려요' : '') + '</small></div>' +
         '<div class="qinfo"><p class="qinfo-t">견적에 함께 보낼 정보 <small>선택</small></p>' +
         '<input id="qiOrg" type="text" autocomplete="organization" placeholder="상호 / 기관명 (예: ○○카페, ○○병원)" aria-label="상호 또는 기관명">' +
         '<input id="qiName" type="text" autocomplete="name" placeholder="담당자명" aria-label="담당자명">' +
