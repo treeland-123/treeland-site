@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="/admin/auth.js?v=14" data-page="pickup"></script>
+<script src="/admin/ui.js?v=20"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>회수 · 트리랜드 관리</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/admin/admin.css?v=8">
+<style>
+:root{--p1:#1f5fbf;--p2:#c4321f;--p3:#8a5a00}
+#map{height:52vh;min-height:320px;border-radius:var(--r-card);background:var(--fill);overflow:hidden;display:grid;place-items:center;text-align:center;color:#191F28}
+#map > .hint{padding:20px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--sub);padding:0 4px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.pin{border:1.5px solid #fff;border-radius:7px;color:#fff;font:700 13px/1 system-ui,sans-serif;height:24px;min-width:26px;padding:0 6px;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.p1{background:var(--p1)}.p2{background:var(--p2)}.p3{background:var(--p3)}
+#days button{flex-direction:column;gap:0;border-radius:14px;padding:8px 13px;line-height:1.3}
+#days small{font-size:13px;font-weight:500}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 4px 0}
+.dh span{color:var(--sub);font-size:14px}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.st:first-child{border-top:0;padding-top:0}.st:last-child{padding-bottom:0}
+.st time{font-weight:700;font-variant-numeric:tabular-nums}
+.st .nm{font-weight:600;text-decoration:none}
+.st p{margin:2px 0 0;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.st .mv{color:var(--bad);font-weight:600}
+.st .btns{margin-top:10px}.st .btns .btn{flex:0 0 auto;min-height:44px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);margin-bottom:8px}
+.f input{font:inherit;font-size:16px;color:var(--ink);background:var(--fill);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:50px}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="head"><div><p class="eyebrow" id="sub"></p><h1>회수</h1></div></div>
+  <div class="filters" role="group" aria-label="보기">
+    <button type="button" data-v="o" aria-pressed="true">확정 일정</button>
+    <button type="button" data-v="p" aria-pressed="false">변경안</button>
+    <button type="button" data-v="ask" aria-pressed="false">연락할 곳 <b id="nAsk"></b></button>
+  </div>
+  <div class="filters" id="days" role="group" aria-label="날짜"></div>
+  <div id="map"><p class="hint">지도를 불러오는 중입니다.</p></div>
+  <div class="key"><span><i class="p1"></i>1월 27일까지</span><span><i class="p2"></i>1월 28일~2월 5일</span><span><i class="p3"></i>설 연휴 뒤</span></div>
+  <p class="hint" id="miss" style="padding:0 4px" hidden></p>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+  <p class="hint" id="stamp" style="padding:0 4px"></p>
+</main>
+<script>
+"use strict";
+/* 회수: 회수 남은 곳을 카카오 지도에 표시하고 날짜별 동선·날짜 변경 연락을 관리.
+   제안 날짜·연락 상태는 계약 서버 prep 칸의 _ret = { d:제안 일시, s:""|"ask"|"ok"|"no", a:주소 보정 } 에 저장.
+   s가 ok면 auth.js(retDate)가 모든 관리 화면의 회수일을 d로 바꿔 보여 줌. 고객 정보는 이 파일에 적지 말 것(공개 저장소) */
+const KAKAO_KEY = "";   // 카카오 JavaScript 키 (treeland.kr 에서만 동작하도록 등록)
+const $ = s => document.querySelector(s), { esc, parts, WD } = UI, OWNER = !TL.staff;
+let D = null, V = "o", DAY = "", map = null, ovs = [], POS = {};
+try{ POS = JSON.parse(localStorage.getItem("tl_c_pos") || "{}"); }catch(e){}
+const ret = it => (it.prep && it.prep._ret) || {};
+const base = it => String(it.retrieve0 || it.retrieve || "").replace(" ", "T").slice(0, 16);
+const plan = it => { const r = ret(it); return r.d && r.s !== "no" ? r.d : base(it); };
+const when = it => V === "o" ? (ret(it).s === "ok" ? ret(it).d : base(it)) : plan(it);
+const moved = it => plan(it) !== base(it);
+const needAsk = it => moved(it) && !ret(it).s;
+const live = () => (D ? D.all : []).filter(it => it.status === "서명완료" && it.doneIn && !it.doneOut && !it.halt && !it.archived);
+const qty = it => [...String(it.size || "").matchAll(/트리 (\d+)대/g)].reduce((a, m) => a + +m[1], 0) || 1;
+const ko = v => { const p = parts(v); if(!p) return "미정"; return `${p.m}월 ${p.d}일(${p.wd})${p.h == null ? "" : ` ${p.h < 12 ? "오전" : "오후"} ${p.h % 12 || 12}시${p.mi ? ` ${p.mi}분` : ""}`}`; };
+const hm = v => String(v).slice(11, 16) || "—";
+const askDay = it => { const k = [base(it), plan(it)].sort()[0].slice(0, 10).split("-").map(Number), d = new Date(k[0], k[1] - 1, k[2] - 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const phase = d => d < "2027-01-28" ? 1 : d < "2027-02-06" ? 2 : 3;
+/* 도로명 주소만 뽑기: 뒤에 붙은 건물명·층은 주소 검색을 방해함 */
+function road(s){ const m = String(s || "").replace(/\s+/g, " ").match(/^.*?[가-힣0-9]+(?:로|길)(?:\s?\d+[가-힣]?번?길)?\s*(?:지하\s*)?\d+(?:-\d+)?/); return m ? m[0].trim() : ""; }
+const query = it => ret(it).a || road(it.place) || String(it.name || "").replace(/\s*님$/, "").trim();   // 주소가 없으면 상호로 검색
+
+function msg(it){
+  const a = base(it), b = plan(it), same = a.slice(0, 10) === b.slice(0, 10), ro = x => x + (x.endsWith("분") ? "으로" : "로");
+  return `안녕하세요, 트리랜드입니다.\n${ro(ko(a))} 예정된 트리 회수를 ${ro(same ? `같은 날 ${ko(b).split(") ")[1]}` : ko(b))} 변경해도 괜찮으실까요?\n같은 지역 회수 일정과 함께 방문하려고 여쭙니다. 어려우시면 원래 일정대로 방문하겠습니다.\n\n답장 부탁드립니다. 감사합니다.`;
+}
+function shown(){
+  const l = live().filter(it => base(it)).sort((a, b) => when(a) < when(b) ? -1 : 1);
+  return V === "ask" ? l.filter(needAsk).sort((a, b) => askDay(a) < askDay(b) ? -1 : 1) : l;
+}
+function render(){
+  const all = live(), l = shown(), by = {};
+  l.forEach(it => { const k = V === "ask" ? askDay(it) : when(it).slice(0, 10); (by[k] ??= []).push(it); });
+  if(DAY && !by[DAY]) DAY = "";
+  document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === V)));
+  const nd = f => new Set(all.map(it => f(it).slice(0, 10))).size;
+  $("#sub").textContent = `남은 곳 ${all.length}곳 · 트리 ${all.reduce((a, it) => a + qty(it), 0)}그루 · ${all.some(moved) ? `계약대로 ${nd(base)}일, 변경안 ${nd(plan)}일` : `${nd(base)}일`}`;
+  document.querySelector(".filters").hidden = !all.some(moved);
+  $("#nAsk").textContent = all.filter(needAsk).length;
+  const cnt = x => `${x.length}곳 ${x.reduce((a, it) => a + qty(it), 0)}그루`, K = Object.keys(by).sort();
+  $("#days").innerHTML = `<button type="button" data-d="" aria-pressed="${!DAY}">전체<small>${l.length}곳</small></button>` + K.map(k => { const p = parts(k); return `<button type="button" data-d="${k}" aria-pressed="${k === DAY}">${p.m}/${p.d} ${p.wd}<small>${by[k].length}곳</small></button>`; }).join("");
+  $("#list").innerHTML = K.filter(k => !DAY || k === DAY).map(k => { const p = parts(k);
+    return `<div class="dh"><h2>${p.m}월 ${p.d}일 ${p.wd}요일${V === "ask" ? "에 연락" : ""}</h2><span>${cnt(by[k])}</span></div><section class="card" style="gap:0">${by[k].map(row).join("")}</section>`; }).join("") || `<p class="empty">해당하는 곳이 없습니다.</p>`;
+  const no = all.filter(it => POS[query(it)] === 0), gu = all.filter(it => !ret(it).a && !road(it.place) && POS[query(it)]), nm = x => x.map(it => it.name).join(", ");
+  $("#miss").hidden = !(no.length + gu.length);
+  $("#miss").textContent = [no.length ? `지도에 못 찍은 곳: ${nm(no)}` : "", gu.length ? `계약에 주소가 없어 상호로 찾은 곳(위치 확인 필요): ${nm(gu)}` : ""].filter(Boolean).join(" · ") + ". 목록의 「날짜·주소」에서 주소를 넣을 수 있습니다.";
+  draw();
+}
+function row(it){
+  const r = ret(it), mv = moved(it), q = query(it), S = { ask:["연락함", "wait"], ok:["승낙", "ok"], no:["원래대로", "gray"] }[r.s];
+  const pos = POS[q], nav = pos ? `https://map.kakao.com/link/to/${encodeURIComponent(it.name || "회수")},${pos[0]},${pos[1]}` : q ? `https://map.kakao.com/link/search/${encodeURIComponent(q)}` : "";
+  return `<div class="st"><time>${V === "ask" ? esc(parts(plan(it)).m + "/" + parts(plan(it)).d) : esc(hm(when(it)))}</time><div>
+    <a class="nm" href="${UI.jobUrl(it)}">${esc(it.name || it.place)}</a> ${S ? `<span class="chip ${S[1]}">${S[0]}</span>` : ""}
+    <p>${esc(it.place)}</p><p>${esc(it.size)}</p>${it.parking ? `<p>주차: ${esc(it.parking)}</p>` : ""}
+    ${mv ? `<p class="mv">계약 ${esc(ko(base(it)))} → ${esc(ko(plan(it)))}</p>` : ""}
+    <div class="btns">${nav ? `<a class="btn sub sm" href="${nav}" target="_blank" rel="noopener">길찾기</a>` : ""}${it.tel ? `<a class="btn sub sm" href="tel:${UI.telHref(it.tel)}">전화</a>` : ""}${OWNER && mv && r.s !== "ok" ? `<button type="button" class="btn sub sm" data-copy="${esc(it.id)}">변경 문구 복사</button>` : ""}${OWNER && mv ? `<button type="button" class="btn sub sm" data-state="${esc(it.id)}">답변 기록</button>` : ""}${OWNER ? `<button type="button" class="btn sub sm" data-edit="${esc(it.id)}">날짜·주소</button>` : ""}</div>
+  </div></div>`;
+}
+
+/* ---------- 저장 ---------- */
+let saving = false;
+async function save(it, patch){
+  if(saving) return; saving = true;
+  try{
+    const f = await TL.call({ action:"job", id: it.id });   // 다른 기기에서 바꾼 준비 체크를 덮어쓰지 않게 최신 값에 합침
+    if(!f.ok) throw new Error(f.error);
+    const prep = Object.assign({}, f.item.prep || {}), r = Object.assign({}, prep._ret || {}, patch);
+    Object.keys(r).forEach(k => { if(r[k] === "") delete r[k]; });
+    if(Object.keys(r).length) prep._ret = r; else delete prep._ret;
+    const j = await TL.call({ action:"update", id: it.id, field:"prep", value: prep });
+    if(!j.ok) throw new Error(j.error);
+    it.retrieve = it.retrieve0 || it.retrieve; delete it.retrieve0; it.prep = prep;
+    if(r.s === "ok" && r.d){ it.retrieve0 = it.retrieve; it.retrieve = r.d; }
+    UI.cache.set("all", D); TL.toast("저장했습니다"); render(); locate();
+  }catch(e){ TL.toast("저장하지 못했습니다. 다시 눌러 주세요.", "bad"); }
+  finally{ saving = false; }
+}
+const byId = id => D.all.find(x => x.id === id);
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy],[data-state],[data-edit]"); if(!b) return;
+  if(b.dataset.copy) return UI.copyText(msg(byId(b.dataset.copy)), "날짜 변경 문구", "문구를 복사했습니다. 카톡에 붙여 넣으세요.");
+  if(b.dataset.state){
+    const it = byId(b.dataset.state), s = TL.sheet([["ask", "연락함", "답을 기다리는 중"], ["ok", "승낙", "회수일이 " + ko(plan(it)) + "로 바뀝니다"], ["no", "어렵다고 함", "원래 날짜로 갑니다"], ["", "아직 연락 전", ""]].map(x => `<button type="button" class="tl-item" data-s="${x[0]}"><span>${x[1]}<small>${esc(x[2])}</small></span></button>`).join(""), { title: esc(it.name) });
+    s.el.querySelectorAll("[data-s]").forEach(x => x.onclick = () => { s.close(); save(it, { s: x.dataset.s }); });
+    return;
+  }
+  const it = byId(b.dataset.edit), s = TL.sheet(`<label class="f">방문할 날짜·시간<input type="datetime-local" id="eD" value="${esc(plan(it))}"></label><label class="f">지도에 찍을 주소<input id="eA" value="${esc(query(it))}"></label><p class="hint">계약 날짜 ${esc(ko(base(it)))}. 날짜를 바꾸면 고객 답변은 다시 「연락 전」이 됩니다.</p><button type="button" class="btn full" id="eS">저장</button>`, { title: esc(it.name) });
+  s.el.querySelector("#eS").onclick = () => {
+    const d = s.el.querySelector("#eD").value, a = s.el.querySelector("#eA").value.trim(), p = { a: a === road(it.place) ? "" : a };
+    if(d && d !== plan(it)){ p.d = d === base(it) ? "" : d; p.s = ""; }
+    s.close(); save(it, p);
+  };
+});
+$("#days").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if(b){ DAY = b.dataset.d === DAY ? "" : b.dataset.d; render(); fit(); } });
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { V = b.dataset.v; DAY = ""; render(); fit(); });
+
+/* ---------- 지도 ---------- */
+function draw(){
+  if(!map) return;
+  ovs.forEach(o => o.setMap(null)); ovs = [];
+  const K = kakao.maps, pj = map.getProjection(), l = shown().filter(it => !DAY || (V === "ask" ? askDay(it) : when(it).slice(0, 10)) === DAY).filter(it => POS[query(it)]);
+  const add = o => { o.setMap(map); ovs.push(o); }, num = DAY && V !== "ask", W = num ? 30 : 46, H = 26;
+  const q = l.map((it, i) => { const p = POS[query(it)], ll = new K.LatLng(p[0], p[1]), c = pj.containerPointFromCoords(ll); return { it, i, ll, x: c.x, y: c.y, ox: c.x, oy: c.y }; });
+  if(num && q.length > 1) add(new K.Polyline({ path: q.map(o => o.ll), strokeWeight: 4, strokeColor: "#1F3A2E", strokeOpacity: .75, strokeStyle: "shortdash" }));
+  for(let k = 0; k < 60; k++) for(let i = 0; i < q.length; i++) for(let j = i + 1; j < q.length; j++){   // 겹치는 표시를 서로 밀어냄
+    const a = q[i], b = q[j], dx = b.x - a.x || .1, dy = b.y - a.y || .1, x = W - Math.abs(dx), y = H - Math.abs(dy);
+    if(x > 0 && y > 0){ if(x / W < y / H){ const m = x / 2 * Math.sign(dx); a.x -= m; b.x += m; }else{ const m = y / 2 * Math.sign(dy); a.y -= m; b.y += m; } }
+  }
+  q.forEach(o => {
+    const at = pj.coordsFromContainerPoint(new K.Point(o.x, o.y)), d = when(o.it), el = document.createElement("button");
+    if(Math.hypot(o.x - o.ox, o.y - o.oy) > 12) add(new K.Polyline({ path: [o.ll, at], strokeWeight: 1.5, strokeColor: "#191F28", strokeOpacity: .7 }));
+    el.type = "button"; el.className = "pin p" + phase(d); el.title = o.it.name + " · " + ko(d); el.textContent = num ? o.i + 1 : UI.short(d);
+    el.onclick = () => { if(V !== "ask"){ DAY = DAY === d.slice(0, 10) ? "" : d.slice(0, 10); render(); fit(); } else location.href = UI.jobUrl(o.it); };
+    add(new K.CustomOverlay({ position: at, content: el, xAnchor: .5, yAnchor: .5, clickable: true, zIndex: 3 }));
+  });
+}
+function fit(){
+  if(!map) return;
+  const l = shown().filter(it => !DAY || (V === "ask" ? askDay(it) : when(it).slice(0, 10)) === DAY).map(it => POS[query(it)]).filter(p => p && (DAY || p[0] > 37));   // 전체 보기는 수도권 기준
+  if(!l.length) return;
+  const b = new kakao.maps.LatLngBounds(); l.forEach(p => b.extend(new kakao.maps.LatLng(p[0], p[1])));
+  map.setBounds(b, 40, 40, 40, 40); if(map.getLevel() < 5) map.setLevel(5); draw();
+}
+let locating = false;
+async function locate(){   // 주소 → 좌표. 한 번 찾은 주소는 이 기기에 저장
+  if(!map || locating) return; locating = true;
+  const G = new kakao.maps.services.Geocoder(), P = new kakao.maps.services.Places(), OK = kakao.maps.services.Status.OK, ZERO = kakao.maps.services.Status.ZERO_RESULT;
+  const todo = [...new Set(live().map(query).filter(q => q && !POS[q]))];
+  const one = q => new Promise(res => G.addressSearch(q, (r, s) => {
+    if(s === OK && r[0]){ POS[q] = [+r[0].y, +r[0].x]; return res(); }
+    P.keywordSearch(q, (r2, s2) => { if(s2 === OK && r2[0]) POS[q] = [+r2[0].y, +r2[0].x]; else if(s2 === ZERO) POS[q] = 0; res(); });
+  }));
+  for(let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(one));
+  locating = false;
+  if(todo.length){ try{ localStorage.setItem("tl_c_pos", JSON.stringify(POS)); }catch(e){} render(); fit(); }
+}
+function noMap(t){ $("#map").innerHTML = `<p class="hint">${t}</p>`; }
+function loadMap(){
+  if(!KAKAO_KEY){ noMap("지도 키를 연결하면 여기에 회수 위치가 표시됩니다."); return; }
+  const s = document.createElement("script"); s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_KEY}&libraries=services&autoload=false`;
+  s.onerror = () => noMap("지도를 불러오지 못했습니다. 아래 목록은 그대로 쓸 수 있습니다.");
+  s.onload = () => kakao.maps.load(() => {
+    $("#map").innerHTML = ""; $("#map").style.display = "block";
+    map = new kakao.maps.Map($("#map"), { center: new kakao.maps.LatLng(37.54, 126.99), level: 9 });
+    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+    kakao.maps.event.addListener(map, "zoom_changed", draw);
+    if(D){ render(); fit(); locate(); }
+  });
+  document.head.appendChild(s);
+}
+
+(async function(){
+  if(!TL.user && !TL.LS.g("tl_pin")){ location.replace("/admin/"); return; }
+  D = UI.cache.get("all"); if(D) render(); else $("#list").innerHTML = UI.skRows(4);
+  loadMap();
+  try{
+    D = await UI.loadAll({ quotes:false, log:false }); render(); fit(); locate();
+    const d = new Date(); $("#stamp").textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")} 기준`;
+  }catch(e){ if(e.code === "sess"){ TL.logout(); return; } $("#stamp").textContent = "새 내용을 받지 못했습니다. " + (e.message || ""); }
+})();
+</script>
+</body>
+</html>

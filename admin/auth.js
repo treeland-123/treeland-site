@@ -27,7 +27,7 @@
   const page = embed ? "none" : ((me && me.dataset.page) || "");
   // 로그인 안 했으면 홈(로그인 화면)으로. 홈 자체와 다른 화면 안에 들어간 화면(embed)은 제외
   if(!user && page && page !== "none" && page !== "home"){ document.documentElement.style.visibility = "hidden"; location.replace("/admin/"); }
-  const NEW_PAGES = ["home", "jobs", "job", "prep"];
+  const NEW_PAGES = ["home", "jobs", "job", "prep", "pickup"];
   // [키, 이름, 주소, 대표 전용, 묶음] 묶음: main = PC 위쪽·휴대폰 탭, more = 더보기
   const MENU = [
     ["home", "홈", "/admin/", 0, "main"],
@@ -36,6 +36,7 @@
     ["quote", "견적서", "/quote/", 1, "main"],
     ["contract", "계약", "/contract/admin.html", 0, "main"],
     ["mail", "메일", "/mail/", 1, "main"],
+    ["pickup", "회수", "/admin/pickup.html", 0, "main"],
     ["prep", "자재", "/admin/prep.html", 0, "more"],
     ["ledger", "장부", "/ledger/", 1, "more"],
     ["stats", "통계", "/stats/", 1, "more"],
@@ -82,8 +83,12 @@
     if(user){ b.sess = user.sess; delete b.pin; }
     else if(!b.pin && LS.g("tl_pin")) b.pin = LS.g("tl_pin");
     const r = await fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(b) });
-    return r.json();
+    const j = await r.json();
+    if(j && j.items) j.items.forEach(retDate); if(j && j.item) retDate(j.item);
+    return j;
   }
+  /* 회수 날짜 변경(12/31): 고객이 승낙한 날짜(prep._ret, 회수 화면에서 저장)를 회수일로 씀. 계약서 날짜는 retrieve0에 남김 */
+  function retDate(it){ const r = it.prep && it.prep._ret; if(r && r.s === "ok" && r.d && !it.retrieve0){ it.retrieve0 = it.retrieve; it.retrieve = r.d; } }
   /* 입금 여부는 지출 장부(계약보충 extras)가 기준. 대표 화면에서 읽고, 입금 확인은 장부와 계약 서버 양쪽에 같이 씀 */
   const LEDGER = "https://script.google.com/macros/s/AKfycbxQ3PcUoyJs9t2awb8TAfD2-7T_Ov4vpXLXpr8VPOAfQVD0uO_4rpuvrcFEPLz2nJnQ/exec";
   const lpost = (b) => fetch(LEDGER, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ pin: LS.g("tl_pin") }, b)) }).then(r => r.json());
@@ -265,10 +270,10 @@ nav.tltabs{border-bottom:0;gap:0}
 
   const items = MENU.filter(m => !(staff && m[3]));
   const activeKey = () => page === "home" && location.hash === "#people" ? "people" : page === "job" ? "jobs" : page;
-  const MORE_ICON = { quote:"₩", contract:"✎", mail:"✉", prep:"▦", ledger:"≡", stats:"↗", proposals:"❖", workorder:"✦", staff:"☺", people:"⚙", schedule:"◷" };
+  const MORE_ICON = { quote:"₩", contract:"✎", mail:"✉", prep:"▦", ledger:"≡", stats:"↗", proposals:"❖", workorder:"✦", pickup:"↩", staff:"☺", people:"⚙", schedule:"◷" };
 
   function openMore(){
-    const list = items.filter(m => m[4] === "more" || (["quote", "contract", "mail"].indexOf(m[0]) >= 0));
+    const list = items.filter(m => m[4] === "more" || (["quote", "contract", "mail", "pickup"].indexOf(m[0]) >= 0));
     const html = `<div class="tl-grid">${list.map(m => `<a href="${m[2]}"><span class="tl-ico">${MORE_ICON[m[0]] || "•"}</span>${m[1]}</a>`).join("")}</div>` + acct();
     bindAcct(sheet(html, { title:"전체 메뉴" }));
   }
@@ -312,7 +317,7 @@ nav.tltabs{border-bottom:0;gap:0}
     const mark = () => {
       const k = activeKey();
       document.querySelectorAll(".tlbar [data-k], .tltabs [data-k]").forEach(x => { if(x.dataset.k === k) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
-      const moreActive = more.some(m => m[0] === k) || ["quote", "contract", "mail"].indexOf(k) >= 0;
+      const moreActive = more.some(m => m[0] === k) || ["quote", "contract", "mail", "pickup"].indexOf(k) >= 0;
       tabs.querySelector("[data-more]").toggleAttribute("aria-current", moreActive);
       const mb = nav.querySelector("[data-more]"); if(mb){ mb.style.color = more.some(m => m[0] === k) ? "var(--tb-ink)" : ""; }
     };
