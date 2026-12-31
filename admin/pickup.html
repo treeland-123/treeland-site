@@ -100,12 +100,12 @@ function render(){
     return `<div class="dh"><h2>${p.m}월 ${p.d}일 ${p.wd}요일${V === "ask" ? "에 연락" : ""}</h2><span>${cnt(by[k])}</span></div><section class="card" style="gap:0">${by[k].map(row).join("")}</section>`; }).join("") || `<p class="empty">해당하는 곳이 없습니다.</p>`;
   const no = all.filter(it => POS[query(it)] === 0), gu = all.filter(it => !ret(it).a && !road(it.place) && POS[query(it)]), ap = all.filter(it => road(query(it)) && (POS[query(it)] || [])[2]), nm = x => x.map(it => it.name).join(", ");
   $("#miss").hidden = !(no.length + gu.length + ap.length);
-  $("#miss").textContent = [no.length ? `지도에 못 찍은 곳: ${nm(no)}` : "", gu.length ? `계약에 주소가 없어 상호로 찾은 곳(위치 확인 필요): ${nm(gu)}` : "", ap.length ? `건물이 아니라 길까지만 찾은 곳: ${nm(ap)}` : ""].filter(Boolean).join(" · ") + ". 목록의 「날짜·주소」에서 주소를 넣을 수 있습니다.";
+  $("#miss").textContent = [no.length ? `지도에 못 찍은 곳: ${nm(no)}` : "", gu.length ? `계약에 주소가 없어 상호로 찾은 곳(위치 확인 필요): ${nm(gu)}` : "", ap.length ? `${ap.length}곳은 길이나 동네까지만 찾아 표시가 조금 다를 수 있음(길찾기는 주소로 열림)` : ""].filter(Boolean).join(" · ") + ". 목록의 「날짜·주소」에서 주소를 넣을 수 있습니다.";
   draw();
 }
 function row(it){
   const r = ret(it), mv = moved(it), q = query(it), S = { ask:["연락함", "wait"], ok:["승낙", "ok"], no:["원래대로", "gray"] }[r.s];
-  const pos = POS[q], nav = pos ? `https://map.kakao.com/link/to/${encodeURIComponent(it.name || "회수")},${pos[0]},${pos[1]}` : q ? `https://map.kakao.com/link/search/${encodeURIComponent(q)}` : "";
+  const pos = POS[q], nav = q ? `https://map.kakao.com/link/search/${encodeURIComponent(q)}` : "";
   return `<div class="st"><time>${V === "ask" ? esc(parts(plan(it)).m + "/" + parts(plan(it)).d) : esc(hm(when(it)))}</time><div>
     <a class="nm" href="${UI.jobUrl(it)}">${esc(it.name || it.place)}</a> ${S ? `<span class="chip ${S[1]}">${S[0]}</span>` : ""}
     <p>${esc(it.place)}</p><p>${esc(it.size)}</p>${it.parking ? `<p>주차: ${esc(it.parking)}</p>` : ""}
