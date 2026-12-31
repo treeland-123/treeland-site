@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico">
-<script src="/admin/auth.js?v=13" data-page="schedule"></script>
+<script src="/admin/auth.js?v=14" data-page="schedule"></script>
 <link rel="manifest" href="/schedule/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
@@ -275,13 +275,16 @@ async function load(){
   if(!pin){ showPin(); return; }
   $("#reload").disabled = true; $("#stamp").textContent = "· 불러오는 중";
   try{
-    const [j] = await Promise.all([api({action:"schedule", pin}), loadQuotes(pin)]);
+    // 회수 화면에서 고객이 승낙한 날짜(retrieve0가 있으면 바뀐 것)를 일정에도 반영 (12/31)
+    const moved = !DEMO && window.TL && TL.user ? TL.call({action:"jobs", all:true}).then(x => (x.items || []).filter(i => i.retrieve0)).catch(() => []) : [];
+    const [j, , mv] = await Promise.all([api({action:"schedule", pin}), loadQuotes(pin), moved]);
     if(!j.ok){
       if(j.error === "pin"){ showPin("비밀번호가 맞지 않습니다."); return; }
       if(j.error === "bad_action") throw new Error("저장 서버가 아직 예전 버전입니다. Apps Script를 새 버전으로 배포하면 보입니다.");
       throw new Error(j.error);
     }
     items = j.items || []; loadedAt = Date.now();
+    mv.forEach(m => { const it = items.find(i => i.id === m.id); if(it) it.retrieve = m.retrieve; });
     if(window.TL && TL.memo) TL.memo.set("sched", {at:loadedAt, items});
     $("#err").hidden = true; $("#pinBox").hidden = true; $("#tools").hidden = false;
     render();
