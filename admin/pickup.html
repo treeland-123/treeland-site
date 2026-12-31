@@ -10,14 +10,16 @@
 <link rel="icon" href="/favicon.ico">
 <meta name="theme-color" content="#F5F5F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="/admin/admin.css?v=8">
 <style>
 :root{--p1:#1f5fbf;--p2:#c4321f;--p3:#8a5a00}
 #map{height:52vh;min-height:320px;border-radius:var(--r-card);background:var(--fill);overflow:hidden;display:grid;place-items:center;text-align:center;color:#191F28}
 #map > .hint{padding:20px}
+#map{position:relative;z-index:0}#map.on{display:block}.leaflet-container{font:inherit}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--sub);padding:0 4px}
 .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
-.pin{border:1.5px solid #fff;border-radius:7px;color:#fff;font:700 13px/1 system-ui,sans-serif;height:24px;min-width:26px;padding:0 6px;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin{width:100%;height:100%;border:1.5px solid #fff;border-radius:7px;color:#fff;font:700 13px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .p1{background:var(--p1)}.p2{background:var(--p2)}.p3{background:var(--p3)}
 #days button{flex-direction:column;gap:0;border-radius:14px;padding:8px 13px;line-height:1.3}
 #days small{font-size:13px;font-weight:500}
@@ -45,16 +47,17 @@
   <div class="filters" id="days" role="group" aria-label="날짜"></div>
   <div id="map"><p class="hint">지도를 불러오는 중입니다.</p></div>
   <div class="key"><span><i class="p1"></i>1월 27일까지</span><span><i class="p2"></i>1월 28일~2월 5일</span><span><i class="p3"></i>설 연휴 뒤</span></div>
+  <p class="hint" style="padding:0 4px">지도를 확대하면 날짜가 보입니다. 날짜를 누르면 그날 갈 순서가 나옵니다.</p>
   <p class="hint" id="miss" style="padding:0 4px" hidden></p>
   <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
   <p class="hint" id="stamp" style="padding:0 4px"></p>
 </main>
 <script>
 "use strict";
-/* 회수: 회수 남은 곳을 카카오 지도에 표시하고 날짜별 동선·날짜 변경 연락을 관리.
+/* 회수: 회수 남은 곳을 지도(오픈스트리트맵, 키·로그인 불필요)에 표시하고 날짜별 동선·날짜 변경 연락을 관리.
    제안 날짜·연락 상태는 계약 서버 prep 칸의 _ret = { d:제안 일시, s:""|"ask"|"ok"|"no", a:주소 보정 } 에 저장.
+   주소 → 좌표는 Nominatim에서 한 번만 찾아 계약 한 건의 prep._geo 에 모아 둠(다른 기기는 받아서 씀).
    s가 ok면 auth.js(retDate)가 모든 관리 화면의 회수일을 d로 바꿔 보여 줌. 고객 정보는 이 파일에 적지 말 것(공개 저장소) */
-const KAKAO_KEY = "";   // 카카오 JavaScript 키 (treeland.kr 에서만 동작하도록 등록)
 const $ = s => document.querySelector(s), { esc, parts, WD } = UI, OWNER = !TL.staff;
 let D = null, V = "o", DAY = "", map = null, ovs = [], POS = {};
 try{ POS = JSON.parse(localStorage.getItem("tl_c_pos") || "{}"); }catch(e){}
@@ -95,9 +98,9 @@ function render(){
   $("#days").innerHTML = `<button type="button" data-d="" aria-pressed="${!DAY}">전체<small>${l.length}곳</small></button>` + K.map(k => { const p = parts(k); return `<button type="button" data-d="${k}" aria-pressed="${k === DAY}">${p.m}/${p.d} ${p.wd}<small>${by[k].length}곳</small></button>`; }).join("");
   $("#list").innerHTML = K.filter(k => !DAY || k === DAY).map(k => { const p = parts(k);
     return `<div class="dh"><h2>${p.m}월 ${p.d}일 ${p.wd}요일${V === "ask" ? "에 연락" : ""}</h2><span>${cnt(by[k])}</span></div><section class="card" style="gap:0">${by[k].map(row).join("")}</section>`; }).join("") || `<p class="empty">해당하는 곳이 없습니다.</p>`;
-  const no = all.filter(it => POS[query(it)] === 0), gu = all.filter(it => !ret(it).a && !road(it.place) && POS[query(it)]), nm = x => x.map(it => it.name).join(", ");
-  $("#miss").hidden = !(no.length + gu.length);
-  $("#miss").textContent = [no.length ? `지도에 못 찍은 곳: ${nm(no)}` : "", gu.length ? `계약에 주소가 없어 상호로 찾은 곳(위치 확인 필요): ${nm(gu)}` : ""].filter(Boolean).join(" · ") + ". 목록의 「날짜·주소」에서 주소를 넣을 수 있습니다.";
+  const no = all.filter(it => POS[query(it)] === 0), gu = all.filter(it => !ret(it).a && !road(it.place) && POS[query(it)]), ap = all.filter(it => road(query(it)) && (POS[query(it)] || [])[2]), nm = x => x.map(it => it.name).join(", ");
+  $("#miss").hidden = !(no.length + gu.length + ap.length);
+  $("#miss").textContent = [no.length ? `지도에 못 찍은 곳: ${nm(no)}` : "", gu.length ? `계약에 주소가 없어 상호로 찾은 곳(위치 확인 필요): ${nm(gu)}` : "", ap.length ? `건물이 아니라 길까지만 찾은 곳: ${nm(ap)}` : ""].filter(Boolean).join(" · ") + ". 목록의 「날짜·주소」에서 주소를 넣을 수 있습니다.";
   draw();
 }
 function row(it){
@@ -149,67 +152,77 @@ $("#days").addEventListener("click", e => { const b = e.target.closest("[data-d]
 document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { V = b.dataset.v; DAY = ""; render(); fit(); });
 
 /* ---------- 지도 ---------- */
+const inDay = it => !DAY || (V === "ask" ? askDay(it) : when(it).slice(0, 10)) === DAY;
 function draw(){
   if(!map) return;
-  ovs.forEach(o => o.setMap(null)); ovs = [];
-  const K = kakao.maps, pj = map.getProjection(), l = shown().filter(it => !DAY || (V === "ask" ? askDay(it) : when(it).slice(0, 10)) === DAY).filter(it => POS[query(it)]);
-  const add = o => { o.setMap(map); ovs.push(o); }, num = DAY && V !== "ask", W = num ? 30 : 46, H = 26;
-  const q = l.map((it, i) => { const p = POS[query(it)], ll = new K.LatLng(p[0], p[1]), c = pj.containerPointFromCoords(ll); return { it, i, ll, x: c.x, y: c.y, ox: c.x, oy: c.y }; });
-  if(num && q.length > 1) add(new K.Polyline({ path: q.map(o => o.ll), strokeWeight: 4, strokeColor: "#1F3A2E", strokeOpacity: .75, strokeStyle: "shortdash" }));
+  layer.clearLayers();
+  const l = shown().filter(it => inDay(it) && POS[query(it)]), num = DAY && V !== "ask", dot = !num && map.getZoom() < 11 && map.getSize().x < 600, W = dot ? 15 : num ? 30 : 46, H = dot ? 15 : 26;
+  const q = l.map((it, i) => { const ll = POS[query(it)].slice(0, 2), c = map.latLngToLayerPoint(ll); return { it, i, ll, x: c.x, y: c.y, ox: c.x, oy: c.y }; });
+  if(num && q.length > 1) L.polyline(q.map(o => o.ll), { color: "#1F3A2E", weight: 4, opacity: .75, dashArray: "7 7", interactive: false }).addTo(layer);
   for(let k = 0; k < 60; k++) for(let i = 0; i < q.length; i++) for(let j = i + 1; j < q.length; j++){   // 겹치는 표시를 서로 밀어냄
     const a = q[i], b = q[j], dx = b.x - a.x || .1, dy = b.y - a.y || .1, x = W - Math.abs(dx), y = H - Math.abs(dy);
     if(x > 0 && y > 0){ if(x / W < y / H){ const m = x / 2 * Math.sign(dx); a.x -= m; b.x += m; }else{ const m = y / 2 * Math.sign(dy); a.y -= m; b.y += m; } }
   }
   q.forEach(o => {
-    const at = pj.coordsFromContainerPoint(new K.Point(o.x, o.y)), d = when(o.it), el = document.createElement("button");
-    if(Math.hypot(o.x - o.ox, o.y - o.oy) > 12) add(new K.Polyline({ path: [o.ll, at], strokeWeight: 1.5, strokeColor: "#191F28", strokeOpacity: .7 }));
-    el.type = "button"; el.className = "pin p" + phase(d); el.title = o.it.name + " · " + ko(d); el.textContent = num ? o.i + 1 : UI.short(d);
-    el.onclick = () => { if(V !== "ask"){ DAY = DAY === d.slice(0, 10) ? "" : d.slice(0, 10); render(); fit(); } else location.href = UI.jobUrl(o.it); };
-    add(new K.CustomOverlay({ position: at, content: el, xAnchor: .5, yAnchor: .5, clickable: true, zIndex: 3 }));
+    const at = map.layerPointToLatLng([o.x, o.y]), d = when(o.it);
+    if(Math.hypot(o.x - o.ox, o.y - o.oy) > 12){ L.polyline([o.ll, at], { color: "#191F28", weight: 1.5, opacity: .7, interactive: false }).addTo(layer); L.circleMarker(o.ll, { radius: 3, color: "#191F28", fillOpacity: 1, interactive: false }).addTo(layer); }
+    L.marker(at, { title: o.it.name + " · " + ko(d), icon: L.divIcon({ className: "", iconSize: [W - 2, H - 2], html: `<div class="pin p${phase(d)}">${dot ? "" : num ? o.i + 1 : UI.short(d)}</div>` }) })
+      .on("click", () => { if(V !== "ask"){ DAY = DAY === d.slice(0, 10) ? "" : d.slice(0, 10); render(); fit(); } else location.href = UI.jobUrl(o.it); }).addTo(layer);
   });
 }
 function fit(){
   if(!map) return;
-  const l = shown().filter(it => !DAY || (V === "ask" ? askDay(it) : when(it).slice(0, 10)) === DAY).map(it => POS[query(it)]).filter(p => p && (DAY || p[0] > 37));   // 전체 보기는 수도권 기준
-  if(!l.length) return;
-  const b = new kakao.maps.LatLngBounds(); l.forEach(p => b.extend(new kakao.maps.LatLng(p[0], p[1])));
-  map.setBounds(b, 40, 40, 40, 40); if(map.getLevel() < 5) map.setLevel(5); draw();
+  const l = shown().filter(inDay).map(it => POS[query(it)]).filter(p => p && (DAY || p[0] > 37));   // 전체 보기는 수도권 기준
+  if(l.length) map.fitBounds(l.map(p => p.slice(0, 2)), { padding: [34, 34], maxZoom: 14, animate: false });
+  draw();
 }
+const geoHost = () => D.all.find(x => x.prep && x.prep._geo) || D.all.find(x => x.halt) || D.all[D.all.length - 1];
 let locating = false;
-async function locate(){   // 주소 → 좌표. 한 번 찾은 주소는 이 기기에 저장
-  if(!map || locating) return; locating = true;
-  const G = new kakao.maps.services.Geocoder(), P = new kakao.maps.services.Places(), OK = kakao.maps.services.Status.OK, ZERO = kakao.maps.services.Status.ZERO_RESULT;
-  const todo = [...new Set(live().map(query).filter(q => q && !POS[q]))];
-  const one = q => new Promise(res => G.addressSearch(q, (r, s) => {
-    if(s === OK && r[0]){ POS[q] = [+r[0].y, +r[0].x]; return res(); }
-    P.keywordSearch(q, (r2, s2) => { if(s2 === OK && r2[0]) POS[q] = [+r2[0].y, +r2[0].x]; else if(s2 === ZERO) POS[q] = 0; res(); });
-  }));
-  for(let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(one));
+async function locate(){   // 주소 → 좌표. 서버에 모아 둔 것을 먼저 쓰고 없는 주소만 1초에 하나씩 찾음
+  if(!map || locating || !D) return; locating = true;
+  const h = geoHost(); Object.assign(POS, h && h.prep && h.prep._geo || {});
+  render(); fit();
+  const todo = OWNER ? [...new Set(live().map(query).filter(q => q && !(q in POS)))] : [];
+  for(let i = 0; i < todo.length; i++){
+    $("#stamp").textContent = `새 주소 위치 찾는 중 ${i + 1}/${todo.length}`;
+    try{
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&accept-language=ko&countrycodes=kr&limit=1&q=" + encodeURIComponent(todo[i].replace(/지하\s*/, "")));
+      if(!r.ok) throw 0;
+      const x = (await r.json())[0]; POS[todo[i]] = x ? [+(+x.lat).toFixed(5), +(+x.lon).toFixed(5), x.address && x.address.house_number || !/\d$/.test(todo[i]) ? 0 : 1] : 0;   // 세 번째 1 = 건물이 아니라 길까지만 찾음
+    }catch(e){ break; }
+    if(i % 6 === 5) draw();
+    await new Promise(r => setTimeout(r, 1100));
+  }
+  if(todo.length){
+    stamp(); render(); fit(); try{ localStorage.setItem("tl_c_pos", JSON.stringify(POS)); }catch(e){}
+    try{
+      const f = await TL.call({ action:"job", id: h.id }); if(f.ok){ const prep = Object.assign({}, f.item.prep || {}, { _geo: Object.assign({}, (f.item.prep || {})._geo || {}, POS) }); const j = await TL.call({ action:"update", id: h.id, field:"prep", value: prep }); if(j.ok) h.prep = prep; }
+    }catch(e){}
+  }
   locating = false;
-  if(todo.length){ try{ localStorage.setItem("tl_c_pos", JSON.stringify(POS)); }catch(e){} render(); fit(); }
 }
-function noMap(t){ $("#map").innerHTML = `<p class="hint">${t}</p>`; }
+function stamp(){ const d = new Date(); $("#stamp").textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")} 기준`; }
+let layer = null;
 function loadMap(){
-  if(!KAKAO_KEY){ noMap("지도 키를 연결하면 여기에 회수 위치가 표시됩니다."); return; }
-  const s = document.createElement("script"); s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_KEY}&libraries=services&autoload=false`;
-  s.onerror = () => noMap("지도를 불러오지 못했습니다. 아래 목록은 그대로 쓸 수 있습니다.");
-  s.onload = () => kakao.maps.load(() => {
-    $("#map").innerHTML = ""; $("#map").style.display = "block";
-    map = new kakao.maps.Map($("#map"), { center: new kakao.maps.LatLng(37.54, 126.99), level: 9 });
-    map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-    kakao.maps.event.addListener(map, "zoom_changed", draw);
-    if(D){ render(); fit(); locate(); }
-  });
+  const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+  s.onerror = () => { $("#map").innerHTML = `<p class="hint">지도를 불러오지 못했습니다. 아래 목록은 그대로 쓸 수 있습니다.</p>`; };
+  s.onload = () => {
+    $("#map").innerHTML = ""; $("#map").classList.add("on");
+    map = L.map("map", { maxZoom: 18 }).setView([37.5, 126.99], 10); map.attributionControl.setPrefix(false);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    layer = L.layerGroup().addTo(map); map.on("zoomend", draw);
+    if(FRESH) locate(); else if(D){ render(); fit(); }
+  };
   document.head.appendChild(s);
 }
+let FRESH = false;
 
 (async function(){
   if(!TL.user && !TL.LS.g("tl_pin")){ location.replace("/admin/"); return; }
   D = UI.cache.get("all"); if(D) render(); else $("#list").innerHTML = UI.skRows(4);
   loadMap();
   try{
-    D = await UI.loadAll({ quotes:false, log:false }); render(); fit(); locate();
-    const d = new Date(); $("#stamp").textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")} 기준`;
+    D = await UI.loadAll({ quotes:false, log:false }); FRESH = true; render(); fit(); stamp(); locate();
   }catch(e){ if(e.code === "sess"){ TL.logout(); return; } $("#stamp").textContent = "새 내용을 받지 못했습니다. " + (e.message || ""); }
 })();
 </script>
