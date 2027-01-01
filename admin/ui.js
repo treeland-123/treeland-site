@@ -341,5 +341,10 @@
     return { rows, check, addons: [...addons.values()] };
   }
 
-  window.UI = { quoteSheet, payDays, WD, esc, won, man, parts, dayDiff, seoulKey, timeKo, rel, whenCell, short, telHref, telShow, normName, stage, SIGNED, dueKey, payWaiting, cache, countUp, rise, skRows, loadAll, quoteList, events, groups, jobUrl, rowHtml, quoteRow, taxState, taxInfoText, taxReqText, copyText, overdue, cardLines, remindText, BOX, parseTrees, materials, matTotals };
+  /* 회수 완료 확인 창: 두 번 누르기는 화면이 새로 그려지면 풀려서 창으로 확인 (1/1) */
+  function outSheet(it, go){
+    const s = TL.sheet(`<p class="hint" style="padding:0 4px 14px">${esc(it.size || "")}</p><button type="button" class="btn full" id="outGo">회수 완료</button><button type="button" class="btn sub full" style="margin-top:8px" data-close>닫기</button>`, { title: (it.name || it.place || "이 건") + " 회수를 마쳤나요?" });
+    s.el.querySelector("#outGo").onclick = () => { s.close(); go(); };
+  }
+  window.UI = { outSheet, quoteSheet, payDays, WD, esc, won, man, parts, dayDiff, seoulKey, timeKo, rel, whenCell, short, telHref, telShow, normName, stage, SIGNED, dueKey, payWaiting, cache, countUp, rise, skRows, loadAll, quoteList, events, groups, jobUrl, rowHtml, quoteRow, taxState, taxInfoText, taxReqText, copyText, overdue, cardLines, remindText, BOX, parseTrees, materials, matTotals };
 })();
