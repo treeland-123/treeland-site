@@ -132,6 +132,9 @@ details.card[open] summary{margin-bottom:6px}
 .empty{color:var(--muted);font-size:14px;padding:18px 0;text-align:left}
 .note{font-size:12px;color:var(--muted)}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--bad)}
+.finNote{margin:-8px 2px 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.finNote span{display:block}
+.finNote b{color:var(--ink)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px}
 .status{padding:14px 16px;border-radius:10px;background:var(--brass-soft);color:var(--ink);font-size:14px}
 .scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
@@ -181,6 +184,8 @@ details.card[open] summary{margin-bottom:6px}
     <div><span>지출</span><b id="sumExp" class="num">0</b><em id="sumCount">0건</em></div>
     <div class="net" id="netBox"><span>남는 돈</span><b id="sumNet" class="num">0</b><em id="sumRate">마진 —</em></div>
   </div>
+
+  <p class="note finNote" id="finNote" hidden></p>
 
   <nav role="tablist">
     <button role="tab" id="tab-rec" aria-selected="true" data-tab="rec">기록</button>
@@ -325,7 +330,18 @@ const CONTRACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxSKXLeVZoI-Q
 // 알바 근로계약 서버(/staff). 서명완료 계약을 인건비 지출로 자동 표시(장부에서는 수정 불가, 근로계약 화면에서 관리)
 const STAFF_ENDPOINT = "https://script.google.com/macros/s/AKfycby9b3OOPHYM7FhITma4Ltg6UaIPe23l70mv0ha2xBhQGE7Jg6vutDdGouxd285gVH5u/exec";
 
-const DEFAULT_CATS=["트리 구매","장식·오너먼트","수입·통관","운송·퀵","인건비","차량·유류","보관·창고","광고·마케팅","사이트·툴","소모품","기타"];
+const DEFAULT_CATS=["트리 구매","장식·오너먼트","수입·통관","운송·퀵","인건비","차량·유류","보관·창고","광고·마케팅","사이트·툴","소모품","쿠팡 매입","기타"];
+/* ── 2027-01-01 확정 손익 보정 (클로드 최종검증 83행 + 소품상자 2,000,000원 반영, 부가세 포함·세전) ──
+   REV_FIX : 부가세 없이 받은 6건 → 계약×1.1 대신 실제 청구·수령액
+   REV_ETA : 계약 외 매출 보정 (비티 주차비 +14,300 · 유디무거치과 환불 −115,060)
+   STOP_SITES : 설치 중단 계약 → 매출에서 제외 (키움에셋플래너 995,500)
+   COSTCO_REFUND : 코스트코 반품 23장 11,147,600 → 반품 ON 참고 표시
+   FINAL_CHECK : 대조 기준값 (인건비 자동 합계·쿠팡 매입 합계 비교용) */
+const REV_FIX={"2026 크리스마스":{"메디치":518000,"24시온숲":865000,"이민섭":720000,"성북동성당":800000,"이수현":1650000,"조성래":775000}};
+const REV_ETA={"2026 크리스마스":[{"n":"비티 주차비","d":14300},{"n":"유디무거치과 환불","d":-115060}]};
+const STOP_SITES={"2026 크리스마스":["키움"]};
+const COSTCO_REFUND={"2026 크리스마스":11147600};
+const FINAL_CHECK={"2026 크리스마스":{rev:76545180,general:50232406,coupang:6640950,otherOpex:2779120,labor:4259000}};
 const S={staff:[],expenses:[],sites:[],contracts:[],extras:{},seasons:["2026 크리스마스"],season:null,cat:DEFAULT_CATS[0],editExp:null,editSite:null,openSite:null,ready:false,contractErr:""};
 const $=id=>document.getElementById(id);
 const won=n=>(Math.round(n)||0).toLocaleString("ko-KR");
@@ -359,13 +375,17 @@ function kst(v){
   if(/Z$|[+-]\d\d:\d\d$/.test(v)){const d=new Date(v);if(!isNaN(d))v=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
   return v.slice(0,10);
 }
+function revFixOf(season,name){const m=REV_FIX[season]||{};const k=Object.keys(m).find(k=>String(name||"").includes(k));return k===undefined?null:m[k]}
+function isStoppedSite(season,name){return (STOP_SITES[season]||[]).some(k=>String(name||"").includes(k))}
+function etaOf(season){return (REV_ETA[season]||[]).reduce((a,x)=>a+x.d,0)}
 function contractSites(){
   return S.contracts.filter(c=>c.status==="서명완료").map(c=>{
     const id="c:"+c.id,x=S.extras[c.id]||{};
-    return {id,contractId:c.id,fromContract:true,name:c.name||c.customer||c.place,date:kst(c.install),pickup:kst(c.retrieve),
-      spec:[c.size,c.color].filter(Boolean).join(" · "),phone:c.tel||"",pay:c.pay||"",revenue:Number(c.price)||0,gross:Math.round((Number(c.price)||0)*1.1),
-      taxInvoice:!!x.taxInvoice,memo:x.memo||"",paid:!!x.paid,paidDate:x.paidDate||"",pdf:c.pdf||"",contact:c.contact||"",season:seasonOf(kst(c.install))};
-  });
+    const name=c.name||c.customer||c.place,season=seasonOf(kst(c.install)),fix=revFixOf(season,name);
+    return {id,contractId:c.id,fromContract:true,name:name,date:kst(c.install),pickup:kst(c.retrieve),
+      spec:[c.size,c.color].filter(Boolean).join(" · "),phone:c.tel||"",pay:c.pay||"",revenue:Number(c.price)||0,gross:fix!==null?fix:Math.round((Number(c.price)||0)*1.1),
+      taxInvoice:!!x.taxInvoice,memo:x.memo||"",paid:!!x.paid,paidDate:x.paidDate||"",pdf:c.pdf||"",contact:c.contact||"",season:season};
+  }).filter(s=>!isStoppedSite(s.season,s.name));
 }
 const grossOf=s=>s.vat==="in"?(s.revenueInput||Math.round((s.revenue||0)*1.1)):Math.round((s.revenueInput||s.revenue||0)*1.1);
 function staffExp(){   // 서명완료 근로계약 → 인건비 지출 (총 임금 = 시급 × 실근로시간 × 근로일수)
@@ -419,7 +439,7 @@ function render(){
   const season=curSeason();
   $("seasonSel").innerHTML=seasons().map(s=>`<option ${s===season?"selected":""}>${esc(s)}</option>`).join("");
   const sites=seasonSites(),exps=seasonExp();
-  const rev=sites.reduce((a,s)=>a+(s.gross||0),0),exp=exps.reduce((a,e)=>a+(e.amount||0),0),net=rev-exp;
+  const rev=sites.reduce((a,s)=>a+(s.gross||0),0)+etaOf(season),exp=exps.reduce((a,e)=>a+(e.amount||0),0),net=rev-exp;
   $("sumRev").textContent=won(rev);$("sumExp").textContent=won(exp);$("sumNet").textContent=won(net);
   const nc=sites.filter(s=>s.fromContract).length;
   $("sumSites").textContent=`현장 ${sites.length}곳`+(nc?` · 계약 ${nc}`:"");
@@ -434,14 +454,36 @@ function render(){
   $("fSite").innerHTML=`<option value="">공통 (현장 무관)</option>`+sites.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
   if(keep&&sites.some(s=>s.id===keep))$("fSite").value=keep;
   $("recentList").innerHTML=exps.length?exps.slice(0,6).map(itemHtml).join(""):`<div class="empty">${S.ready?"이 시즌 기록이 없습니다. 위에서 첫 지출을 입력하세요.":"불러오는 중…"}</div>`;
-  renderSites(sites,exps);renderCats(exps);renderAll(exps,sites);renderCmp();keepCache();
+  renderSites(sites,exps);renderCats(exps);renderAll(exps,sites);renderCmp();renderFinNote(season,sites,exps,rev,exp,net);keepCache();
+}
+/* 2027-01-01 확정안 대조: 부가세 제외 6건 보정 · 키움 제외 · 쿠팡 매입 별도 · 인건비 4,259,000 · 반품 ON 참고 */
+function renderFinNote(season,sites,exps,rev,exp,net){
+  const el=$("finNote");if(!el)return;
+  const F=FINAL_CHECK[season];
+  if(!F){el.hidden=true;el.innerHTML="";return}
+  const fix=REV_FIX[season]||{},fixKeys=Object.keys(fix);
+  const fixHit=fixKeys.filter(k=>sites.some(s=>String(s.name||"").includes(k)));
+  const fixStr=fixKeys.map(k=>k+" "+won(fix[k])).join(" · ");
+  const eta=(REV_ETA[season]||[]).map(x=>x.n+" "+(x.d>0?"+":"−")+won(Math.abs(x.d))).join(" · ");
+  const stopped=(STOP_SITES[season]||[]).filter(k=>(S.contracts||[]).some(c=>c.status==="서명완료"&&String(c.name||c.customer||c.place||"").includes(k)));
+  const lab=staffExp().filter(e=>e.season===season).reduce((a,e)=>a+e.amount,0);
+  const cp=exps.filter(e=>e.category==="쿠팡 매입").reduce((a,e)=>a+e.amount,0);
+  const refund=COSTCO_REFUND[season]||0;
+  const lines=[];
+  lines.push("<b>확정 대조</b> (2027-01-01 · 부가세 포함·세전) — 매출 "+won(rev)+" / 기준 "+won(F.rev)+(rev===F.rev?" ✓ 일치":" · 차이 "+(rev-F.rev>0?"+":"")+won(rev-F.rev)));
+  lines.push("보정: 부가세 없이 받은 6건 → 실제 청구액 ("+fixStr+") · "+eta+(stopped.length?" · 설치 중단 제외: "+stopped.map(k=>k+"에셋플래너").join(", ")+" 995,500":""));
+  lines.push("일반 매입 "+won(F.general)+" · <b>쿠팡 매입</b> "+won(cp)+" (기준 "+won(F.coupang)+(cp===F.coupang?" ✓":" · 차이 "+(cp-F.coupang>0?"+":"")+won(cp-F.coupang))+") · 기타 영업비용 "+won(F.otherOpex));
+  lines.push("인건비 자동 합계 "+won(lab)+" (기준 "+won(F.labor)+(lab===F.labor?" ✓":" · 차이 "+(lab-F.labor>0?"+":"")+won(lab-F.labor))+" — 근로계약 시트 이나이 11/20 중복 36,000 확인)");
+  lines.push("코스트코 반품 23장 "+won(refund)+" — 반품 ON 반영 시 지출 −"+won(refund)+" → 남는 돈 "+won(net+refund)+" (영업이익 기준 23,781,304)");
+  el.innerHTML=lines.map(t=>"<span>"+t+"</span>").join("");
+  el.hidden=false;
 }
 /* 시즌 비교: 시즌을 열로, 숫자를 줄로 (폰에서 시즌 3~4개까지 한 화면) */
 function renderCmp(){
   const list=seasons(),now=seasonOf(today()),AS=allSites(),AE=allExp();
   if(!list.length){$("cmpTbl").innerHTML="";$("cmpCat").innerHTML="";return}
   const D=list.map(se=>{const st=AS.filter(s=>s.season===se),ex=AE.filter(e=>e.season===se);
-    const rev=st.reduce((a,s)=>a+(s.gross||0),0),exp=ex.reduce((a,e)=>a+(e.amount||0),0);
+    const rev=st.reduce((a,s)=>a+(s.gross||0),0)+etaOf(se),exp=ex.reduce((a,e)=>a+(e.amount||0),0);
     const cat={};ex.forEach(e=>cat[e.category]=(cat[e.category]||0)+(e.amount||0));
     return {se,n:st.length,rev,exp,net:rev-exp,avg:st.length?rev/st.length:0,cat,unpaid:st.filter(s=>!s.paid).reduce((a,s)=>a+(s.gross||0),0)}});
   const head=`<tr><th></th>${D.map(d=>`<th>${esc(d.se.replace(" 크리스마스",""))}${d.se===now?"<small>진행 중</small>":""}</th>`).join("")}</tr>`;
