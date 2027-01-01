@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/admin/auth.js?v=14" data-page="job"></script>
-<script src="/admin/ui.js?v=20"></script>
+<script src="/admin/ui.js?v=21"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>건 상세 · 트리랜드 관리</title>
@@ -368,6 +368,8 @@ function render(){
   }
   else if(!H && it.doneIn && !it.doneOut) cta = `<button type="button" class="btn" data-act="doneOut">회수 완료</button>`;
   const pIn = parts(it.install), pOut = parts(it.retrieve);
+  if(!H && it.doneIn && !it.doneOut && cta.indexOf("doneOut") < 0 && pOut && pOut.key <= UI.seoulKey())   // 회수일이 되면 입금 전이어도 아래 고정 버튼에 표시
+    cta = `<button type="button" class="btn sub" data-act="paid">입금 확인</button><button type="button" class="btn" data-act="doneOut">회수 완료</button>`;
   // 사진 활용 동의 (계약서 제12조, 고객이 서명할 때 고름 · 12/3)
   function photoUseHtml(it){
     const u = it.photoUse, n = it.photoName || "", ig = String(it.insta || "").replace(/^@/, "");
@@ -533,6 +535,7 @@ document.addEventListener("click", async e => {
   if(a){
     const f = a.dataset.act;
     if(f === "archived"){ await update("archived", !D.item.archived, D.item.archived ? "보관을 해제했습니다" : "보관했습니다"); return; }
+    if(f === "doneOut"){ UI.outSheet(D.item, () => update(f, true, "회수 완료 처리했습니다")); return; }
     if(a.dataset.armed !== "1"){
       a.dataset.armed = "1"; a.dataset.label = a.textContent; a.textContent = "한 번 더 누르면 " + a.textContent; a.classList.add("armed");
       setTimeout(() => { if(a.isConnected && a.dataset.armed === "1"){ a.dataset.armed = ""; a.textContent = a.dataset.label; a.classList.remove("armed"); } }, 3500);

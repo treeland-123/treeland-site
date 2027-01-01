@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/admin/auth.js?v=14" data-page="pickup"></script>
-<script src="/admin/ui.js?v=20"></script>
+<script src="/admin/ui.js?v=21"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>회수 · 트리랜드 관리</title>
@@ -110,7 +110,7 @@ function row(it){
     <a class="nm" href="${UI.jobUrl(it)}">${esc(it.name || it.place)}</a> ${S ? `<span class="chip ${S[1]}">${S[0]}</span>` : ""}
     <p>${esc(it.place)}</p>${r.a ? `<p>${esc(r.a)}</p>` : ""}<p>${esc(it.size)}</p>${it.parking ? `<p>주차: ${esc(it.parking)}</p>` : ""}
     ${mv ? `<p class="mv">계약 ${esc(ko(base(it)))} → ${esc(ko(plan(it)))}</p>` : ""}
-    <div class="btns">${nav ? `<a class="btn sub sm" href="${nav}" target="_blank" rel="noopener">길찾기</a>` : ""}${it.tel ? `<a class="btn sub sm" href="tel:${UI.telHref(it.tel)}">전화</a>` : ""}${OWNER && mv && r.s !== "ok" ? `<button type="button" class="btn sub sm" data-copy="${esc(it.id)}">변경 문구 복사</button>` : ""}${OWNER && mv ? `<button type="button" class="btn sub sm" data-state="${esc(it.id)}">답변 기록</button>` : ""}${OWNER ? `<button type="button" class="btn sub sm" data-edit="${esc(it.id)}">날짜·주소</button>` : ""}</div>
+    <div class="btns"><button type="button" class="btn sm" data-out="${esc(it.id)}">회수 완료</button>${nav ? `<a class="btn sub sm" href="${nav}" target="_blank" rel="noopener">길찾기</a>` : ""}${it.tel ? `<a class="btn sub sm" href="tel:${UI.telHref(it.tel)}">전화</a>` : ""}${OWNER && mv && r.s !== "ok" ? `<button type="button" class="btn sub sm" data-copy="${esc(it.id)}">변경 문구 복사</button>` : ""}${OWNER && mv ? `<button type="button" class="btn sub sm" data-state="${esc(it.id)}">답변 기록</button>` : ""}${OWNER ? `<button type="button" class="btn sub sm" data-edit="${esc(it.id)}">날짜·주소</button>` : ""}</div>
   </div></div>`;
 }
 
@@ -132,9 +132,21 @@ async function save(it, patch){
   }catch(e){ TL.toast("저장하지 못했습니다. 다시 눌러 주세요.", "bad"); }
   finally{ saving = false; }
 }
+async function done(it){
+  if(saving) return; saving = true;
+  try{
+    const j = await TL.call({ action:"update", id: it.id, field:"doneOut", value: true });
+    if(!j.ok) throw new Error(j.error);
+    it.doneOut = (j.item && j.item.doneOut) || UI.seoulKey(); UI.cache.set("all", D);
+    if(DAY && !shown().some(inDay)) DAY = "";
+    TL.toast("회수 완료 처리했습니다"); render(); fit();
+  }catch(e){ TL.toast("저장하지 못했습니다. 다시 눌러 주세요.", "bad"); }
+  finally{ saving = false; }
+}
 const byId = id => D.all.find(x => x.id === id);
 $("#list").addEventListener("click", e => {
-  const b = e.target.closest("[data-copy],[data-state],[data-edit]"); if(!b) return;
+  const b = e.target.closest("[data-copy],[data-state],[data-edit],[data-out]"); if(!b) return;
+  if(b.dataset.out){ const it = byId(b.dataset.out); return UI.outSheet(it, () => done(it)); }
   if(b.dataset.copy) return UI.copyText(msg(byId(b.dataset.copy)), "날짜 변경 문구", "문구를 복사했습니다. 카톡에 붙여 넣으세요.");
   if(b.dataset.state){
     const it = byId(b.dataset.state), s = TL.sheet([["ask", "연락함", "답을 기다리는 중"], ["ok", "승낙", "회수일이 " + ko(plan(it)) + "로 바뀝니다"], ["no", "어렵다고 함", "원래 날짜로 갑니다"], ["", "아직 연락 전", ""]].map(x => `<button type="button" class="tl-item" data-s="${x[0]}"><span>${x[1]}<small>${esc(x[2])}</small></span></button>`).join(""), { title: esc(it.name) });
