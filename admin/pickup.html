@@ -75,7 +75,7 @@ const askDay = it => { const k = [base(it), plan(it)].sort()[0].slice(0, 10).spl
 const phase = d => d < "2027-01-28" ? 1 : d < "2027-02-06" ? 2 : 3;
 /* 도로명 주소만 뽑기: 뒤에 붙은 건물명·층은 주소 검색을 방해함 */
 function road(s){ const m = String(s || "").replace(/\s+/g, " ").match(/^.*?[가-힣0-9]+(?:로|길)(?:\s?\d+[가-힣]?번?길)?\s*(?:지하\s*)?\d+(?:-\d+)?/); return m ? m[0].trim() : ""; }
-const query = it => ret(it).a || road(it.place) || String(it.name || "").replace(/\s*님$/, "").trim();   // 주소가 없으면 상호로 검색
+const query = it => road(ret(it).a) || ret(it).a || road(it.place) || String(it.name || "").replace(/\s*님$/, "").trim();   // 주소가 없으면 상호로 검색
 
 function msg(it){
   const a = base(it), b = plan(it), same = a.slice(0, 10) === b.slice(0, 10), ro = x => x + (x.endsWith("분") ? "으로" : "로");
@@ -108,7 +108,7 @@ function row(it){
   const pos = POS[q], nav = q ? `https://map.kakao.com/link/search/${encodeURIComponent(q)}` : "";
   return `<div class="st"><time>${V === "ask" ? esc(parts(plan(it)).m + "/" + parts(plan(it)).d) : esc(hm(when(it)))}</time><div>
     <a class="nm" href="${UI.jobUrl(it)}">${esc(it.name || it.place)}</a> ${S ? `<span class="chip ${S[1]}">${S[0]}</span>` : ""}
-    <p>${esc(it.place)}</p><p>${esc(it.size)}</p>${it.parking ? `<p>주차: ${esc(it.parking)}</p>` : ""}
+    <p>${esc(it.place)}</p>${r.a ? `<p>${esc(r.a)}</p>` : ""}<p>${esc(it.size)}</p>${it.parking ? `<p>주차: ${esc(it.parking)}</p>` : ""}
     ${mv ? `<p class="mv">계약 ${esc(ko(base(it)))} → ${esc(ko(plan(it)))}</p>` : ""}
     <div class="btns">${nav ? `<a class="btn sub sm" href="${nav}" target="_blank" rel="noopener">길찾기</a>` : ""}${it.tel ? `<a class="btn sub sm" href="tel:${UI.telHref(it.tel)}">전화</a>` : ""}${OWNER && mv && r.s !== "ok" ? `<button type="button" class="btn sub sm" data-copy="${esc(it.id)}">변경 문구 복사</button>` : ""}${OWNER && mv ? `<button type="button" class="btn sub sm" data-state="${esc(it.id)}">답변 기록</button>` : ""}${OWNER ? `<button type="button" class="btn sub sm" data-edit="${esc(it.id)}">날짜·주소</button>` : ""}</div>
   </div></div>`;
@@ -141,7 +141,7 @@ $("#list").addEventListener("click", e => {
     s.el.querySelectorAll("[data-s]").forEach(x => x.onclick = () => { s.close(); save(it, { s: x.dataset.s }); });
     return;
   }
-  const it = byId(b.dataset.edit), s = TL.sheet(`<label class="f">방문할 날짜·시간<input type="datetime-local" id="eD" value="${esc(plan(it))}"></label><label class="f">지도에 찍을 주소<input id="eA" value="${esc(query(it))}"></label><p class="hint">계약 날짜 ${esc(ko(base(it)))}. 날짜를 바꾸면 고객 답변은 다시 「연락 전」이 됩니다.</p><button type="button" class="btn full" id="eS">저장</button>`, { title: esc(it.name) });
+  const it = byId(b.dataset.edit), s = TL.sheet(`<label class="f">방문할 날짜·시간<input type="datetime-local" id="eD" value="${esc(plan(it))}"></label><label class="f">지도에 찍을 주소<input id="eA" value="${esc(ret(it).a || query(it))}"></label><p class="hint">계약 날짜 ${esc(ko(base(it)))}. 날짜를 바꾸면 고객 답변은 다시 「연락 전」이 됩니다.</p><button type="button" class="btn full" id="eS">저장</button>`, { title: esc(it.name) });
   s.el.querySelector("#eS").onclick = () => {
     const d = s.el.querySelector("#eD").value, a = s.el.querySelector("#eA").value.trim(), p = { a: a === road(it.place) ? "" : a };
     if(d && d !== plan(it)){ p.d = d === base(it) ? "" : d; p.s = ""; }
