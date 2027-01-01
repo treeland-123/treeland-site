@@ -86,11 +86,11 @@ const kinds = it => moved(it) && ret(it).s !== "ok" && ret(it).s !== "no" ? [2, 
 function msg(it, k){
   const nm = String(it.name || "").replace(/\s*님$/, "").trim(), who = nm && String(it.contact || "").trim().startsWith(nm) ? nm + " 님" : nm;   // 담당자 이름과 같으면 개인 고객
   const a = base(it), b = k === 2 ? plan(it) : fixed(it), day = x => ko(x).split(") ")[0] + ")", tm = x => ko(x).split(") ")[1] || "", t = UI.seoulKey().slice(5);
-  if(k === 3){ const n = left(it), d = n === 1 ? "내일" : n === 0 ? "오늘" : ""; return `안녕하세요, 트리랜드입니다.\n${d ? d + " " + tm(b) : ko(b)}에 ${who} 트리 회수하러 방문드리겠습니다.\n\n주차나 출입 관련해서 알려주실 내용 있으시면 편하게 말씀 부탁드립니다.\n그동안 저희 트리 예쁘게 봐주셔서 감사합니다 😊\n${n === 1 ? "내일" : n === 0 ? "이따" : "그때"} 뵙겠습니다!`; }
-  const ny = t < "03-01", hi = ny ? (t < "02-10" ? "새해 복 많이 받으세요! " : "") + "저희 트리와 함께 따뜻한 연말 보내셨으면 좋겠습니다 😊\n\n" : "\n", same = a.slice(0, 10) === b.slice(0, 10), ro = x => x + (x.endsWith("분") ? "으로" : "로");   // 새해 인사는 설 연휴까지
+  if(k === 3){ const n = left(it), d = n === 1 ? "내일" : n === 0 ? "오늘" : ""; return `안녕하세요, 트리랜드입니다.\n${d ? d + " " + tm(b) : ko(b)}에 ${who} 트리 회수하러 방문드리겠습니다.\n\n주차나 출입 관련해서 알려주실 내용 있으시면 편하게 말씀 부탁드립니다.\n그동안 저희 트리 예쁘게 봐주셔서 감사합니다 😊\n${t < "02-10" ? "새해 복 많이 받으시고, " : ""}${n === 1 ? "내일" : n === 0 ? "이따" : "그때"} 뵙겠습니다!`; }
+  const ny = t < "03-01", hi = ny ? (t < "02-10" ? "새해 복 많이 받으세요! 😊\n" : "") + "지난 연말 저희 트리와 함께해 주셔서 감사합니다.\n\n" : "\n", same = a.slice(0, 10) === b.slice(0, 10), ro = x => x + (x.endsWith("분") ? "으로" : "로");   // 새해 인사는 설 연휴까지
   const body = k === 1 ? `${who} 트리 회수는 ${ko(b)}에 진행하겠습니다.\n혹시 시간이 어려우시면 편하게 말씀 부탁드립니다.`
     : `${who} 트리 회수가 ${same ? ro(ko(a)) : day(a) + "로"} 잡혀 있는데, 같은 지역 회수 일정에 맞춰 ${same ? "같은 날 " + tm(b) : ko(b)}에 방문드려도 괜찮으실까요?\n어려우시면 원래 ${same ? "시간" : "날짜"}에 방문드리겠습니다. 편하게 말씀 부탁드립니다 :)`;
-  return `안녕하세요, 트리랜드입니다.\n${hi}${body}\n\n${ny ? "올 한 해도 좋은 일 가득하시길 바랍니다.\n" : ""}감사합니다!`;
+  return `안녕하세요, 트리랜드입니다.\n${hi}${body}\n\n${ny ? "올 한 해도 건강하시고 좋은 일 가득하시길 바랍니다!" : "감사합니다!"}`;
 }
 const told = (it, k) => k === 3 ? ret(it).e : ret(it).n;   // 안내한 날짜
 function guide(it, k){
